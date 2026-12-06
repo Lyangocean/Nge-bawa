@@ -8,7 +8,7 @@ Use this checklist when opening the Blender exports inside Unity 6.
 2. Copy `Art/Exports/myanmar_student_walk.fbx` into `Assets/Art/Character/`.
    - **Rig Tab:** Set Animation Type to **Generic** (or **Humanoid** if remapping onto other characters later — Generic plays `Student_WalkCycle` and `Student_Idle` out of the box with zero retargeting distortion).
    - **Animation Tab:** Ensure **Loop Time** is checked on `Student_WalkCycle` (`frames 1–33`) and `Student_Idle`.
-3. Attach `CharacterController` (`Height = 1.38`, `Radius = 0.22`, `Center = (0, 0.69, 0)`) and `Unity/Scripts/ThirdPersonStudentWalker.cs` onto the character root.
+3. Attach `CharacterController` (`Height = 1.28`, `Radius = 0.24`, `Center = (0, 0.64, 0)`) and `Unity/Scripts/ThirdPersonStudentWalker.cs` onto the character root.
 4. Create an Animator Controller with a float parameter `Speed` blending between `Student_Idle` (`Speed < 0.1`) and `Student_WalkCycle` (`Speed >= 0.1`).
 
 ## 2. Mandatory Burmese Unicode (`မြန်မာစာ`) UI Verification (Week 1 Check)
@@ -20,6 +20,11 @@ Use this checklist when opening the Blender exports inside Unity 6.
   4. Test actual stacked Burmese strings (e.g. `မြန်မာ့ရိုးရာ ကစားနည်းများ`, `ရွှံ့ခွက်ပေါက်`, `ကျောင်းကောင်စီ`) on a real mid-range Android phone (3–4 GB RAM) before authoring chapters.
   5. Store all text strictly in **Myanmar Unicode** (never legacy Zawgyi).
 
+## 3. Target Android & Offline Compliance Checklist
+- **Minimum/Target:** Android 11+ (3–4 GB RAM test device), APK/AAB size kept lean (`~150–250 MB`).
+- **Offline Storage:** Local JSON save slots in `Application.persistentDataPath` (zero backend server required).
+- **Store KYC Alignment:** Ensure the Google Play Developer account's legal owner ID, Payments Profile country, and bank account match one supported jurisdiction cleanly to avoid automated verification suspensions.
+
 ## 4. Matching the Cinematic Nostalgic Film-Grain Look in Unity (URP)
 To preserve the warm golden-hour Blender look inside the playable mobile game:
 - **Lighting:** Use a single warm Directional Sun (`#FFD48A`, ~26–38° elevation) + cool azure Skybox / Hemisphere ambient (`#78B2E6`) + `ACES` Tonemapping.
@@ -28,9 +33,3 @@ To preserve the warm golden-hour Blender look inside the playable mobile game:
   - **Color Adjustments / Split Toning:** Warm golden highlights (`#FFE0AD`), subtle cool teal shadows (`#7A9EC2`), Saturation `+12`.
   - **Bloom:** Threshold `0.9`, Intensity `0.25`, Scatter `0.65` (soft sunlit halation).
   - **Vignette:** Intensity `0.22`, Smoothness `0.45`.
-
-
-## 3. Target Android & Offline Compliance Checklist
-- **Minimum/Target:** Android 11+ (3–4 GB RAM test device), APK/AAB size kept lean (`~150–250 MB`).
-- **Offline Storage:** Local JSON save slots in `Application.persistentDataPath` (zero backend server required).
-- **Store KYC Alignment:** Ensure the Google Play Developer account's legal owner ID, Payments Profile country, and bank account match one supported jurisdiction cleanly to avoid automated verification suspensions.
