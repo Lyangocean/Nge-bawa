@@ -20,6 +20,16 @@ Use this checklist when opening the Blender exports inside Unity 6.
   4. Test actual stacked Burmese strings (e.g. `မြန်မာ့ရိုးရာ ကစားနည်းများ`, `ရွှံ့ခွက်ပေါက်`, `ကျောင်းကောင်စီ`) on a real mid-range Android phone (3–4 GB RAM) before authoring chapters.
   5. Store all text strictly in **Myanmar Unicode** (never legacy Zawgyi).
 
+## 4. Matching the Cinematic Nostalgic Film-Grain Look in Unity (URP)
+To preserve the warm golden-hour Blender look inside the playable mobile game:
+- **Lighting:** Use a single warm Directional Sun (`#FFD48A`, ~26–38° elevation) + cool azure Skybox / Hemisphere ambient (`#78B2E6`) + `ACES` Tonemapping.
+- **URP Post-Processing Volume:**
+  - **Film Grain:** Type = `Medium2` or `Thin2`, Intensity = `0.35–0.45`, Response = `0.8` (recreates the nostalgic vintage film grain from `NostalgicStorybookFilm`).
+  - **Color Adjustments / Split Toning:** Warm golden highlights (`#FFE0AD`), subtle cool teal shadows (`#7A9EC2`), Saturation `+12`.
+  - **Bloom:** Threshold `0.9`, Intensity `0.25`, Scatter `0.65` (soft sunlit halation).
+  - **Vignette:** Intensity `0.22`, Smoothness `0.45`.
+
+
 ## 3. Target Android & Offline Compliance Checklist
 - **Minimum/Target:** Android 11+ (3–4 GB RAM test device), APK/AAB size kept lean (`~150–250 MB`).
 - **Offline Storage:** Local JSON save slots in `Application.persistentDataPath` (zero backend server required).

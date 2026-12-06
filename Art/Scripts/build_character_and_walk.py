@@ -1,5 +1,7 @@
-"""Builds a stylized 3D Myanmar student character (A-Hpyu-A-Sein + Thanaka + Shan Bag),
-rigs it cleanly with deterministic vertex weights, and animates a cyclic walk + courtyard stroll."""
+"""Builds a chunky, painterly storybook-style 3D Myanmar schoolboy character
+inspired by the uploaded concept sheet palette & proportions, with authentic
+Myanmar A-Hpyu-A-Sein uniform, checkered Pahso, Thanaka, woven Shan satchel,
+exploratory cap + brush, deterministic weights, and lively walk animation."""
 
 import math
 import bpy
@@ -27,18 +29,78 @@ def remove_existing_character():
             bpy.data.actions.remove(bpy.data.actions[act_name])
 
 
-def make_mat(name, color, roughness=0.75, metallic=0.0, coat=0.0):
+def make_painterly_mat(name, color_a, color_b=None, noise_scale=10.0, roughness=0.72, coat=0.0, subsurface=0.0):
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    if color_b is None:
+        color_b = tuple(max(0.0, c * 0.78) for c in color_a)
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Roughness"].default_value = roughness
+    if "Coat Weight" in bsdf.inputs:
+        bsdf.inputs["Coat Weight"].default_value = coat
+    if "Subsurface Weight" in bsdf.inputs and subsurface > 0:
+        bsdf.inputs["Subsurface Weight"].default_value = subsurface
+        if "Subsurface Scale" in bsdf.inputs:
+            bsdf.inputs["Subsurface Scale"].default_value = 0.02
+
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = noise_scale
+    noise.inputs["Detail"].default_value = 4.0
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.25
+    ramp.color_ramp.elements[0].color = (*color_b, 1.0)
+    ramp.color_ramp.elements[1].position = 0.75
+    ramp.color_ramp.elements[1].color = (*color_a, 1.0)
+    nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
+    nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    mat.diffuse_color = (*color_a, 1.0)
+    return mat
+
+
+def make_plaid_mat(name, col_main, col_stripe, col_accent, scale=22.0, roughness=0.80):
+    """Creates an authentic Burmese checkered woven cloth shader (Pahso / Shan strap)."""
     if name in bpy.data.materials:
         return bpy.data.materials[name]
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
-    bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    bsdf.inputs["Base Color"].default_value = (*color, 1.0)
+    nt = mat.node_tree
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
     bsdf.inputs["Roughness"].default_value = roughness
-    bsdf.inputs["Metallic"].default_value = metallic
-    if "Coat Weight" in bsdf.inputs:
-        bsdf.inputs["Coat Weight"].default_value = coat
-    mat.diffuse_color = (*color, 1.0)
+
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    wx = nt.nodes.new("ShaderNodeTexWave")
+    wx.wave_type = 'BANDS'
+    wx.bands_direction = 'X'
+    wx.inputs["Scale"].default_value = scale
+    wy = nt.nodes.new("ShaderNodeTexWave")
+    wy.wave_type = 'BANDS'
+    wy.bands_direction = 'Z'
+    wy.inputs["Scale"].default_value = scale
+
+    add_n = nt.nodes.new("ShaderNodeMath")
+    add_n.operation = 'MULTIPLY_ADD'
+    add_n.inputs[1].default_value = 0.5
+    nt.links.new(tc.outputs["Object"], wx.inputs["Vector"])
+    nt.links.new(tc.outputs["Object"], wy.inputs["Vector"])
+    nt.links.new(wx.outputs["Fac"], add_n.inputs[0])
+    nt.links.new(wy.outputs["Fac"], add_n.inputs[2])
+
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.30
+    ramp.color_ramp.elements[0].color = (*col_main, 1.0)
+    mid = ramp.color_ramp.elements.new(0.68)
+    mid.color = (*col_stripe, 1.0)
+    ramp.color_ramp.elements[-1].position = 0.92
+    ramp.color_ramp.elements[-1].color = (*col_accent, 1.0)
+
+    nt.links.new(add_n.outputs["Value"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    mat.diffuse_color = (*col_main, 1.0)
     return mat
 
 
@@ -48,7 +110,6 @@ def set_smooth(obj):
 
 
 def add_lofted_tube(bm, rings, cap_bottom=True, cap_top=True, mat_idx=0):
-    """rings: list of (z, rx, ry, cx, cy, n_segs). All rings must share n_segs."""
     ring_verts = []
     n_segs = rings[0][5]
     for (z, rx, ry, cx, cy, segs) in rings:
@@ -76,7 +137,6 @@ def add_lofted_tube(bm, rings, cap_bottom=True, cap_top=True, mat_idx=0):
 
 
 def add_capsule_limb(bm, p_top, p_bot, r_top, r_bot, rings_count=8, segs=14, mat_idx=0):
-    """Creates a vertical/angled tapered limb tube between p_top and p_bot."""
     p0 = Vector(p_top)
     p1 = Vector(p_bot)
     axis = (p1 - p0).normalized()
@@ -107,10 +167,10 @@ def add_capsule_limb(bm, p_top, p_bot, r_top, r_bot, rings_count=8, segs=14, mat
     f_top.material_index = mat_idx
     f_bot = bm.faces.new(list(reversed(ring_verts[-1])))
     f_bot.material_index = mat_idx
-    return [vert for rv in ring_verts for vert in rv]
 
 
 def create_armature(col):
+    """Chunky 3.4-head storybook proportions (~1.26m tall, soles at Z=0)."""
     arm_data = bpy.data.armatures.new("MyanmarStudent_Armature")
     arm_obj = bpy.data.objects.new("MyanmarStudent_Armature", arm_data)
     col.objects.link(arm_obj)
@@ -130,30 +190,28 @@ def create_armature(col):
         return b
 
     root = add_bone("root", (0, 0, 0.0), (0, -0.25, 0.0), align_vec=(0, 0, 1))
-    hips = add_bone("hips", (0, 0, 0.72), (0, 0, 0.81), parent=root)
-    spine = add_bone("spine", (0, 0, 0.81), (0, 0, 0.94), parent=hips, connected=True)
-    chest = add_bone("chest", (0, 0, 0.94), (0, 0, 1.09), parent=spine, connected=True)
-    neck = add_bone("neck", (0, 0, 1.09), (0, 0, 1.15), parent=chest, connected=True)
-    head = add_bone("head", (0, 0, 1.15), (0, 0, 1.38), parent=neck, connected=True)
+    hips = add_bone("hips", (0, 0, 0.56), (0, 0, 0.65), parent=root)
+    spine = add_bone("spine", (0, 0, 0.65), (0, 0, 0.76), parent=hips, connected=True)
+    chest = add_bone("chest", (0, 0, 0.76), (0, 0, 0.88), parent=spine, connected=True)
+    neck = add_bone("neck", (0, 0, 0.88), (0, 0, 0.93), parent=chest, connected=True)
+    head = add_bone("head", (0, 0, 0.93), (0, 0, 1.26), parent=neck, connected=True)
 
-    # Facing -Y => Left is +X, Right is -X
     for side, sx in (("L", 1.0), ("R", -1.0)):
-        sh = add_bone(f"shoulder.{side}", (sx * 0.04, 0, 1.04), (sx * 0.145, 0, 1.03), parent=chest)
-        ua = add_bone(f"upper_arm.{side}", (sx * 0.145, 0, 1.03), (sx * 0.18, 0.0, 0.85), parent=sh, connected=True)
-        fa = add_bone(f"forearm.{side}", (sx * 0.18, 0.0, 0.85), (sx * 0.19, -0.02, 0.67), parent=ua, connected=True)
-        add_bone(f"hand.{side}", (sx * 0.19, -0.02, 0.67), (sx * 0.19, -0.02, 0.56), parent=fa, connected=True)
+        sh = add_bone(f"shoulder.{side}", (sx * 0.04, 0, 0.84), (sx * 0.145, 0, 0.83), parent=chest)
+        ua = add_bone(f"upper_arm.{side}", (sx * 0.145, 0, 0.83), (sx * 0.185, 0.0, 0.67), parent=sh, connected=True)
+        fa = add_bone(f"forearm.{side}", (sx * 0.185, 0.0, 0.67), (sx * 0.195, -0.025, 0.52), parent=ua, connected=True)
+        add_bone(f"hand.{side}", (sx * 0.195, -0.025, 0.52), (sx * 0.195, -0.025, 0.42), parent=fa, connected=True)
 
-        th = add_bone(f"thigh.{side}", (sx * 0.082, 0.0, 0.72), (sx * 0.082, -0.012, 0.39), parent=hips)
-        sn = add_bone(f"shin.{side}", (sx * 0.082, -0.012, 0.39), (sx * 0.082, 0.0, 0.065), parent=th, connected=True)
-        ft = add_bone(f"foot.{side}", (sx * 0.082, 0.0, 0.065), (sx * 0.082, -0.095, 0.02), parent=sn, connected=True, align_vec=(0, 0, 1))
-        add_bone(f"toe.{side}", (sx * 0.082, -0.095, 0.02), (sx * 0.082, -0.155, 0.02), parent=ft, connected=True, align_vec=(0, 0, 1))
+        th = add_bone(f"thigh.{side}", (sx * 0.088, 0.0, 0.56), (sx * 0.088, -0.012, 0.30), parent=hips)
+        sn = add_bone(f"shin.{side}", (sx * 0.088, -0.012, 0.30), (sx * 0.088, 0.0, 0.065), parent=th, connected=True)
+        ft = add_bone(f"foot.{side}", (sx * 0.088, 0.0, 0.065), (sx * 0.088, -0.095, 0.02), parent=sn, connected=True, align_vec=(0, 0, 1))
+        add_bone(f"toe.{side}", (sx * 0.088, -0.095, 0.02), (sx * 0.088, -0.155, 0.02), parent=ft, connected=True, align_vec=(0, 0, 1))
 
     bpy.ops.object.mode_set(mode='OBJECT')
     return arm_obj
 
 
 def build_student_meshes(col, arm_obj, mats):
-    """Builds clean stylized modular mesh parts bound deterministically to arm_obj."""
     def bind_mesh(name, bm, weight_fn):
         mesh = bpy.data.meshes.new(name)
         bm.to_mesh(mesh)
@@ -163,12 +221,10 @@ def build_student_meshes(col, arm_obj, mats):
         for m in mats["list"]:
             obj.data.materials.append(m)
         set_smooth(obj)
-
         obj.parent = arm_obj
         mod = obj.modifiers.new("Armature", 'ARMATURE')
         mod.object = arm_obj
 
-        # Pre-create vertex groups for bones present in armature
         vgroups = {b.name: obj.vertex_groups.new(name=b.name) for b in arm_obj.data.bones}
         for v in obj.data.vertices:
             weights = weight_fn(v.co)
@@ -181,183 +237,245 @@ def build_student_meshes(col, arm_obj, mats):
 
     idx = mats["idx"]
 
-    # 1. Head, Neck, Hair, Face, Eyes & Thanaka Cheek Circles
+    # === 1. BIG EXPRESSIVE HEAD + ROSY CHEEKS + THANAKA + PLASTER + TERRACOTTA CAP + BRUSH ===
     bm_head = bmesh.new()
-    # Neck
-    add_capsule_limb(bm_head, (0, 0, 1.18), (0, 0, 1.07), 0.052, 0.058, rings_count=4, segs=14, mat_idx=idx["skin"])
-    # Stylized rounded head
-    ret = bmesh.ops.create_uvsphere(bm_head, u_segments=24, v_segments=16, radius=0.128)
-    for v in ret["verts"]:
-        v.co.x *= 1.02
+    add_capsule_limb(bm_head, (0, 0, 0.96), (0, 0, 0.87), 0.056, 0.062, rings_count=4, segs=14, mat_idx=idx["skin"])
+
+    # Chubby stylized head sphere (big expressive silhouette!)
+    hd = bmesh.ops.create_uvsphere(bm_head, u_segments=28, v_segments=18, radius=0.172)
+    for v in hd["verts"]:
+        v.co.x *= 1.04
         v.co.y *= 0.98
-        v.co.z = v.co.z * 1.06 + 1.275
-        if v.co.z < 1.24:
-            # Gentle jaw taper
-            t = (1.24 - v.co.z) / 0.10
-            v.co.x *= max(0.76, 1.0 - 0.18 * t)
-            v.co.y *= max(0.78, 1.0 - 0.14 * t)
+        v.co.z = v.co.z * 0.96 + 1.078
+        if v.co.z < 1.04:
+            t = (1.04 - v.co.z) / 0.14
+            v.co.x *= max(0.84, 1.0 - 0.10 * t)
         for p in v.link_faces:
             p.material_index = idx["skin"]
 
-    # Ears
+    # Big cute ears + rosy ear tint
     for sx in (1.0, -1.0):
-        e = bmesh.ops.create_icosphere(bm_head, subdivisions=2, radius=0.025)
-        for v in e["verts"]:
-            v.co.x = v.co.x * 0.55 + sx * 0.128
-            v.co.y = v.co.y * 0.85 + 0.008
-            v.co.z = v.co.z * 1.15 + 1.265
+        er = bmesh.ops.create_icosphere(bm_head, subdivisions=2, radius=0.036)
+        for v in er["verts"]:
+            v.co.x = v.co.x * 0.55 + sx * 0.176
+            v.co.y = v.co.y * 0.85 + 0.006
+            v.co.z = v.co.z * 1.15 + 1.055
             for p in v.link_faces:
-                p.material_index = idx["skin"]
+                p.material_index = idx["blush"]
 
-    # Cute nose
-    n_ret = bmesh.ops.create_icosphere(bm_head, subdivisions=2, radius=0.017)
-    for v in n_ret["verts"]:
-        v.co.y = v.co.y * 0.9 - 0.127
-        v.co.z += 1.255
+    # Button nose with subtle warm blush
+    ns = bmesh.ops.create_icosphere(bm_head, subdivisions=2, radius=0.025)
+    for v in ns["verts"]:
+        v.co.x *= 1.1
+        v.co.y = v.co.y * 0.85 - 0.172
+        v.co.z += 1.048
         for p in v.link_faces:
-            p.material_index = idx["skin"]
+            p.material_index = idx["blush"]
 
-    # Eyes (white sclera + dark glossy pupil + eyebrows)
+    # Big bright expressive eyes + catchlights + thick curved eyebrows
     for sx in (1.0, -1.0):
-        ew = bmesh.ops.create_icosphere(bm_head, subdivisions=2, radius=0.020)
+        ew = bmesh.ops.create_icosphere(bm_head, subdivisions=2, radius=0.028)
         for v in ew["verts"]:
-            v.co.x = v.co.x * 0.95 + sx * 0.044
-            v.co.y = v.co.y * 0.55 - 0.114
-            v.co.z = v.co.z * 1.15 + 1.280
+            v.co.x = v.co.x * 0.92 + sx * 0.062
+            v.co.y = v.co.y * 0.52 - 0.156
+            v.co.z = v.co.z * 1.15 + 1.075
             for p in v.link_faces:
                 p.material_index = idx["eye_white"]
-        ep = bmesh.ops.create_icosphere(bm_head, subdivisions=2, radius=0.013)
+        ep = bmesh.ops.create_icosphere(bm_head, subdivisions=2, radius=0.020)
         for v in ep["verts"]:
-            v.co.x += sx * 0.044
-            v.co.y = v.co.y * 0.55 - 0.122
-            v.co.z = v.co.z * 1.15 + 1.280
+            v.co.x += sx * 0.061
+            v.co.y = v.co.y * 0.50 - 0.165
+            v.co.z = v.co.z * 1.15 + 1.075
             for p in v.link_faces:
                 p.material_index = idx["eye_dark"]
-        # Eyebrow bar
+        # Sparkly white anime/storybook eye glint
+        eg = bmesh.ops.create_icosphere(bm_head, subdivisions=1, radius=0.007)
+        for v in eg["verts"]:
+            v.co += Vector((sx * 0.061 + 0.008, -0.174, 1.084))
+            for p in v.link_faces:
+                p.material_index = idx["eye_white"]
+        # Expressive curved thick brow
         eb = bmesh.ops.create_cube(bm_head, size=1.0)
-        bmesh.ops.scale(bm_head, vec=(0.036, 0.012, 0.008), verts=eb["verts"])
+        bmesh.ops.scale(bm_head, vec=(0.052, 0.014, 0.016), verts=eb["verts"])
         for v in eb["verts"]:
-            v.co.x += sx * 0.044
-            v.co.y -= 0.122
-            v.co.z += 1.312
+            v.co.x += sx * 0.062
+            v.co.y -= 0.158
+            v.co.z += 1.118 - (v.co.x - sx * 0.062) ** 2 * 6.0
             for p in v.link_faces:
                 p.material_index = idx["hair"]
 
-    # Smile curve (small friendly crescent)
-    sm = bmesh.ops.create_cube(bm_head, size=1.0)
-    bmesh.ops.scale(bm_head, vec=(0.042, 0.012, 0.009), verts=sm["verts"])
-    for v in sm["verts"]:
-        v.co.y -= 0.118
-        v.co.z += 1.216 + (v.co.x * v.co.x) * 3.5
+    # Cheerful wide grin mouth + recessed upper smile highlight
+    mo = bmesh.ops.create_icosphere(bm_head, subdivisions=2, radius=0.044)
+    for v in mo["verts"]:
+        v.co.x *= 1.12
+        v.co.y = v.co.y * 0.25 - 0.158
+        v.co.z = v.co.z * 0.42 + 0.996 + (v.co.x ** 2) * 3.0
         for p in v.link_faces:
             p.material_index = idx["mouth"]
+    mt = bmesh.ops.create_icosphere(bm_head, subdivisions=2, radius=0.032)
+    for v in mt["verts"]:
+        v.co.x *= 1.15
+        v.co.y = v.co.y * 0.20 - 0.163
+        v.co.z = v.co.z * 0.22 + 1.003 + (v.co.x ** 2) * 2.5
+        for p in v.link_faces:
+            p.material_index = idx["eye_white"]
 
-    # Iconic Myanmar circular Thanaka cheek patches (Pa-Gwet)
+    # Warm Rosy Cheeks + Iconic Circular Myanmar Thanaka Patches + Cheek Smudge + Forehead Plaster
     for sx in (1.0, -1.0):
-        th_ret = bmesh.ops.create_cone(bm_head, cap_ends=True, cap_tris=False, segments=16, radius1=0.026, radius2=0.026, depth=0.006)
-        rot_m = Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Rotation(math.radians(-sx * 32), 4, 'Z')
-        for v in th_ret["verts"]:
-            v.co = rot_m @ v.co
-            v.co += Vector((sx * 0.068, -0.105, 1.242))
+        bl = bmesh.ops.create_cone(bm_head, cap_ends=True, cap_tris=False, segments=16, radius1=0.036, radius2=0.036, depth=0.005)
+        rot_m = Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Rotation(math.radians(-sx * 36), 4, 'Z')
+        for v in bl["verts"]:
+            v.co = rot_m @ v.co + Vector((sx * 0.095, -0.132, 1.030))
+            for p in v.link_faces:
+                p.material_index = idx["blush"]
+        th = bmesh.ops.create_cone(bm_head, cap_ends=True, cap_tris=False, segments=16, radius1=0.026, radius2=0.026, depth=0.006)
+        for v in th["verts"]:
+            v.co = rot_m @ v.co + Vector((sx * 0.092, -0.134, 1.036))
             for p in v.link_faces:
                 p.material_index = idx["thanaka"]
 
-    # Sculpted dark Myanmar schoolboy hair cap + soft fringe locks
-    hc = bmesh.ops.create_uvsphere(bm_head, u_segments=22, v_segments=12, radius=0.136)
-    for v in hc["verts"]:
-        v.co.x *= 1.04
-        v.co.y = v.co.y * 1.04 + 0.010
-        v.co.z = v.co.z * 1.05 + 1.292
-        if v.co.z < 1.27 and v.co.y < -0.02:
-            # Push lower front sphere behind forehead to expose face
-            v.co.y += 0.08
-            v.co.z += 0.04
+    # Plaster tape visible on right cheek/temple
+    pl = bmesh.ops.create_cube(bm_head, size=1.0)
+    bmesh.ops.scale(bm_head, vec=(0.042, 0.008, 0.017), verts=pl["verts"])
+    for v in pl["verts"]:
+        v.co = Matrix.Rotation(math.radians(22), 3, 'Z') @ v.co + Vector((-0.092, -0.132, 1.092))
+        for p in v.link_faces:
+            p.material_index = idx["plaster"]
+
+    # Hair cap tucked cleanly inside the terracotta cap so no black horizontal bar crosses forehead
+    hb = bmesh.ops.create_uvsphere(bm_head, u_segments=22, v_segments=12, radius=0.175)
+    for v in hb["verts"]:
+        v.co.x *= 1.05
+        v.co.y = v.co.y * 1.04 + 0.018
+        v.co.z = v.co.z * 0.96 + 1.115
+        if v.co.y < -0.02 and v.co.z < 1.148:
+            v.co.y += 0.09
+            v.co.z = max(v.co.z, 1.148)
         for p in v.link_faces:
             p.material_index = idx["hair"]
 
-    for fx_off, fz_off, f_sx, f_sz in [(-0.045, 1.335, 0.068, 0.028), (0.0, 1.340, 0.078, 0.028), (0.048, 1.334, 0.066, 0.027)]:
-        fl = bmesh.ops.create_uvsphere(bm_head, u_segments=14, v_segments=10, radius=1.0)
-        for v in fl["verts"]:
-            v.co.x = v.co.x * f_sx + fx_off
-            v.co.y = v.co.y * 0.042 - 0.086
-            v.co.z = v.co.z * f_sz + fz_off
+    # Playful spiky hair tufts sweeping cleanly out from under the cap brim!
+    for tx, ty, tz, rx, ry, rz, rad, ln in [
+        (-0.020, -0.170, 1.132, -1.15, 0.0, 0.25, 0.038, 0.090),
+        (0.032, -0.165, 1.130, -1.18, 0.15, -0.25, 0.032, 0.080),
+        (0.155, -0.045, 1.095, 0.1, 0.50, 0.35, 0.028, 0.070),
+        (-0.155, -0.045, 1.095, 0.1, -0.50, -0.35, 0.028, 0.070),
+    ]:
+        tk = bmesh.ops.create_cone(bm_head, cap_ends=True, cap_tris=False, segments=10, radius1=rad, radius2=0.004, depth=ln)
+        rm = Matrix.Rotation(rz, 3, 'Z') @ Matrix.Rotation(ry, 3, 'Y') @ Matrix.Rotation(rx, 3, 'X')
+        for v in tk["verts"]:
+            v.co = rm @ v.co + Vector((tx, ty, tz))
             for p in v.link_faces:
                 p.material_index = idx["hair"]
 
+    # Terracotta-Red Explorer Cap sitting snugly over hairline + Mustard Clip + Slate-Blue Paintbrush
+    cap = bmesh.ops.create_uvsphere(bm_head, u_segments=24, v_segments=12, radius=0.184)
+    for v in cap["verts"]:
+        if v.co.z < -0.02:
+            v.co.z = -0.02
+        v.co.x *= 1.06
+        v.co.y = v.co.y * 1.06 + 0.015
+        v.co.z = v.co.z * 0.78 + 1.152
+        for p in v.link_faces:
+            p.material_index = idx["cap_red"]
+    brim = bmesh.ops.create_cone(bm_head, cap_ends=True, cap_tris=False, segments=20, radius1=0.205, radius2=0.185, depth=0.026)
+    for v in brim["verts"]:
+        v.co.x *= 1.04
+        v.co.y = v.co.y * 1.12 - 0.025
+        v.co.z += 1.139
+        for p in v.link_faces:
+            p.material_index = idx["cap_red"]
+    # Side paintbrush/crayon tucked behind cap strap on Left (+X) side!
+    br_h = bmesh.ops.create_cone(bm_head, cap_ends=True, cap_tris=False, segments=10, radius1=0.015, radius2=0.011, depth=0.16)
+    br_m = Matrix.Rotation(math.radians(-18), 3, 'Y') @ Matrix.Rotation(math.radians(12), 3, 'X')
+    for v in br_h["verts"]:
+        v.co = br_m @ v.co + Vector((0.182, -0.03, 1.224))
+        for p in v.link_faces:
+            p.material_index = idx["mustard"]
+    br_tip = bmesh.ops.create_cube(bm_head, size=1.0)
+    bmesh.ops.scale(bm_head, vec=(0.042, 0.022, 0.068), verts=br_tip["verts"])
+    for v in br_tip["verts"]:
+        v.co = br_m @ v.co + Vector((0.198, -0.04, 1.309))
+        for p in v.link_faces:
+            p.material_index = idx["slate_blue"]
+    # Gold cap clip holding brush
+    clip = bmesh.ops.create_cube(bm_head, size=1.0)
+    bmesh.ops.scale(bm_head, vec=(0.026, 0.056, 0.026), verts=clip["verts"])
+    for v in clip["verts"]:
+        v.co += Vector((0.185, -0.028, 1.199))
+        for p in v.link_faces:
+            p.material_index = idx["mustard"]
+
     def head_weights(co):
-        if co.z < 1.13:
-            t = max(0.0, min(1.0, (co.z - 1.07) / 0.06))
+        if co.z < 0.90:
+            t = max(0.0, min(1.0, (co.z - 0.86) / 0.04))
             return {"chest": 1.0 - t, "neck": t}
-        if co.z < 1.18:
-            t = (co.z - 1.13) / 0.05
+        if co.z < 0.95:
+            t = (co.z - 0.90) / 0.05
             return {"neck": 1.0 - t, "head": t}
         return {"head": 1.0}
 
     bind_mesh("Student_Head", bm_head, head_weights)
 
-    # 2. White School Shirt Torso + Collar + Pocket (A-Hpyu)
+    # === 2. CRISP MYANMAR WHITE SCHOOL SHIRT TORSO + COLLAR + MUSTARD BADGE ===
     bm_shirt = bmesh.new()
     shirt_rings = [
-        (0.71, 0.122, 0.086, 0, 0, 18),
-        (0.77, 0.120, 0.084, 0, 0, 18),
-        (0.84, 0.126, 0.088, 0, 0, 18),
-        (0.92, 0.138, 0.092, 0, 0, 18),
-        (1.00, 0.148, 0.094, 0, 0, 18),
-        (1.06, 0.132, 0.084, 0, 0, 18),
-        (1.10, 0.068, 0.064, 0, 0, 18),
+        (0.55, 0.132, 0.095, 0, 0, 20),
+        (0.62, 0.134, 0.096, 0, 0, 20),
+        (0.70, 0.140, 0.098, 0, 0, 20),
+        (0.78, 0.150, 0.102, 0, 0, 20),
+        (0.84, 0.140, 0.094, 0, 0, 20),
+        (0.89, 0.072, 0.068, 0, 0, 20),
     ]
     add_lofted_tube(bm_shirt, shirt_rings, cap_bottom=True, cap_top=True, mat_idx=idx["shirt"])
-    # Shirt collar ring
     collar_rings = [
-        (1.08, 0.072, 0.068, 0, 0, 16),
-        (1.12, 0.078, 0.072, 0, -0.004, 16),
+        (0.87, 0.076, 0.072, 0, 0, 18),
+        (0.91, 0.084, 0.078, 0, -0.005, 18),
     ]
     add_lofted_tube(bm_shirt, collar_rings, cap_bottom=True, cap_top=True, mat_idx=idx["shirt"])
-    # Left chest pocket
-    pk = bmesh.ops.create_cube(bm_shirt, size=1.0)
-    bmesh.ops.scale(bm_shirt, vec=(0.052, 0.015, 0.058), verts=pk["verts"])
-    for v in pk["verts"]:
-        v.co += Vector((0.065, -0.088, 0.985))
+    # Mustard school name tag / badge on chest pocket
+    bd = bmesh.ops.create_cube(bm_shirt, size=1.0)
+    bmesh.ops.scale(bm_shirt, vec=(0.044, 0.016, 0.022), verts=bd["verts"])
+    for v in bd["verts"]:
+        v.co += Vector((0.068, -0.098, 0.785))
         for p in v.link_faces:
-            p.material_index = idx["shirt_pocket"]
+            p.material_index = idx["mustard"]
 
     def torso_weights(co):
-        if co.z < 0.80:
-            t = max(0.0, min(1.0, (co.z - 0.72) / 0.08))
+        if co.z < 0.65:
+            t = max(0.0, min(1.0, (co.z - 0.56) / 0.09))
             return {"hips": 1.0 - t, "spine": t}
-        if co.z < 0.94:
-            t = (co.z - 0.80) / 0.14
+        if co.z < 0.76:
+            t = (co.z - 0.65) / 0.11
             return {"spine": 1.0 - t, "chest": t}
-        if co.z > 1.08:
-            t = min(1.0, (co.z - 1.08) / 0.04)
+        if co.z > 0.87:
+            t = min(1.0, (co.z - 0.87) / 0.04)
             return {"chest": 1.0 - 0.5 * t, "neck": 0.5 * t}
         return {"chest": 1.0}
 
     bind_mesh("Student_Shirt", bm_shirt, torso_weights)
 
-    # 3. Green Longyi / Pahso (A-Sein) with ample stride room & waist pleat
+    # === 3. CHECKERED SAGE-EMERALD MYANMAR LONGYI / PAHSO (Generous Stride Clearance) ===
     bm_longyi = bmesh.new()
     longyi_rings = []
     n_lrings = 16
     for k in range(n_lrings):
         t = k / (n_lrings - 1)
-        z = 0.76 - t * 0.45  # 0.76 down to 0.31 (mid-shin!)
-        rx = 0.136 + 0.038 * (t ** 0.80)
-        ry = 0.110 + 0.085 * (t ** 0.72)  # generous front-back depth prevents thigh clip
-        longyi_rings.append((z, rx, ry, 0.0, -0.006 * t, 28))
+        z = 0.60 - t * 0.36  # 0.60 down to 0.24
+        rx = 0.144 + 0.044 * (t ** 0.78)
+        ry = 0.118 + 0.088 * (t ** 0.70)
+        longyi_rings.append((z, rx, ry, 0.0, -0.005 * t, 28))
     add_lofted_tube(bm_longyi, longyi_rings, cap_bottom=True, cap_top=True, mat_idx=idx["longyi"])
-    # Waist wrap overlap fold band (Khar Pone Sa)
     fold_rings = [
-        (0.67, 0.140, 0.112, 0, 0, 24),
-        (0.765, 0.140, 0.112, 0, 0, 24),
+        (0.52, 0.150, 0.122, 0, 0, 24),
+        (0.605, 0.148, 0.120, 0, 0, 24),
     ]
-    add_lofted_tube(bm_longyi, fold_rings, cap_bottom=True, cap_top=True, mat_idx=idx["longyi_dark"])
+    add_lofted_tube(bm_longyi, fold_rings, cap_bottom=True, cap_top=True, mat_idx=idx["longyi_band"])
 
     def longyi_weights(co):
-        if co.z >= 0.68:
+        if co.z >= 0.53:
             return {"hips": 1.0}
-        t = max(0.0, min(1.0, (0.68 - co.z) / 0.37))
-        # Saturate side selection near +/-0.055 so outer skirt tracks its leg cleanly
+        t = max(0.0, min(1.0, (0.53 - co.z) / 0.29))
         side_l = max(0.0, min(1.0, 0.5 + co.x / 0.055))
         side_r = 1.0 - side_l
         hip_w = max(0.03, 1.0 - 1.15 * t)
@@ -366,88 +484,80 @@ def build_student_meshes(col, arm_obj, mats):
 
     bind_mesh("Student_Longyi", bm_longyi, longyi_weights)
 
-    # 4. Arms & Hands (Left & Right)
+    # === 4. CHUNKY ARMS & ROUNDED HANDS ===
     for side, sx in (("L", 1.0), ("R", -1.0)):
         bm_arm = bmesh.new()
-        # Rounded shoulder cap bridging torso and sleeve cleanly
-        sc = bmesh.ops.create_icosphere(bm_arm, subdivisions=2, radius=0.044)
+        sc = bmesh.ops.create_icosphere(bm_arm, subdivisions=2, radius=0.048)
         for v in sc["verts"]:
-            v.co.x += sx * 0.132
-            v.co.z += 1.022
+            v.co.x += sx * 0.134
+            v.co.z += 0.822
             for p in v.link_faces:
                 p.material_index = idx["shirt"]
-        # Short white shirt sleeve (shoulder -> mid upper arm)
-        add_capsule_limb(bm_arm, (sx * 0.136, 0, 1.022), (sx * 0.168, 0, 0.90), 0.045, 0.042, rings_count=5, segs=14, mat_idx=idx["shirt"])
-        # Bare upper arm below sleeve -> elbow
-        add_capsule_limb(bm_arm, (sx * 0.165, 0, 0.92), (sx * 0.18, 0, 0.85), 0.035, 0.033, rings_count=4, segs=12, mat_idx=idx["skin"])
-        # Forearm
-        add_capsule_limb(bm_arm, (sx * 0.18, 0, 0.85), (sx * 0.19, -0.02, 0.67), 0.032, 0.026, rings_count=6, segs=12, mat_idx=idx["skin"])
-        # Stylized hand
-        hd = bmesh.ops.create_icosphere(bm_arm, subdivisions=2, radius=0.033)
-        for v in hd["verts"]:
-            v.co.x = v.co.x * 0.68 + sx * 0.19
-            v.co.y = v.co.y * 0.88 - 0.022
-            v.co.z = v.co.z * 1.35 + 0.625
+        add_capsule_limb(bm_arm, (sx * 0.138, 0, 0.822), (sx * 0.172, 0, 0.72), 0.048, 0.045, rings_count=5, segs=14, mat_idx=idx["shirt"])
+        add_capsule_limb(bm_arm, (sx * 0.170, 0, 0.73), (sx * 0.185, 0, 0.67), 0.038, 0.036, rings_count=4, segs=12, mat_idx=idx["skin"])
+        add_capsule_limb(bm_arm, (sx * 0.185, 0, 0.67), (sx * 0.195, -0.025, 0.52), 0.036, 0.031, rings_count=6, segs=12, mat_idx=idx["skin"])
+        hd_m = bmesh.ops.create_icosphere(bm_arm, subdivisions=2, radius=0.038)
+        for v in hd_m["verts"]:
+            v.co.x = v.co.x * 0.72 + sx * 0.195
+            v.co.y = v.co.y * 0.92 - 0.025
+            v.co.z = v.co.z * 1.25 + 0.475
             for p in v.link_faces:
                 p.material_index = idx["skin"]
 
         def arm_weights(co, s=side):
-            if co.z > 1.01:
+            if co.z > 0.81:
                 return {"chest": 0.45, f"shoulder.{s}": 0.35, f"upper_arm.{s}": 0.20}
-            if co.z > 0.97:
-                t = max(0.0, min(1.0, (1.01 - co.z) / 0.04))
+            if co.z > 0.77:
+                t = max(0.0, min(1.0, (0.81 - co.z) / 0.04))
                 return {f"shoulder.{s}": 1.0 - t, f"upper_arm.{s}": t}
-            if co.z > 0.87:
+            if co.z > 0.69:
                 return {f"upper_arm.{s}": 1.0}
-            if co.z > 0.82:
-                t = (0.87 - co.z) / 0.05
-                return {f"upper_arm.{s}": 1.0 - t, f"forearm.{s}": t}
-            if co.z > 0.68:
-                return {f"forearm.{s}": 1.0}
             if co.z > 0.65:
-                t = (0.68 - co.z) / 0.03
+                t = (0.69 - co.z) / 0.04
+                return {f"upper_arm.{s}": 1.0 - t, f"forearm.{s}": t}
+            if co.z > 0.53:
+                return {f"forearm.{s}": 1.0}
+            if co.z > 0.50:
+                t = (0.53 - co.z) / 0.03
                 return {f"forearm.{s}": 1.0 - t, f"hand.{s}": t}
             return {f"hand.{s}": 1.0}
 
         bind_mesh(f"Student_Arm_{side}", bm_arm, arm_weights)
 
-    # 5. Legs, Feet & Rubber Flip-Flops (Hnyat Hpanat)
+    # === 5. CHUNKY LEGS, FEET & SLATE-BLUE FLIP-FLOPS (Hnyat Hpanat) ===
     for side, sx in (("L", 1.0), ("R", -1.0)):
         bm_leg = bmesh.new()
-        add_capsule_limb(bm_leg, (sx * 0.082, 0.0, 0.70), (sx * 0.082, -0.012, 0.39), 0.042, 0.036, rings_count=8, segs=12, mat_idx=idx["skin"])
-        add_capsule_limb(bm_leg, (sx * 0.082, -0.012, 0.39), (sx * 0.082, 0.0, 0.065), 0.037, 0.028, rings_count=8, segs=12, mat_idx=idx["skin"])
-        # Stylized bare foot inside flip-flop
-        ft = bmesh.ops.create_icosphere(bm_leg, subdivisions=2, radius=0.042)
+        add_capsule_limb(bm_leg, (sx * 0.088, 0.0, 0.54), (sx * 0.088, -0.012, 0.30), 0.044, 0.039, rings_count=8, segs=12, mat_idx=idx["skin"])
+        add_capsule_limb(bm_leg, (sx * 0.088, -0.012, 0.30), (sx * 0.088, 0.0, 0.065), 0.042, 0.032, rings_count=8, segs=12, mat_idx=idx["skin"])
+        ft = bmesh.ops.create_icosphere(bm_leg, subdivisions=2, radius=0.048)
         for v in ft["verts"]:
-            v.co.x = v.co.x * 0.85 + sx * 0.082
-            v.co.y = v.co.y * 1.95 - 0.065
-            v.co.z = v.co.z * 0.62 + 0.044
+            v.co.x = v.co.x * 0.90 + sx * 0.088
+            v.co.y = v.co.y * 1.90 - 0.068
+            v.co.z = v.co.z * 0.62 + 0.046
             for p in v.link_faces:
                 p.material_index = idx["skin"]
-        # Flip-flop rubber sole resting cleanly at Z = 0.000
         sl = bmesh.ops.create_cube(bm_leg, size=1.0)
-        bmesh.ops.scale(bm_leg, vec=(0.082, 0.190, 0.020), verts=sl["verts"])
+        bmesh.ops.scale(bm_leg, vec=(0.094, 0.200, 0.024), verts=sl["verts"])
         for v in sl["verts"]:
-            v.co += Vector((sx * 0.082, -0.068, 0.010))
+            v.co += Vector((sx * 0.088, -0.070, 0.012))
             for p in v.link_faces:
-                p.material_index = idx["flipflop"]
-        bmesh.ops.bevel(bm_leg, geom=[e for e in bm_leg.edges if all(vv in sl["verts"] for vv in e.verts)], offset=0.006, segments=2, affect='EDGES')
-        # Flip-flop Y-strap
-        for st_off in (-0.022, 0.022):
+                p.material_index = idx["slate_blue"]
+        bmesh.ops.bevel(bm_leg, geom=[e for e in bm_leg.edges if all(vv in sl["verts"] for vv in e.verts)], offset=0.007, segments=2, affect='EDGES')
+        for st_off in (-0.024, 0.024):
             st = bmesh.ops.create_cube(bm_leg, size=1.0)
-            bmesh.ops.scale(bm_leg, vec=(0.012, 0.075, 0.010), verts=st["verts"])
+            bmesh.ops.scale(bm_leg, vec=(0.014, 0.078, 0.011), verts=st["verts"])
             for v in st["verts"]:
-                v.co.x += sx * 0.082 + st_off * (1.0 - (v.co.y < 0) * 0.7)
-                v.co.y -= 0.085
-                v.co.z += 0.056
+                v.co.x += sx * 0.088 + st_off * (1.0 - (v.co.y < 0) * 0.7)
+                v.co.y -= 0.088
+                v.co.z += 0.060
                 for p in v.link_faces:
-                    p.material_index = idx["flipflop"]
+                    p.material_index = idx["cap_red"]
 
         def leg_weights(co, s=side):
-            if co.z > 0.43:
+            if co.z > 0.34:
                 return {f"thigh.{s}": 1.0}
-            if co.z > 0.35:
-                t = (0.43 - co.z) / 0.08
+            if co.z > 0.27:
+                t = (0.34 - co.z) / 0.07
                 return {f"thigh.{s}": 1.0 - t, f"shin.{s}": t}
             if co.z > 0.085:
                 return {f"shin.{s}": 1.0}
@@ -460,37 +570,31 @@ def build_student_meshes(col, arm_obj, mats):
 
         bind_mesh(f"Student_Leg_{side}", bm_leg, leg_weights)
 
-    # 6. Woven Shan Shoulder Bag (Shan Lwel Eik) slung smoothly over Right shoulder -> Left hip
+    # === 6. CHUNKY STORYBOOK WOVEN SATCHEL / SHAN BAG (Inspired Directly by Concept Sheet!) ===
     bm_bag = bmesh.new()
-    # Continuous closed crossbody strap tube hovering cleanly 1.5cm outside shirt surface
     loop_pts = []
-    # Front descent from right shoulder (-0.098, -0.104, 1.075) to left hip (+0.168, -0.060, 0.69)
     for k in range(11):
         t = k / 10.0
-        x = -0.098 + t * 0.266
-        z = 1.075 - t * 0.385
-        # Shirt ry reaches ~0.094 at mid-chest; keep strap cleanly outside at -0.110
-        y = -0.106 - 0.012 * math.sin(math.pi * t) + 0.048 * (t ** 1.5)
+        x = -0.100 + t * 0.275
+        z = 0.865 - t * 0.320
+        y = -0.114 - 0.014 * math.sin(math.pi * t) + 0.052 * (t ** 1.5)
         loop_pts.append((x, y, z))
-    # Back ascent from left hip (+0.168, +0.062, 0.69) back up to right shoulder (-0.098, +0.104, 1.075)
     for k in range(11):
         t = k / 10.0
-        x = 0.168 - t * 0.266
-        z = 0.690 + t * 0.385
-        y = 0.062 + 0.012 * math.sin(math.pi * t) + 0.042 * (t ** 0.7)
+        x = 0.175 - t * 0.275
+        z = 0.545 + t * 0.320
+        y = 0.066 + 0.014 * math.sin(math.pi * t) + 0.046 * (t ** 0.7)
         loop_pts.append((x, y, z))
-    # Top shoulder bridge arc
-    loop_pts.append((-0.098, 0.0, 1.102))
+    loop_pts.append((-0.100, 0.0, 0.895))
 
-    # Build 4-sided volumetric strap loop so it never looks paper-thin or clips
     n_lp = len(loop_pts)
     rings = []
     for x, y, z in loop_pts:
-        off_y = 0.004 if y < 0 else -0.004
-        v0 = bm_bag.verts.new((x - 0.015, y - off_y, z + 0.005))
-        v1 = bm_bag.verts.new((x + 0.015, y - off_y, z - 0.005))
-        v2 = bm_bag.verts.new((x + 0.015, y + off_y, z - 0.005))
-        v3 = bm_bag.verts.new((x - 0.015, y + off_y, z + 0.005))
+        off_y = 0.005 if y < 0 else -0.005
+        v0 = bm_bag.verts.new((x - 0.022, y - off_y, z + 0.006))
+        v1 = bm_bag.verts.new((x + 0.022, y - off_y, z - 0.006))
+        v2 = bm_bag.verts.new((x + 0.022, y + off_y, z - 0.006))
+        v3 = bm_bag.verts.new((x - 0.022, y + off_y, z + 0.006))
         rings.append((v0, v1, v2, v3))
     for i in range(n_lp):
         j = (i + 1) % n_lp
@@ -498,37 +602,60 @@ def build_student_meshes(col, arm_obj, mats):
         for s in range(4):
             s_next = (s + 1) % 4
             f = bm_bag.faces.new((r0[s], r0[s_next], r1[s_next], r1[s]))
-            f.material_index = idx["shan_bag"]
+            f.material_index = idx["strap_plaid"]
 
-    # Pouch at left hip (+X = +0.168)
-    pb_ret = bmesh.ops.create_cube(bm_bag, size=1.0)
-    bmesh.ops.scale(bm_bag, vec=(0.068, 0.165, 0.175), verts=pb_ret["verts"])
-    for v in pb_ret["verts"]:
-        v.co += Vector((0.168, 0.01, 0.635))
+    # Satchel knot & cloth tails on left hip strap join
+    kn = bmesh.ops.create_icosphere(bm_bag, subdivisions=2, radius=0.028)
+    for v in kn["verts"]:
+        v.co += Vector((0.155, -0.065, 0.575))
         for p in v.link_faces:
-            p.material_index = idx["shan_bag"]
-    bmesh.ops.bevel(bm_bag, geom=[e for e in bm_bag.edges if all(vv in pb_ret["verts"] for vv in e.verts)], offset=0.010, segments=2, affect='EDGES')
+            p.material_index = idx["strap_plaid"]
 
-    # Traditional woven cream accent band across pouch
-    bd_ret = bmesh.ops.create_cube(bm_bag, size=1.0)
-    bmesh.ops.scale(bm_bag, vec=(0.072, 0.168, 0.036), verts=bd_ret["verts"])
-    for v in bd_ret["verts"]:
-        v.co += Vector((0.168, 0.01, 0.615))
+    # Chunky sage-green satchel body + terracotta top flap + mustard clasp + rolled mat underneath!
+    pb = bmesh.ops.create_cube(bm_bag, size=1.0)
+    bmesh.ops.scale(bm_bag, vec=(0.092, 0.210, 0.195), verts=pb["verts"])
+    for v in pb["verts"]:
+        v.co += Vector((0.185, 0.015, 0.490))
         for p in v.link_faces:
-            p.material_index = idx["shan_stripe"]
+            p.material_index = idx["bag_sage"]
+    bmesh.ops.bevel(bm_bag, geom=[e for e in bm_bag.edges if all(vv in pb["verts"] for vv in e.verts)], offset=0.016, segments=2, affect='EDGES')
+
+    # Terracotta pocket patch on outer satchel face
+    fl = bmesh.ops.create_cube(bm_bag, size=1.0)
+    bmesh.ops.scale(bm_bag, vec=(0.024, 0.120, 0.064), verts=fl["verts"])
+    for v in fl["verts"]:
+        v.co += Vector((0.235, 0.015, 0.520))
+        for p in v.link_faces:
+            p.material_index = idx["cap_red"]
+    # Brass button clasp
+    cl = bmesh.ops.create_icosphere(bm_bag, subdivisions=1, radius=0.014)
+    for v in cl["verts"]:
+        v.co += Vector((0.248, 0.015, 0.505))
+        for p in v.link_faces:
+            p.material_index = idx["mustard"]
+    # Rolled scroll/mat slung underneath with two red straps (matching reference sheet!)
+    rm_cyl = bmesh.ops.create_cone(bm_bag, cap_ends=True, cap_tris=False, segments=14, radius1=0.032, radius2=0.032, depth=0.215)
+    for v in rm_cyl["verts"]:
+        v.co = Matrix.Rotation(math.radians(90), 3, 'X') @ v.co + Vector((0.190, 0.015, 0.372))
+        for p in v.link_faces:
+            p.material_index = idx["plaster"]
+    for sy_off in (-0.055, 0.055):
+        rs = bmesh.ops.create_cone(bm_bag, cap_ends=True, cap_tris=False, segments=12, radius1=0.036, radius2=0.036, depth=0.022)
+        for v in rs["verts"]:
+            v.co = Matrix.Rotation(math.radians(90), 3, 'X') @ v.co + Vector((0.190, 0.015 + sy_off, 0.372))
+            for p in v.link_faces:
+                p.material_index = idx["cap_red"]
 
     def bag_weights(co):
-        if co.z > 0.90:
+        if co.z > 0.72:
             return {"chest": 1.0}
-        t = max(0.0, min(1.0, (0.90 - co.z) / 0.25))
+        t = max(0.0, min(1.0, (0.72 - co.z) / 0.25))
         return {"chest": 1.0 - 0.65 * t, "spine": 0.65 * t}
 
     bind_mesh("Student_ShanBag", bm_bag, bag_weights)
 
 
 def animate_walk_cycle(arm_obj):
-    """Creates cyclic in-place Student_WalkCycle action (frames 1..33, repeating 1..129)
-    plus world-space stroll across the schoolyard on the Armature object."""
     bpy.context.view_layer.objects.active = arm_obj
     bpy.ops.object.mode_set(mode='POSE')
 
@@ -537,43 +664,36 @@ def animate_walk_cycle(arm_obj):
         pb.location = (0, 0, 0)
         pb.rotation_euler = (0, 0, 0)
 
-    # Build idle action first (gentle standing breath pose)
     idle_act = bpy.data.actions.new("Student_Idle")
     idle_act.use_fake_user = True
     arm_obj.animation_data_create()
     arm_obj.animation_data.action = idle_act
-    for f, dz, chest_x in [(1, 0.0, 0.0), (25, 0.006, -0.02), (49, 0.0, 0.0)]:
+    for f, dz, chest_x in [(1, 0.0, 0.0), (25, 0.006, -0.025), (49, 0.0, 0.0)]:
         arm_obj.pose.bones["hips"].location = (0, dz, 0)
         arm_obj.pose.bones["hips"].keyframe_insert("location", frame=f)
         arm_obj.pose.bones["chest"].rotation_euler = (chest_x, 0, 0)
         arm_obj.pose.bones["chest"].keyframe_insert("rotation_euler", frame=f)
 
-    # Now build crisp 32-frame cyclic WalkCycle action (frames 1..33)
     walk_act = bpy.data.actions.new("Student_WalkCycle")
     walk_act.use_fake_user = True
     arm_obj.animation_data.action = walk_act
 
-    # Poses in degrees (except hip_z in meters). Note hips local +Y is world +Z!
-    # frame: (hip_z, hip_twist_y, spine_x, chest_twist_y, head_x,
-    #         thL, snL, ftL, thR, snR, ftR, uaL, faL, uaR, faR)
     keyframes = {
-        1:  (-0.016,  5,  5, -5, -4,   28,  -4,  18,  -22, -18, -22,  -20, 12,   22, 26),
-        5:  (-0.032,  4,  6, -4, -3,   14, -18,   0,  -18, -38, -14,  -22, 10,   24, 28),
-        9:  ( 0.016,  0,  4,  0, -2,   -2,  -4,   0,   12, -48, -12,    0, 16,    0, 18),
-        13: ( 0.024, -4,  4,  4, -3,  -15,  -6, -10,   26, -10,  10,   16, 22,  -14, 14),
-        17: (-0.016, -5,  5,  5, -4,  -22, -18, -22,   28,  -4,  18,   22, 26,  -20, 12),
-        21: (-0.032, -4,  6,  4, -3,  -18, -38, -14,   14, -18,   0,   24, 28,  -22, 10),
-        25: ( 0.016,  0,  4,  0, -2,   12, -48, -12,   -2,  -4,   0,    0, 18,    0, 16),
-        29: ( 0.024,  4,  4, -4, -3,   26, -10,  10,  -15,  -6, -10,  -14, 14,   16, 22),
-        33: (-0.016,  5,  5, -5, -4,   28,  -4,  18,  -22, -18, -22,  -20, 12,   22, 26),
+        1:  (-0.014,  6,  5, -6, -4,   28,  -4,  18,  -22, -18, -22,  -22, 14,   24, 28),
+        5:  (-0.028,  4,  6, -4, -3,   14, -18,   0,  -18, -38, -14,  -24, 12,   26, 30),
+        9:  ( 0.016,  0,  4,  0, -2,   -2,  -4,   0,   12, -48, -12,    0, 18,    0, 20),
+        13: ( 0.022, -4,  4,  4, -3,  -15,  -6, -10,   26, -10,  10,   18, 24,  -16, 14),
+        17: (-0.014, -6,  5,  6, -4,  -22, -18, -22,   28,  -4,  18,   24, 28,  -22, 14),
+        21: (-0.028, -4,  6,  4, -3,  -18, -38, -14,   14, -18,   0,   26, 30,  -24, 12),
+        25: ( 0.016,  0,  4,  0, -2,   12, -48, -12,   -2,  -4,   0,    0, 20,    0, 18),
+        29: ( 0.022,  4,  4, -4, -3,   26, -10,  10,  -15,  -6, -10,  -16, 14,   18, 24),
+        33: (-0.014,  6,  5, -6, -4,   28,  -4,  18,  -22, -18, -22,  -22, 14,   24, 28),
     }
 
     pb = arm_obj.pose.bones
     r = math.radians
     for f, vals in keyframes.items():
         (hz, hty, sx, cty, hx, thL, snL, ftL, thR, snR, ftR, uaL, faL, uaR, faR) = vals
-
-        # hips local Y = world +Z up/down
         pb["hips"].location = (0.0, hz, 0.0)
         pb["hips"].rotation_euler = (0.0, r(hty), 0.0)
         pb["spine"].rotation_euler = (r(sx), 0.0, 0.0)
@@ -588,9 +708,9 @@ def animate_walk_cycle(arm_obj):
         pb["shin.R"].rotation_euler = (r(snR), 0.0, 0.0)
         pb["foot.R"].rotation_euler = (r(ftR), 0.0, 0.0)
 
-        pb["upper_arm.L"].rotation_euler = (r(uaL), 0.0, r(-4))
+        pb["upper_arm.L"].rotation_euler = (r(uaL), 0.0, r(-5))
         pb["forearm.L"].rotation_euler = (r(faL), 0.0, 0.0)
-        pb["upper_arm.R"].rotation_euler = (r(uaR), 0.0, r(4))
+        pb["upper_arm.R"].rotation_euler = (r(uaR), 0.0, r(5))
         pb["forearm.R"].rotation_euler = (r(faR), 0.0, 0.0)
 
         pb["hips"].keyframe_insert("location", frame=f)
@@ -602,7 +722,6 @@ def animate_walk_cycle(arm_obj):
         ):
             pb[bname].keyframe_insert("rotation_euler", frame=f)
 
-    # Make every bone curve cycle seamlessly across frames 1..128 in Blender 5.2
     slot = arm_obj.animation_data.action_slot
     cb = anim_utils.action_get_channelbag_for_slot(walk_act, slot)
     if cb is not None:
@@ -615,15 +734,13 @@ def animate_walk_cycle(arm_obj):
 
     bpy.ops.object.mode_set(mode='OBJECT')
 
-    # Object-level world stroll across the sunny courtyard (frames 1..129, 3.22m = 4 * 0.805m)
-    # Character faces local -Y; travel direction is (-0.9, 1.4, 0) -> (0.7, -1.4, 0)
-    start_pos = Vector((-0.9, 1.4, 0.0))
-    end_pos = Vector((0.7, -1.4, 0.0))
+    # Walk down the stepping-stone path across the sunlit courtyard (2.88m over 4 cycles = 0.72m/cycle)
+    start_pos = Vector((-0.45, 2.05, 0.0))
+    end_pos = Vector((-0.85, -0.80, 0.0))
     travel = end_pos - start_pos
-    yaw = math.atan2(travel.x, -travel.y)  # align local -Y toward travel vector
+    yaw = math.atan2(travel.x, -travel.y)
     arm_obj.rotation_euler = (0.0, 0.0, yaw)
 
-    # Put bone cycle in NLA track so object-level path motion doesn't clash with bone action
     track = arm_obj.animation_data.nla_tracks.new()
     track.name = "WalkLoop"
     strip = track.strips.new("Student_WalkCycle", 1, walk_act)
@@ -646,7 +763,7 @@ def animate_walk_cycle(arm_obj):
 
     bpy.context.scene.frame_start = 1
     bpy.context.scene.frame_end = 128
-    bpy.context.scene.frame_set(45)
+    bpy.context.scene.frame_set(56)
 
 
 def build_character_and_walk():
@@ -654,31 +771,35 @@ def build_character_and_walk():
     col = get_or_create_collection("Character_Student")
 
     mat_list = [
-        make_mat("Char_Skin", (0.82, 0.59, 0.42), roughness=0.62),
-        make_mat("Char_Thanaka", (0.96, 0.89, 0.56), roughness=0.72),
-        make_mat("Char_Hair", (0.07, 0.05, 0.04), roughness=0.78),
-        make_mat("Char_EyeWhite", (0.98, 0.98, 0.98), roughness=0.35),
-        make_mat("Char_EyeDark", (0.04, 0.03, 0.03), roughness=0.15, coat=0.9),
-        make_mat("Char_Mouth", (0.48, 0.19, 0.16), roughness=0.60),
-        make_mat("Char_ShirtWhite", (0.95, 0.95, 0.94), roughness=0.80),
-        make_mat("Char_ShirtPocket", (0.89, 0.89, 0.88), roughness=0.82),
-        make_mat("Char_LongyiGreen", (0.08, 0.34, 0.17), roughness=0.78),
-        make_mat("Char_LongyiDark", (0.05, 0.24, 0.12), roughness=0.80),
-        make_mat("Char_FlipFlop", (0.14, 0.52, 0.82), roughness=0.70),
-        make_mat("Char_ShanBagRed", (0.74, 0.16, 0.14), roughness=0.85),
-        make_mat("Char_ShanBagStripe", (0.93, 0.84, 0.62), roughness=0.82),
+        make_painterly_mat("Char_Skin", (0.89, 0.65, 0.49), (0.78, 0.52, 0.37), noise_scale=8.0, roughness=0.58, subsurface=0.22),
+        make_painterly_mat("Char_RosyBlush", (0.89, 0.51, 0.43), (0.80, 0.42, 0.35), roughness=0.65, subsurface=0.18),
+        make_painterly_mat("Char_Thanaka", (0.97, 0.90, 0.56), (0.88, 0.78, 0.44), roughness=0.72),
+        make_painterly_mat("Char_PlasterTape", (0.94, 0.87, 0.73), (0.84, 0.76, 0.62), roughness=0.80),
+        make_painterly_mat("Char_Hair", (0.09, 0.07, 0.06), (0.04, 0.03, 0.03), roughness=0.72),
+        make_painterly_mat("Char_EyeWhite", (0.99, 0.99, 0.98), (0.94, 0.94, 0.94), roughness=0.25),
+        make_painterly_mat("Char_EyeDark", (0.05, 0.04, 0.04), (0.02, 0.02, 0.02), roughness=0.12, coat=0.95),
+        make_painterly_mat("Char_Mouth", (0.56, 0.22, 0.19), (0.42, 0.14, 0.12), roughness=0.55),
+        make_painterly_mat("Char_ShirtWhite", (0.97, 0.95, 0.91), (0.88, 0.85, 0.79), noise_scale=7.0, roughness=0.78),
+        make_plaid_mat("Char_LongyiPlaid", (0.18, 0.46, 0.31), (0.11, 0.32, 0.22), (0.68, 0.54, 0.22), scale=26.0, roughness=0.80),
+        make_painterly_mat("Char_LongyiBand", (0.11, 0.31, 0.20), (0.07, 0.22, 0.14), roughness=0.82),
+        make_painterly_mat("Char_CapTerracotta", (0.76, 0.34, 0.29), (0.60, 0.24, 0.20), noise_scale=9.0, roughness=0.68),
+        make_painterly_mat("Char_SlateBlue", (0.31, 0.48, 0.64), (0.21, 0.35, 0.49), roughness=0.58),
+        make_painterly_mat("Char_MustardGold", (0.74, 0.55, 0.19), (0.58, 0.41, 0.12), roughness=0.55),
+        make_painterly_mat("Char_BagSage", (0.36, 0.49, 0.41), (0.26, 0.37, 0.30), noise_scale=10.0, roughness=0.82),
+        make_plaid_mat("Char_StrapPlaid", (0.35, 0.46, 0.56), (0.76, 0.82, 0.86), (0.22, 0.29, 0.38), scale=38.0, roughness=0.84),
     ]
     idx = {
-        "skin": 0, "thanaka": 1, "hair": 2, "eye_white": 3, "eye_dark": 4,
-        "mouth": 5, "shirt": 6, "shirt_pocket": 7, "longyi": 8, "longyi_dark": 9,
-        "flipflop": 10, "shan_bag": 11, "shan_stripe": 12,
+        "skin": 0, "blush": 1, "thanaka": 2, "plaster": 3, "hair": 4,
+        "eye_white": 5, "eye_dark": 6, "mouth": 7, "shirt": 8,
+        "longyi": 9, "longyi_band": 10, "cap_red": 11, "slate_blue": 12,
+        "mustard": 13, "bag_sage": 14, "strap_plaid": 15,
     }
     mats = {"list": mat_list, "idx": idx}
 
     arm_obj = create_armature(col)
     build_student_meshes(col, arm_obj, mats)
     animate_walk_cycle(arm_obj)
-    print("Rigged Myanmar student character and walk cycle built successfully!")
+    print("Chunky storybook Myanmar student character and walk cycle built successfully!")
 
 
 if __name__ == "__main__":
