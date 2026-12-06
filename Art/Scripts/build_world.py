@@ -14,7 +14,7 @@ from mathutils import Vector, Matrix
 ROOT = (
     os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
     if "__file__" in globals()
-    else "/Users/luekbrett/.gemini/antigravity/scratch/myanmar-childhood-world"
+    else "/Users/luekbrett/Documents/nge bawa"
 )
 TEX_DIR = os.path.join(ROOT, "Art", "Textures")
 

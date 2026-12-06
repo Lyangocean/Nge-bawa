@@ -13,7 +13,7 @@ from bpy_extras import anim_utils
 ROOT = (
     os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
     if "__file__" in globals()
-    else "/Users/luekbrett/.gemini/antigravity/scratch/myanmar-childhood-world"
+    else "/Users/luekbrett/Documents/nge bawa"
 )
 TEX_DIR = os.path.join(ROOT, "Art", "Textures")
 
@@ -25,6 +25,7 @@ def make_tex_cloth_mat(name, filename, roughness=0.80):
     mat.use_nodes = True
     nt = mat.node_tree
     bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Base Color"].default_value = (*color_a, 1.0)
     bsdf.inputs["Roughness"].default_value = roughness
     img = bpy.data.images.load(os.path.join(TEX_DIR, filename), check_existing=True)
     tex = nt.nodes.new("ShaderNodeTexImage")
@@ -64,6 +65,7 @@ def make_painterly_mat(name, color_a, color_b=None, noise_scale=10.0, roughness=
     mat.use_nodes = True
     nt = mat.node_tree
     bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Base Color"].default_value = (*color_a, 1.0)
     bsdf.inputs["Roughness"].default_value = roughness
     if "Coat Weight" in bsdf.inputs:
         bsdf.inputs["Coat Weight"].default_value = coat
@@ -96,6 +98,7 @@ def make_plaid_mat(name, col_main, col_stripe, col_accent, scale=22.0, roughness
     mat.use_nodes = True
     nt = mat.node_tree
     bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Base Color"].default_value = (*color_a, 1.0)
     bsdf.inputs["Roughness"].default_value = roughness
 
     tc = nt.nodes.new("ShaderNodeTexCoord")

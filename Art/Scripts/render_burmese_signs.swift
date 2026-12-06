@@ -90,7 +90,7 @@ func renderSign(_ spec: SignSpec, outDir: String) {
 
 let outDir = CommandLine.arguments.count > 1
     ? CommandLine.arguments[1]
-    : "/Users/luekbrett/.gemini/antigravity/scratch/myanmar-childhood-world/Art/Textures"
+    : "/Users/luekbrett/Documents/nge bawa/Art/Textures"
 
 let signs = [
     SignSpec(

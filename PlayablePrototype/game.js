@@ -185,7 +185,7 @@ const HOTSPOTS = [
   {
     id: 'teashop',
     questId: 'teashop',
-    pos: fromBlender(-9.0, -25.2, 0.24),
+    pos: fromBlender(-9.0, -25.2, 0.07),
     radius: 3.0,
     color: 0xd9442c,
     prompt: '[E] Sit at Shwe Thazin Teashop (လက်ဖက်ရည်ဆိုင်)',
@@ -194,7 +194,7 @@ const HOTSPOTS = [
   {
     id: 'comicshop',
     questId: 'teashop',
-    pos: fromBlender(5.5, -25.8, 0.24),
+    pos: fromBlender(5.5, -25.8, 0.07),
     radius: 2.8,
     color: 0x2d7ef0,
     prompt: '[E] Browse Moe Thauk Pan Comic Books (စာအုပ်အငှားဆိုင်)',
@@ -221,11 +221,11 @@ const HOTSPOTS = [
 
 // District Teleport targets in Three.js space
 const TELEPORTS = {
-  quad: { pos: fromBlender(-1.2, 13.0, 0.0), yaw: Math.PI },
+  quad: { pos: fromBlender(-2.2, 13.8, 0.0), yaw: Math.PI },
   balcony: { pos: fromBlender(0.0, 23.0, 4.2), yaw: 0 },
-  stadium: { pos: fromBlender(-29.0, 4.2, 0.0), yaw: Math.PI * 0.5 },
-  banyan: { pos: fromBlender(23.5, -0.5, 0.0), yaw: -Math.PI * 0.35 },
-  teashop: { pos: fromBlender(-4.0, -22.5, 0.0), yaw: Math.PI * 0.15 },
+  stadium: { pos: fromBlender(-29.0, 4.2, 0.0), yaw: -Math.PI * 0.5 },
+  banyan: { pos: fromBlender(23.5, -0.5, 0.0), yaw: Math.PI * 0.38 },
+  teashop: { pos: fromBlender(-4.0, -22.5, 0.0), yaw: -Math.PI * 0.22 },
 };
 
 // ============================================================================
@@ -249,8 +249,8 @@ const SOLID_BOXES = [
   { minX: 11.4, maxX: 14.2, minZ: 10.8, maxZ: 12.2, maxY: 2.5 },
   // Banyan main trunk
   { minX: 29.7, maxX: 32.3, minZ: -0.3, maxZ: 2.3, maxY: 5.0 },
-  // Spectator stand behind bleacher
-  { minX: -52.2, maxX: -48.0, minZ: -15.5, maxZ: 7.1, maxY: 4.5 },
+  // Spectator grandstand bleacher tiers along west edge
+  { minX: -55.8, maxX: -51.9, minZ: -15.2, maxZ: 6.8, maxY: 4.5 },
   // Town Street South Buildings (back walls & rooms behind open front awnings)
   { minX: -14.0, maxX: -4.0, minZ: 31.2, maxZ: 34.8, maxY: 7.5 }, // Teashop core
   { minX: 1.4, maxX: 9.7, minZ: 30.8, maxZ: 34.8, maxY: 5.5 },   // ComicShop shelves & back
@@ -369,7 +369,7 @@ const downDir = new THREE.Vector3(0, -1, 0);
 // ============================================================================
 function isWalkableMeshName(name) {
   if (!name) return false;
-  if (name.includes('Rail') || name.includes('Goal') || name.includes('Football') || name.includes('Roof')) {
+  if (name === 'Stadium_Football' || name.includes('Rail') || name.includes('Goal') || name.includes('Roof')) {
     return false;
   }
   return (
@@ -383,6 +383,7 @@ function isWalkableMeshName(name) {
     name.endsWith('_Plinth') ||
     name.endsWith('_Deck') ||
     name === 'Stadium_RedTrackBase' ||
+    name === 'Football_GreenTurf' ||
     name.startsWith('Stadium_Grass') ||
     name.startsWith('Stadium_Field') ||
     name.startsWith('TownRoad_') ||
@@ -612,23 +613,25 @@ function buySnack(name, cost) {
 
 function openTeashopDialogue() {
   sfx.playChime(true);
+  const firstVisit = !state.completed.has('teashop');
   completeQuest('teashop', 150);
   showStoryCard(
     'Shwe Thazin Teashop · ရွှေသဇင် လက်ဖက်ရည်ဆိုင်',
     'Uncle Zaw’s Roadside Wooden Teashop',
     'The brass tea kettle hisses gently beside low painted tables. Uncle pours sweet <em>Cho Seint</em> (ချိုစိမ့်) milk tea and hands you crispy samosas while students chatter about afternoon football matches.',
-    [{ text: 'Thanks, Uncle! (+150 Kyat Story Bonus)', primary: true, action: closeModal }]
+    [{ text: firstVisit ? 'Thanks, Uncle! (+150 Kyat Story Bonus)' : 'Thanks, Uncle!', primary: true, action: closeModal }]
   );
 }
 
 function openComicShopDialogue() {
   sfx.playChime(true);
+  const firstVisit = !state.completed.has('teashop');
   completeQuest('teashop', 150);
   showStoryCard(
     'Moe Thauk Pan · မိုးသောက်ပန်း စာအုပ်အငှားဆိုင်',
     'Golden-Age Burmese Comic Rental Shop',
     'Rows of brightly illustrated comics fill the shelves at 20 Kyats a day! Next to the ledger desk sits a stack of classic adventure tales waiting for after-school reading.',
-    [{ text: 'Stamp Rental Ledger', primary: true, action: closeModal }]
+    [{ text: firstVisit ? 'Stamp Rental Ledger (+150 Kyat Story Bonus)' : 'Stamp Rental Ledger', primary: true, action: closeModal }]
   );
 }
 
@@ -990,7 +993,7 @@ async function loadWorld() {
   });
 
   playerRoot.add(charScene);
-  playerRoot.position.copy(fromBlender(-1.2, 13.0, 0.0));
+  playerRoot.position.copy(fromBlender(-2.2, 13.8, 0.0));
   playerRoot.rotation.y = playerYaw;
   scene.add(playerRoot);
 

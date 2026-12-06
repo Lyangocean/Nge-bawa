@@ -23,7 +23,7 @@ def select_collections(prefixes):
 def prepare_foliage_for_export():
     """Convert EEVEE ShaderToRGB foliage mats to Principled BSDF for glTF/FBX export."""
     for mat in bpy.data.materials:
-        if mat.name.startswith("Foliage_") and mat.use_nodes:
+        if mat.name.startswith("Foliage_") and mat.node_tree:
             col_val = tuple(mat.diffuse_color[:3])
             nt = mat.node_tree
             nt.nodes.clear()
@@ -32,6 +32,24 @@ def prepare_foliage_for_export():
             bsdf.inputs["Base Color"].default_value = (*col_val, 1.0)
             bsdf.inputs["Roughness"].default_value = 0.84
             nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+
+def prepare_character_materials_for_export():
+    """Convert procedural Noise->ColorRamp Char_* mats to clean Principled BSDF Base Color for glTF/FBX."""
+    for mat in bpy.data.materials:
+        if not mat.name.startswith("Char_") or not mat.node_tree:
+            continue
+        nt = mat.node_tree
+        if any(n.type == 'TEX_IMAGE' for n in nt.nodes):
+            continue
+        bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if bsdf is None:
+            continue
+        base_in = bsdf.inputs.get("Base Color")
+        if base_in is not None:
+            for link in list(base_in.links):
+                nt.links.remove(link)
+            base_in.default_value = tuple(mat.diffuse_color)
 
 
 def export_environment():
@@ -56,6 +74,7 @@ def export_environment():
 
 
 def export_character():
+    prepare_character_materials_for_export()
     arm_obj = bpy.data.objects.get("MyanmarStudent_Armature")
     if arm_obj is None:
         raise RuntimeError("MyanmarStudent_Armature not found in blend file.")
