@@ -133,6 +133,16 @@ let signs = [
         width: 1024,
         height: 384
     ),
+    SignSpec(
+        filename: "sign_monezay.png",
+        title: "မုန့်ဈေးတန်း",
+        subtitle: "MONT LET SAUNG • CANDIES • SNACKS",
+        bgHex: (0.12, 0.42, 0.24),
+        borderHex: (0.96, 0.78, 0.26),
+        textHex: (0.99, 0.96, 0.86),
+        width: 1024,
+        height: 256
+    ),
 ]
 
 for s in signs {

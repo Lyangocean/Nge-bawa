@@ -25,11 +25,11 @@ Use this checklist when opening the Blender exports inside Unity 6.
 - **Offline Storage:** Local JSON save slots in `Application.persistentDataPath` (zero backend server required).
 - **Store KYC Alignment:** Ensure the Google Play Developer account's legal owner ID, Payments Profile country, and bank account match one supported jurisdiction cleanly to avoid automated verification suspensions.
 
-## 4. Matching the Cinematic Nostalgic Film-Grain Look in Unity (URP)
-To preserve the warm golden-hour Blender look inside the playable mobile game:
-- **Lighting:** Use a single warm Directional Sun (`#FFD48A`, ~26–38° elevation) + cool azure Skybox / Hemisphere ambient (`#78B2E6`) + `ACES` Tonemapping.
+## 4. Matching the Style-4 Pixar Tactile Feature-Film Look in Unity (URP)
+To preserve the warm golden-hour Blender Style-4 look inside the playable mobile game:
+- **Lighting:** Use a single warm Directional Sun (`#FFDCA0`, ~24° elevation for rich long shadows) + cool sky-warm ground Hemisphere ambient + `ACES` Tonemapping.
+- **Materials & Foliage:** Ensure `Foliage_Leaf*` and `Foliage_Bougainvillea` use **Alpha Clipping (`0.45`, Double-Sided)** with `BaseColor + Normal + Roughness` maps preserved, and `CandyJar_Glass` uses `Transparent` (`Alpha ~0.34`).
 - **URP Post-Processing Volume:**
-  - **Film Grain:** Type = `Medium2` or `Thin2`, Intensity = `0.35–0.45`, Response = `0.8` (recreates the nostalgic vintage film grain from `NostalgicStorybookFilm`).
-  - **Color Adjustments / Split Toning:** Warm golden highlights (`#FFE0AD`), subtle cool teal shadows (`#7A9EC2`), Saturation `+12`.
-  - **Bloom:** Threshold `0.9`, Intensity `0.25`, Scatter `0.65` (soft sunlit halation).
-  - **Vignette:** Intensity `0.22`, Smoothness `0.45`.
+  - **Color Adjustments / Split Toning:** Warm golden highlights (`#FFE0AD`), subtle cool shadows (`#7A9EC2`), Saturation `+10`.
+  - **Bloom:** Threshold `0.9`, Intensity `0.22`, Scatter `0.60` (soft sunlit & festoon bulb halation).
+  - **Vignette:** Intensity `0.20`, Smoothness `0.45` (zero heavy screen grain).

@@ -21,11 +21,15 @@ def select_collections(prefixes):
 
 
 def prepare_foliage_for_export():
-    """Convert EEVEE ShaderToRGB foliage mats to Principled BSDF for glTF/FBX export."""
+    """Only convert legacy EEVEE ShaderToRGB foliage mats; preserve Principled RGBA leaf cards."""
     for mat in bpy.data.materials:
         if mat.name.startswith("Foliage_") and mat.node_tree:
-            col_val = tuple(mat.diffuse_color[:3])
             nt = mat.node_tree
+            if any(n.type == "BSDF_PRINCIPLED" for n in nt.nodes):
+                continue
+            if not any(n.type == "SHADERTORGB" for n in nt.nodes):
+                continue
+            col_val = tuple(mat.diffuse_color[:3])
             nt.nodes.clear()
             out = nt.nodes.new("ShaderNodeOutputMaterial")
             bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")

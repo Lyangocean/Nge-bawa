@@ -18,10 +18,19 @@ Comparing the four proven art styles from cozy/nostalgic 3D games:
 | **3. Anime / Ghibli Cel-Shaded** | *Ni no Kuni*, *Genshin*, *Story of Seasons* | Luminous emerald foliage, cobalt-blue shadows, vibrant sunlight. | Hard-edged anime outlines can look too "fantasy JRPG" for grounded Myanmar school life. | **Use Ghibli sunlight + foliage palette** |
 | **4. PS2 Retro (*Bully* Era)** | *Bully*, *Shenmue*, *Persona 4* | Peak 2000s nostalgia, grounded multi-building scale, lived-in clutter. | Raw muddy PS2 textures look dated if not brightened and cleaned up. | **Use *Bully*'s scale, proportions & spatial design** |
 
-### Recommended Art Direction: **"Clean Hand-Painted Storybook × *Bully* Campus Scale"**
-- **Zero muddy full-screen noise** — crystal-clear textures + warm late-afternoon golden-hour lighting + soft cobalt/teal shadows (`AgX` punch without grain fog).
-- **Real Painted 2D Textures (`512–1024px`)** on every major surface: colonial red brick, warm cream stucco, Burmese teak plank walls (`ပျဉ်ထောင်အိမ်`), corrugated iron roofs, emerald striped football grass, red laterite running track, checkered *pahso*, woven *Shan* bag, comic book shelves, and native CoreText-rendered Burmese signboards!
-- **Grounded Architectural Proportions:** Two-story colonial-Burmese verandas with walkable stairs and arches, full-size sports stadium, and a lived-in neighborhood street beyond the gate.
+### Approved Art Direction (Locked): **Style 4 — "Sun-Baked Tactile 3D Feature Film (*Pixar Luca* × *Stand By Me Doraemon* × *Bully* Scale)"**
+- **Reference Benchmark:** [style_04_pixar_diorama.jpg](file:///Users/luekbrett/Documents/nge%20bawa/Art/StyleProposals/style_04_pixar_diorama.jpg)
+- **Zero muddy grain & zero 2D comic outlines** — sculpted feature-film 3D appeal with `ACES Filmic` / `AgX` warm golden-hour sunlight, soft 35mm cinema depth-of-field, tactile micro-surface bounce, and zero plastic primitives.
+- **Full Tactile PBR Texture Sets (`1024px` Albedo + Tangent Normal + Roughness):**
+  - **Weathered Colonial Plaster & Exposed Brick:** Warm cream stucco with damp lower plinth wear and exposed terracotta brick patches (`brick_colonial`, `plaster_cream`).
+  - **Sculpted Beveled Cobblestone & Laterite Earth:** Hand-laid stone walkways with sandy recessed joints and pebble-rich sun-baked red-brown earth (`cobble_walkway`, `courtyard_earth`, `laterite_track`).
+  - **Hand-Rubbed Burmese Teak & Patinated Zinc:** Deep grain-normal teak planks (`teak_planks`) and ribbed weathered corrugated roofs (`corrugated_zinc`) with ridge caps, fascia boards, and rain gutters.
+  - **Woven Cotton Cloth & *Shan* Embroidery:** Fine woven thread normals on the emerald-green checkered *pahso* (`pahso_plaid`) and geometric red-and-forest *Shan* satchel (`shan_weave`), plus glossy swirled glass *Gaw Li* marbles and native CoreText Burmese signboards (`sign_school`, `sign_teashop`, `sign_comicshop`, `sign_monezay`).
+- **Organic 3D Foliage & Sculpted Characters:**
+  - Replace sphere-blob canopies with gnarled buttress trunks, spreading branches, aerial vines, and **layered alpha-cutout leaf-sprig cluster cards** (`foliage_leaf_sprig`) casting dappled golden shadows.
+  - Replace capsule mannequins with **feature-film stylized Myanmar students**: expressive round brown eyes with cornea gloss, sculpted tousled multi-lock hair, soft skin subsurface warmth, flush cheek *thanaka*, crisp collared `အဖြူအစိမ်း` white shirts, waist-folded checkered *pahso*, *Shan* bags, and Y-strap *nyat-phanat* flip-flops.
+- **Lived-In Storytelling Props & Architecture:**
+  - True curved colonial brick-trimmed arches, **open louvered classroom doors & windows** revealing wooden desks & chalkboards inside, bamboo-and-brick perimeter fencing with iron swing gates, vintage steel bicycles, `ရေအိုးစင်` pottery amphorae, glass candy jars & hanging snack packets at *Mone Zay Tan*, and **warm festoon string-lights** at `ရွှေသဇင်` teashop.
 
 ---
 

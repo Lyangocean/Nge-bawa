@@ -263,32 +263,33 @@ const SOLID_BOXES = [
 ];
 
 // ============================================================================
-// THREE.JS SETUP
+// THREE.JS SETUP (Style 4: Sun-Baked Tactile 3D Feature Film)
 // ============================================================================
 const canvas = document.getElementById('game-canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.AgXToneMapping;
-renderer.toneMappingExposure = 1.06;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.04;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0xf0d8b6, 0.0020);
+scene.fog = new THREE.FogExp2(0xf2d9b3, 0.0022);
 
-const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.15, 280);
+const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.15, 290);
 
-// Warm-horizon -> tropical sky dome matching Blender sky ramp
-const skyGeo = new THREE.SphereGeometry(190, 24, 16);
+// Warm-horizon sunlit tropical sky dome with drifting cumulus cloud puffs
+const skyGeo = new THREE.SphereGeometry(200, 32, 20);
 const skyMat = new THREE.ShaderMaterial({
   side: THREE.BackSide,
   depthWrite: false,
   uniforms: {
-    horizonColor: { value: new THREE.Color(0xffcfa0) },
-    midColor: { value: new THREE.Color(0x9bd3ef) },
-    zenithColor: { value: new THREE.Color(0x2f7be0) },
+    uTime: { value: 0.0 },
+    horizonColor: { value: new THREE.Color(0xffd29d) },
+    midColor: { value: new THREE.Color(0x9bd4f0) },
+    zenithColor: { value: new THREE.Color(0x327ae0) },
   },
   vertexShader: `
     varying vec3 vWorldPos;
@@ -299,36 +300,106 @@ const skyMat = new THREE.ShaderMaterial({
     }
   `,
   fragmentShader: `
+    uniform float uTime;
     uniform vec3 horizonColor;
     uniform vec3 midColor;
     uniform vec3 zenithColor;
     varying vec3 vWorldPos;
+
+    float hash(vec2 p) {
+      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+    }
+    float noise(vec2 p) {
+      vec2 i = floor(p);
+      vec2 f = fract(p);
+      vec2 u = f * f * (3.0 - 2.0 * f);
+      return mix(
+        mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+        u.y
+      );
+    }
+    float fbm(vec2 p) {
+      float v = 0.0;
+      float a = 0.5;
+      for (int i = 0; i < 4; i++) {
+        v += a * noise(p);
+        p *= 2.04;
+        a *= 0.5;
+      }
+      return v;
+    }
+
     void main() {
-      float h = clamp(normalize(vWorldPos).y, 0.0, 1.0);
+      vec3 dir = normalize(vWorldPos);
+      float h = clamp(dir.y, 0.0, 1.0);
       vec3 col = mix(horizonColor, midColor, smoothstep(0.0, 0.18, h));
-      col = mix(col, zenithColor, smoothstep(0.18, 0.65, h));
+      col = mix(col, zenithColor, smoothstep(0.18, 0.68, h));
+
+      // Soft sunlit cumulus clouds above horizon
+      if (dir.y > 0.04) {
+        vec2 uv = dir.xz / (dir.y + 0.18) * 1.45 + vec2(uTime * 0.008, uTime * 0.003);
+        float cl = smoothstep(0.50, 0.78, fbm(uv));
+        float horizonFade = smoothstep(0.04, 0.24, dir.y);
+        vec3 cloudCol = mix(vec3(1.0, 0.91, 0.78), vec3(1.0, 0.98, 0.94), smoothstep(0.10, 0.45, h));
+        col = mix(col, cloudCol, cl * horizonFade * 0.72);
+      }
       gl_FragColor = vec4(col, 1.0);
     }
   `,
 });
 scene.add(new THREE.Mesh(skyGeo, skyMat));
 
-// Golden-Hour Sun + Crisp Sky-Blue Hemisphere Bounce
-const hemiLight = new THREE.HemisphereLight(0x88cfff, 0x9b744b, 1.05);
+// Golden-Hour Sun (~24 deg elevation) + Warm Bounce Hemisphere + Local Teashop/Stall Glows
+const hemiLight = new THREE.HemisphereLight(0x98d6ff, 0xa87c52, 1.12);
 scene.add(hemiLight);
 
-const sunLight = new THREE.DirectionalLight(0xffe1aa, 2.35);
-sunLight.position.set(-42, 52, 34);
+const sunLight = new THREE.DirectionalLight(0xffdca0, 2.55);
+sunLight.position.set(-54, 34, 42);
 sunLight.castShadow = true;
 sunLight.shadow.mapSize.set(2048, 2048);
 sunLight.shadow.camera.near = 10;
-sunLight.shadow.camera.far = 165;
+sunLight.shadow.camera.far = 175;
 sunLight.shadow.camera.left = -65;
 sunLight.shadow.camera.right = 65;
 sunLight.shadow.camera.top = 65;
 sunLight.shadow.camera.bottom = -65;
 sunLight.shadow.bias = -0.0005;
+sunLight.shadow.normalBias = 0.025;
 scene.add(sunLight);
+
+// Practical warm tungsten point lights at Teashop, Comic Shop & Mone Zay Tan
+[
+  { pos: fromBlender(-9.0, -27.2, 2.7), color: 0xffb34d, intensity: 4.5, dist: 12 },
+  { pos: fromBlender(5.5, -27.8, 2.6), color: 0xffbe5c, intensity: 3.2, dist: 10 },
+  { pos: fromBlender(10.5, -11.5, 2.1), color: 0xffbf66, intensity: 2.4, dist: 7 },
+].forEach((pl) => {
+  const pt = new THREE.PointLight(pl.color, pl.intensity, pl.dist, 1.6);
+  pt.position.copy(pl.pos);
+  scene.add(pt);
+});
+
+// Subtle golden-hour sunlit dust motes drifting across the schoolyard
+const MOTE_COUNT = 160;
+const motePositions = new Float32Array(MOTE_COUNT * 3);
+const motePhases = new Float32Array(MOTE_COUNT);
+for (let i = 0; i < MOTE_COUNT; i++) {
+  motePositions[i * 3] = (Math.random() - 0.5) * 90;
+  motePositions[i * 3 + 1] = 0.5 + Math.random() * 5.5;
+  motePositions[i * 3 + 2] = (Math.random() - 0.5) * 72;
+  motePhases[i] = Math.random() * Math.PI * 2;
+}
+const moteGeo = new THREE.BufferGeometry();
+moteGeo.setAttribute('position', new THREE.BufferAttribute(motePositions, 3));
+const moteMat = new THREE.PointsMaterial({
+  color: 0xffe4a8,
+  size: 0.09,
+  transparent: true,
+  opacity: 0.58,
+  depthWrite: false,
+});
+const motePoints = new THREE.Points(moteGeo, moteMat);
+scene.add(motePoints);
 
 // ============================================================================
 // GAME ENTITIES & PHYSICS VARIABLES
@@ -369,7 +440,13 @@ const downDir = new THREE.Vector3(0, -1, 0);
 // ============================================================================
 function isWalkableMeshName(name) {
   if (!name) return false;
-  if (name === 'Stadium_Football' || name.includes('Rail') || name.includes('Goal') || name.includes('Roof')) {
+  if (
+    name === 'Stadium_Football' ||
+    name.includes('Rail') ||
+    name.includes('Goal') ||
+    name.includes('Roof') ||
+    name.startsWith('ExtStair_Sup_')
+  ) {
     return false;
   }
   return (
@@ -392,7 +469,7 @@ function isWalkableMeshName(name) {
   );
 }
 
-function polishMaterial(mat) {
+function polishMaterial(mat, meshObj = null) {
   if (!mat) return;
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
   if (mat.map) {
@@ -400,17 +477,43 @@ function polishMaterial(mat) {
     mat.map.colorSpace = THREE.SRGBColorSpace;
     mat.map.needsUpdate = true;
   }
-  // Restore Ghibli foliage greens stripped by Blender ShaderToRGB glTF fallback
-  if (mat.name && mat.name.startsWith('Foliage_EmeraldShade')) {
-    mat.color.setHex(0x28783e);
-    mat.roughness = 0.85;
-  } else if (mat.name && mat.name.startsWith('Foliage_SunlitCanopy')) {
-    mat.color.setHex(0x52ab38);
-    mat.roughness = 0.80;
+  if (mat.normalMap) {
+    mat.normalMap.anisotropy = maxAniso;
+    mat.normalMap.needsUpdate = true;
+  }
+  if (mat.roughnessMap) {
+    mat.roughnessMap.anisotropy = maxAniso;
+    mat.roughnessMap.needsUpdate = true;
+  }
+
+  // Alpha-cutout foliage sprigs & hanging snack sachets with real dappled shadow casting!
+  if (
+    mat.name &&
+    (mat.name.startsWith('Foliage_Leaf') ||
+      mat.name.startsWith('Foliage_Bougainvillea') ||
+      mat.name.startsWith('MZT_SnackSachets'))
+  ) {
+    mat.alphaTest = 0.45;
+    mat.transparent = false;
+    mat.side = THREE.DoubleSide;
+    mat.needsUpdate = true;
+    if (meshObj && mat.map && !meshObj.customDepthMaterial) {
+      meshObj.customDepthMaterial = new THREE.MeshDepthMaterial({
+        depthPacking: THREE.RGBADepthPacking,
+        map: mat.map,
+        alphaTest: 0.45,
+      });
+    }
+  } else if (mat.name && mat.name.startsWith('CandyJar_Glass')) {
+    mat.transparent = true;
+    mat.opacity = 0.34;
+    mat.roughness = 0.08;
+    mat.depthWrite = false;
+    mat.needsUpdate = true;
   } else if (mat.name && mat.name.startsWith('Tungsten_Bulb')) {
-    mat.color.setHex(0xffe194);
-    mat.emissive.setHex(0xffbe4a);
-    mat.emissiveIntensity = 1.4;
+    mat.color.setHex(0xffe59d);
+    mat.emissive.setHex(0xffb844);
+    mat.emissiveIntensity = 1.8;
   }
 }
 
@@ -947,7 +1050,7 @@ const loadBar = document.getElementById('loading-progress');
 const loadStatus = document.getElementById('loading-status');
 
 async function loadWorld() {
-  loadStatus.textContent = 'Loading Shwe Thazin campus, stadium & town (4.4 MB)...';
+  loadStatus.textContent = 'Loading Style-4 Pixar Shwe Thazin campus, stadium & town...';
   loadBar.style.width = '30%';
   const envGltf = await loader.loadAsync(ENV_GLB_URL);
   const envRoot = envGltf.scene;
@@ -958,8 +1061,8 @@ async function loadWorld() {
       const bigGround = obj.name.startsWith('OpenWorld_') || obj.name.startsWith('TownRoad_');
       obj.castShadow = !bigGround;
       obj.receiveShadow = true;
-      if (Array.isArray(obj.material)) obj.material.forEach(polishMaterial);
-      else polishMaterial(obj.material);
+      if (Array.isArray(obj.material)) obj.material.forEach((m) => polishMaterial(m, obj));
+      else polishMaterial(obj.material, obj);
 
       if (isWalkableMeshName(obj.name)) {
         walkableMeshes.push(obj);
@@ -987,8 +1090,8 @@ async function loadWorld() {
       }
       obj.castShadow = true;
       obj.receiveShadow = true;
-      if (Array.isArray(obj.material)) obj.material.forEach(polishMaterial);
-      else polishMaterial(obj.material);
+      if (Array.isArray(obj.material)) obj.material.forEach((m) => polishMaterial(m, obj));
+      else polishMaterial(obj.material, obj);
     }
   });
 
@@ -1061,8 +1164,8 @@ document.getElementById('interact-prompt').addEventListener('click', triggerNear
 
 document.getElementById('btn-grain').addEventListener('click', (e) => {
   const ov = document.getElementById('film-overlay');
-  ov.classList.toggle('nostalgic');
-  e.target.textContent = ov.classList.contains('nostalgic') ? '🎞 Film: Nostalgic' : '🎞 Film: Crisp';
+  ov.classList.toggle('cinema-warm');
+  e.target.textContent = ov.classList.contains('cinema-warm') ? '🎬 Lens: Golden' : '🎬 Lens: Clean';
 });
 
 document.getElementById('btn-audio').addEventListener('click', (e) => {
@@ -1180,8 +1283,17 @@ function animate() {
   if (mixer) mixer.update(dt);
   updateFootball(dt);
 
-  // Hotspot markers bobbing + nearby prompt
+  // Hotspot markers bobbing + sky clouds + golden dust motes
   const t = clock.elapsedTime;
+  skyMat.uniforms.uTime.value = t;
+  const posAttr = moteGeo.attributes.position;
+  for (let i = 0; i < MOTE_COUNT; i++) {
+    const ph = motePhases[i];
+    posAttr.array[i * 3] += Math.sin(t * 0.4 + ph) * dt * 0.08;
+    posAttr.array[i * 3 + 1] += Math.cos(t * 0.6 + ph) * dt * 0.04;
+  }
+  posAttr.needsUpdate = true;
+
   for (const hm of hotspotMarkers) {
     hm.gem.rotation.y = t * 1.8;
     hm.gem.position.y = 1.0 + Math.sin(t * 2.6 + hm.spot.pos.x) * 0.14;

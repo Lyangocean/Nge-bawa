@@ -36,23 +36,20 @@ body {
   outline: none;
 }
 
-/* Optional subtle film grain overlay (Crisp default: subtle 0.035; Nostalgic toggle: 0.11) */
+/* Clean Style-4 Cinema Lens Warm Vignette (zero muddy noise!) */
 #film-overlay {
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 5;
-  opacity: 0.035;
-  mix-blend-mode: soft-light;
-  background-image: radial-gradient(rgba(255, 244, 214, 0.35) 1px, transparent 0),
-    radial-gradient(rgba(40, 26, 12, 0.35) 1px, transparent 0);
-  background-size: 4px 4px;
-  background-position: 0 0, 2px 2px;
-  transition: opacity 0.25s ease;
+  opacity: 0.45;
+  background: radial-gradient(ellipse at center, rgba(255, 224, 165, 0.04) 55%, rgba(28, 16, 8, 0.28) 100%);
+  transition: opacity 0.3s ease, background 0.3s ease;
 }
 
-#film-overlay.nostalgic {
-  opacity: 0.11;
+#film-overlay.cinema-warm {
+  opacity: 0.85;
+  background: radial-gradient(ellipse at center, rgba(255, 214, 140, 0.12) 48%, rgba(34, 18, 8, 0.42) 100%);
 }
 
 #hud {
