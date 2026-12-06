@@ -20,7 +20,22 @@ def select_collections(prefixes):
                 obj.select_set(True)
 
 
+def prepare_foliage_for_export():
+    """Convert EEVEE ShaderToRGB foliage mats to Principled BSDF for glTF/FBX export."""
+    for mat in bpy.data.materials:
+        if mat.name.startswith("Foliage_") and mat.use_nodes:
+            col_val = tuple(mat.diffuse_color[:3])
+            nt = mat.node_tree
+            nt.nodes.clear()
+            out = nt.nodes.new("ShaderNodeOutputMaterial")
+            bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+            bsdf.inputs["Base Color"].default_value = (*col_val, 1.0)
+            bsdf.inputs["Roughness"].default_value = 0.84
+            nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+
 def export_environment():
+    prepare_foliage_for_export()
     select_collections(("World_",))
     glb_path = os.path.join(EXPORTS_DIR, "myanmar_schoolyard_env.glb")
     fbx_path = os.path.join(EXPORTS_DIR, "myanmar_schoolyard_env.fbx")

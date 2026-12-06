@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Myanmar Childhood World — ရွှေသဇင် ကျောင်းသားဘဝ (Playable 3D Demo)</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loading-screen">
+    <div class="loading-title">အ.ထ.က (၁) ရွှေသဇင် — Shwe Thazin Story World</div>
+    <div class="loading-sub">
+      Loading the 4-district open-world BEHS campus, green football stadium, Banyan play grove, and neighborhood teashop street...
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="loading-progress"></div></div>
+    <div id="loading-status" style="font-size:12px;opacity:0.85;">Initializing WebGL 3D world...</div>
+  </div>
+
+  <canvas id="game-canvas"></canvas>
+  <div id="film-overlay"></div>
+  <div id="toast-banner"></div>
+
+  <div id="hud">
+    <!-- Top Row -->
+    <div class="hud-row">
+      <div class="panel status-card">
+        <div class="game-brand">
+          <span class="brand-title">ရွှေသဇင် ကျောင်းသားဘဝ</span>
+          <span class="clock-pill" id="clock-display">12:30 PM</span>
+        </div>
+        <div class="district-label" id="district-title">ကျောင်းဝင်းကြီး • School Quadrangle</div>
+        <div class="district-sub" id="district-sub">B.E.H.S (1) Shwe Thazin • Lunch Recess</div>
+        <div class="stats-bar">
+          <div class="stat-chip" id="stat-kyat">💰 500 ကျပ်</div>
+          <div class="stat-chip" id="stat-goals">⚽ Goals: 0</div>
+          <div class="stat-chip" id="stat-marbles">🔮 ဂေါ်လီ: 0</div>
+          <div class="stat-chip" id="stat-quests">📖 Story: 0/5</div>
+        </div>
+      </div>
+
+      <div class="right-cluster">
+        <div class="panel minimap-wrap">
+          <canvas id="minimap" width="170" height="142"></canvas>
+          <div class="minimap-caption">★ Next Story Spot · ⚽ Ball · ▲ You</div>
+        </div>
+        <div class="controls-bar">
+          <select id="teleport-select" class="btn" title="Quick Travel District">
+            <option value="">🗺 Travel District...</option>
+            <option value="quad">🏫 School Quad</option>
+            <option value="balcony">🏛 2nd Floor Balcony</option>
+            <option value="stadium">⚽ Green Football Field</option>
+            <option value="banyan">🌳 Banyan Play Grove</option>
+            <option value="teashop">☕ Teashop &amp; Comic Street</option>
+          </select>
+          <button id="btn-grain" class="btn" type="button">🎞 Film: Crisp</button>
+          <button id="btn-audio" class="btn" type="button">🔊 Sound: On</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Row -->
+    <div class="hud-row bottom-row">
+      <div class="panel quest-card">
+        <div class="quest-header">
+          <span>Storyboard Chapters · ကျောင်းသားမှတ်တမ်း</span>
+          <span id="story-progress-text">Chapter 1</span>
+        </div>
+        <ul class="quest-list" id="quest-list"></ul>
+      </div>
+
+      <div class="center-prompts">
+        <button id="interact-prompt" type="button">[E] Interact</button>
+        <div class="controls-legend">
+          <kbd>W A S D</kbd> Walk · <kbd>Shift</kbd> Run · <kbd>Space</kbd> Jump / Kick ·
+          <kbd>E</kbd> Interact · Drag Mouse to Orbit Camera
+        </div>
+      </div>
+
+      <div class="panel dpad-card" aria-label="Touch Movement Pad">
+        <button class="dpad-btn" id="btn-kick-touch" title="Jump or Kick">⚽</button>
+        <button class="dpad-btn" data-dir="up">▲</button>
+        <button class="dpad-btn" id="btn-use-touch" title="Interact">E</button>
+        <button class="dpad-btn" data-dir="left">◀</button>
+        <button class="dpad-btn" data-dir="down">▼</button>
+        <button class="dpad-btn" data-dir="right">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Storybook / Mini-game Modal -->
+  <div id="story-modal">
+    <div class="story-card">
+      <div class="story-badge" id="modal-badge">Story Encounter</div>
+      <h2 class="story-title" id="modal-title">Title</h2>
+      <div class="story-body" id="modal-body">Description</div>
+      <div id="minigame-stage">
+        <div id="minigame-instructions" style="font-size:13px;font-weight:700;"></div>
+        <div class="meter-track">
+          <div class="meter-zone"></div>
+          <div class="meter-cursor" id="meter-cursor"></div>
+        </div>
+        <div id="minigame-result" style="font-size:12.5px;font-weight:700;min-height:18px;"></div>
+      </div>
+      <div class="story-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
