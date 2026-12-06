@@ -734,9 +734,9 @@ def animate_walk_cycle(arm_obj):
 
     bpy.ops.object.mode_set(mode='OBJECT')
 
-    # Walk down the stepping-stone path across the sunlit courtyard (2.88m over 4 cycles = 0.72m/cycle)
-    start_pos = Vector((-0.45, 2.05, 0.0))
-    end_pos = Vector((-0.85, -0.80, 0.0))
+    # Walk down the stepping-stone path beside the green football field & flagpole plaza
+    start_pos = Vector((0.35, 2.20, 0.0))
+    end_pos = Vector((-0.25, -0.62, 0.0))
     travel = end_pos - start_pos
     yaw = math.atan2(travel.x, -travel.y)
     arm_obj.rotation_euler = (0.0, 0.0, yaw)
@@ -779,13 +779,13 @@ def build_character_and_walk():
         make_painterly_mat("Char_EyeWhite", (0.99, 0.99, 0.98), (0.94, 0.94, 0.94), roughness=0.25),
         make_painterly_mat("Char_EyeDark", (0.05, 0.04, 0.04), (0.02, 0.02, 0.02), roughness=0.12, coat=0.95),
         make_painterly_mat("Char_Mouth", (0.56, 0.22, 0.19), (0.42, 0.14, 0.12), roughness=0.55),
-        make_painterly_mat("Char_ShirtWhite", (0.97, 0.95, 0.91), (0.88, 0.85, 0.79), noise_scale=7.0, roughness=0.78),
-        make_plaid_mat("Char_LongyiPlaid", (0.18, 0.46, 0.31), (0.11, 0.32, 0.22), (0.68, 0.54, 0.22), scale=26.0, roughness=0.80),
-        make_painterly_mat("Char_LongyiBand", (0.11, 0.31, 0.20), (0.07, 0.22, 0.14), roughness=0.82),
-        make_painterly_mat("Char_CapTerracotta", (0.76, 0.34, 0.29), (0.60, 0.24, 0.20), noise_scale=9.0, roughness=0.68),
-        make_painterly_mat("Char_SlateBlue", (0.31, 0.48, 0.64), (0.21, 0.35, 0.49), roughness=0.58),
-        make_painterly_mat("Char_MustardGold", (0.74, 0.55, 0.19), (0.58, 0.41, 0.12), roughness=0.55),
-        make_painterly_mat("Char_BagSage", (0.36, 0.49, 0.41), (0.26, 0.37, 0.30), noise_scale=10.0, roughness=0.82),
+        make_painterly_mat("Char_ShirtWhite", (0.98, 0.96, 0.91), (0.89, 0.85, 0.78), noise_scale=7.0, roughness=0.78),
+        make_plaid_mat("Char_LongyiPlaid", (0.14, 0.45, 0.28), (0.08, 0.30, 0.19), (0.76, 0.58, 0.18), scale=28.0, roughness=0.78),
+        make_painterly_mat("Char_LongyiBand", (0.09, 0.29, 0.18), (0.06, 0.20, 0.12), roughness=0.82),
+        make_painterly_mat("Char_CapTerracotta", (0.82, 0.30, 0.24), (0.62, 0.20, 0.16), noise_scale=9.0, roughness=0.66),
+        make_painterly_mat("Char_SlateBlue", (0.24, 0.48, 0.72), (0.16, 0.34, 0.54), roughness=0.55),
+        make_painterly_mat("Char_MustardGold", (0.82, 0.60, 0.16), (0.62, 0.42, 0.10), roughness=0.52),
+        make_painterly_mat("Char_BagSage", (0.30, 0.50, 0.38), (0.20, 0.36, 0.27), noise_scale=10.0, roughness=0.80),
         make_plaid_mat("Char_StrapPlaid", (0.35, 0.46, 0.56), (0.76, 0.82, 0.86), (0.22, 0.29, 0.38), scale=38.0, roughness=0.84),
     ]
     idx = {
