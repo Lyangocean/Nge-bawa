@@ -17,6 +17,7 @@ __pycache__/
 [Oo]bj/
 [Bb]uild/
 [Bb]uilds/
+!PlayablePrototype/vendor/three/build/
 [Ll]ogs/
 [Uu]ser[Ss]ettings/
 [Mm]emoryCaptures/
