@@ -1,0 +1,11 @@
+# Keep scripts with Unix line endings (Blender/Godot/bash all accept LF)
+* text=auto eol=lf
+*.blend binary
+*.glb binary
+*.fbx binary
+*.png binary
+*.jpg binary
+*.wav binary
+*.ogg binary
+*.ttf binary
+*.otf binary
