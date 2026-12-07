@@ -1,0 +1,7 @@
+# Nge Bawa | Chapter 2: Gyin practice
+- Isolated desktop build: Prototypes/BanyanGyin3D. Regular story launches can open practice after either caretaker outcome by pressing 2 or tapping the optional Burmese button. --preview-gyin starts inside practice in memory only.
+- Drag and release on the wooden top board or use Left/Right to change the pull and Space to spin. Tap the spin button for a no-drag alternative. Esc or the Burmese return button takes the player back to the same conversation. No points, fail condition, deadline, or story gating. It's a game approximation, not a claim about official local rules.
+- Charge changes the spin's speed. Reduced Motion keeps the top still and confirms the attempt in text. The cloth/character from Claude are not part of this build; the player remains the old labeled model.
+- Verification: both caretaker paths, keyboard charge and spin, simulated viewport drag, ignoring a second finger, reduced-motion fixed rendering state, replay, modal cleanup and return to the same player position/camera/dialogue and unchanged checkpoint. Both paper-boat paths and older First Rain checkpoints rechecked. No physical touchscreen test.
+- Files: scripts/gyin_practice.gd (actual Codex-generated overlay), scripts/first_rain_slice.gd (story handoff), tests/gyin_practice.gd and project.godot (separate build). No shared assets or approved branches changed.
+- Next: first playable scene of Chapter 3, Lantern Night.

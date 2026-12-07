@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="768" viewBox="0 0 768 768">
+  <!--
+    2D UV-swap face sheet, 3x3 cells of 256 px, transparent background.
+    Cell layout matches the face overlay mesh built in face_expression_controller.gd:
+    eyes centred at (78,87) and (178,87), mouth around (128,164). Thanaka cheek patches
+    are on the head mesh itself, so cells carry no blush.
+    0 happy  1 cat-smile  2 blink  | 3 laugh  4 gasp  5 wink | 6 sneaky  7 starry  8 bliss
+    Ink is warm brown (#3b2620), never pure black.
+  -->
+  <defs>
+    <g id="eyeL"><ellipse cx="78" cy="86" rx="21" ry="28" fill="#3b2620"/><ellipse cx="71" cy="75" rx="8.5" ry="9.5" fill="#fff"/><circle cx="86" cy="98" r="4" fill="#fff" opacity="0.9"/></g>
+    <g id="eyeR"><ellipse cx="178" cy="86" rx="21" ry="28" fill="#3b2620"/><ellipse cx="171" cy="75" rx="8.5" ry="9.5" fill="#fff"/><circle cx="186" cy="98" r="4" fill="#fff" opacity="0.9"/></g>
+    <g id="browsSoft" fill="none" stroke="#3b2620" stroke-width="6" stroke-linecap="round"><path d="M60 50 Q78 42 94 49"/><path d="M162 49 Q178 42 196 50"/></g>
+    <g id="happyArcs" fill="none" stroke="#3b2620" stroke-width="10" stroke-linecap="round"><path d="M56 96 Q78 64 100 96"/><path d="M156 96 Q178 64 200 96"/></g>
+    <path id="openGrin" d="M102 150 L154 150 Q152 196 128 196 Q104 196 102 150 Z" fill="#b5483f" stroke="#3b2620" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse id="tongue" cx="128" cy="184" rx="14" ry="8" fill="#f08a7e"/>
+    <path id="teeth" d="M106 153 L150 153 L149 161 Q128 164 107 161 Z" fill="#fffaf2"/>
+    <polygon id="star" points="0,-31 8.5,-11 30,-10 13,5 19,26 0,14 -19,26 -13,5 -30,-10 -8.5,-11" fill="#ffd646" stroke="#3b2620" stroke-width="4" stroke-linejoin="round"/>
+  </defs>
+
+  <!-- 0: happy neutral smile -->
+  <g transform="translate(0,0)">
+    <use href="#eyeL"/><use href="#eyeR"/>
+    <path d="M108 160 Q128 180 148 160" fill="none" stroke="#3b2620" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- 1: cozy ^_^ cat-smile -->
+  <g transform="translate(256,0)">
+    <use href="#happyArcs"/>
+    <path d="M104 160 Q116 174 128 161 Q140 174 152 160" fill="none" stroke="#3b2620" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 2: peaceful blink -->
+  <g transform="translate(512,0)">
+    
+    <g fill="none" stroke="#3b2620" stroke-width="7" stroke-linecap="round"><path d="M56 88 Q78 106 100 88"/><path d="M156 88 Q178 106 200 88"/></g>
+    <path d="M110 162 Q128 176 146 162" fill="none" stroke="#3b2620" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- 3: big open laugh :D -->
+  <g transform="translate(0,256)">
+    <use href="#eyeL"/><use href="#eyeR"/>
+    <use href="#openGrin"/><use href="#tongue"/>
+  </g>
+
+  <!-- 4: surprised / amazed :O -->
+  <g transform="translate(256,256)">
+    <g fill="none" stroke="#3b2620" stroke-width="6" stroke-linecap="round"><path d="M58 40 Q78 30 96 38"/><path d="M160 38 Q178 30 198 40"/></g>
+    <circle cx="78" cy="86" r="25" fill="#3b2620"/><circle cx="71" cy="76" r="9" fill="#fff"/>
+    <circle cx="178" cy="86" r="25" fill="#3b2620"/><circle cx="171" cy="76" r="9" fill="#fff"/>
+    <ellipse cx="128" cy="170" rx="12" ry="15" fill="#b5483f" stroke="#3b2620" stroke-width="5"/>
+  </g>
+
+  <!-- 5: playful wink ;D -->
+  <g transform="translate(512,256)">
+    <use href="#eyeL"/>
+    <path d="M162 76 L194 90 L162 102" fill="none" stroke="#3b2620" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#openGrin"/><use href="#tongue"/>
+  </g>
+
+  <!-- 6: determined / sneaky squint -->
+  <g transform="translate(0,512)">
+    <g fill="none" stroke="#3b2620" stroke-width="7" stroke-linecap="round"><path d="M58 58 L96 70"/><path d="M160 70 L198 58"/></g>
+    <path d="M60 84 L96 84 Q94 106 78 106 Q62 106 60 84 Z" fill="#3b2620"/><circle cx="72" cy="90" r="4.5" fill="#fff"/>
+    <path d="M160 84 L196 84 Q194 106 178 106 Q162 106 160 84 Z" fill="#3b2620"/><circle cx="172" cy="90" r="4.5" fill="#fff"/>
+    <path d="M108 168 Q130 176 150 156" fill="none" stroke="#3b2620" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- 7: starry-eyed awe (rare treasure!) -->
+  <g transform="translate(256,512)">
+    
+    <use href="#star" transform="translate(78,88)"/><use href="#star" transform="translate(178,88)"/>
+    <use href="#openGrin"/><use href="#tongue"/>
+  </g>
+
+  <!-- 8: blissful big grin (gliding / sliding) -->
+  <g transform="translate(512,512)">
+    <use href="#happyArcs"/>
+    <use href="#openGrin"/><use href="#teeth"/><use href="#tongue"/>
+  </g>
+</svg>

@@ -1,0 +1,862 @@
+extends Node
+
+signal practice_closed
+
+const TITLES: Array[String] = ["ကျောင်းသင်ပုန်း", "ကျောင်းခေါင်းလောင်း", "စက္ကူလှေ", "", "သူငယ်ချင်း လှေ"]
+const BOARD: String = "မိုးတိတ်ရင် သင်ပုန်းညာဘက်မှာ ဆုံမယ်။ စက္ကူလှေ ယူလာခဲ့ဦး။ — လှေ"
+const EARLY: String = "ဒီမှာ လှေလွှတ်လို့ရမယ်။ သင်ပုန်းက စာဖတ်ပြီး လှေနဲ့ အရင်စကားပြောဦး။"
+const REPLIES: Array[String] = ["လှေ — အေး၊ ငါ့လှေကို ကူထုတ်ပေး။ နှစ်စင်း ယှဉ်လွှတ်ကြမယ်။", "လှေ — ကဲ၊ မင်းလှေ အရင်လွှတ်။ ငါ့လှေ ငါဆွဲထုတ်မယ်။"]
+const ENDINGS: Array[String] = ["နှစ်စင်း ယှဉ်မျောသွားတယ်။ လှေက သူ့စက္ကူလှေကို ဆယ်လိုက်တယ်။", "မင်းလှေ ရေထွက်ပေါက်ကို အရင်ရောက်တယ်။ လှေက သူ့လှေကို ဆွဲထုတ်ပြီး ခေါက်ရာကို ဖိလိုက်တယ်။"]
+const OFFSETS: Array[Vector3] = [Vector3(0, 0, -2.3), Vector3(2.6, 0, 0.8), Vector3(-2.3, 0, 1.3), Vector3(1.9, 0, -2.0)]
+const RANGE: float = 1.35
+var _player: CharacterBody3D
+var _world_view: SubViewport
+var _spawn: Vector3
+var _spots: Array[Vector3] = []
+var _audio: AudioStreamPlayer
+var _rain: AudioStreamPlayer
+var _rain_enabled: bool = true
+var _rain_button: CheckButton
+var _action: Button
+var _panel: PanelContainer
+var _scroll: ScrollContainer
+var _title: Label
+var _body: Label
+var _settings: VBoxContainer
+var _volume: HSlider
+var _reduce: CheckButton
+var _close_button: Button
+var _fade: Tween
+var _open: int = -1
+var _directed: bool = false
+
+const GawLi = preload("res://scripts/embedded_gaw_li.gd")
+const BOARD_SIZE := Vector2(640, 360)
+var _practice_button: Button
+var _cover: ColorRect
+var _board: TextureRect
+var _back: Button
+var _practice_view: SubViewport
+var _practice: GawLi
+var _parked_mode: Node.ProcessMode
+var _touch: TouchControls
+var _touch_mode: Node.ProcessMode
+var _touch_visible: bool
+var _panel_focus: Control
+var _return_finger: int = -1
+
+func install(player: CharacterBody3D, world_view: SubViewport) -> void:
+	_player = player
+	_world_view = world_view
+	_spawn = player.global_position
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	_directed = "--directed-test" in args and "--verify" not in args and "--screenshot" not in args
+	_audio = AudioStreamPlayer.new()
+	add_child(_audio)
+	_audio.stream = _bell_stream()
+	_rain = AudioStreamPlayer.new()
+	add_child(_rain)
+	_rain.stream = _rain_stream()
+	_rain.volume_db = -20.0
+	_make_ui()
+	_set_volume(_volume.value)
+	_set_rain_enabled(true)
+	_bind_orbit_key(&"camera_left", KEY_J)
+	_bind_orbit_key(&"camera_right", KEY_L)
+
+func _bind_orbit_key(action: StringName, keycode: Key) -> void:
+	for event: InputEvent in InputMap.action_get_events(action):
+		if event is InputEventKey:
+			InputMap.action_erase_event(action, event)
+	var binding: InputEventKey = InputEventKey.new()
+	binding.physical_keycode = keycode
+	InputMap.action_add_event(action, binding)
+
+func _physics_process(_delta: float) -> void:
+	if _player == null:
+		return
+	if _spots.is_empty():
+		for offset: Vector3 in OFFSETS:
+			var point: Vector3 = _spawn + offset
+			var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(point + Vector3.UP * 0.65, point + Vector3.DOWN * 2.0, _player.collision_mask, [_player.get_rid()])
+			var hit: Dictionary = _player.get_world_3d().direct_space_state.intersect_ray(ray)
+			var floor_point: Vector3 = hit.get("position", point - Vector3.UP * 0.5)
+			_spots.append(floor_point + Vector3.UP * 0.45)
+			var slot: int = _spots.size() - 1
+			if slot == 1:
+				_make_marker(floor_point, 2)
+			else:
+				_make_story_prop(slot, floor_point)
+		if _directed:
+			_run_directed()
+	var index: int = _near(_player.global_position)
+	_action.visible = _open == -1 and index >= 0
+	if index >= 0:
+		_action.text = TITLES[index] + ("  ·  စကားပြော (E)" if index == 4 else "  ·  ကြည့်ရန် (E)")
+
+func _make_marker(floor_point: Vector3, number: int) -> void:
+	var marker: Label3D = Label3D.new()
+	marker.text = str(number)
+	marker.font_size = 56
+	marker.outline_size = 10
+	marker.modulate = Color("ffe7a1")
+	marker.pixel_size = 0.005
+	marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_world_view.add_child(marker)
+	marker.global_position = floor_point + Vector3.UP * 0.8
+
+func _near(position: Vector3) -> int:
+	var nearest: int = -1
+	var limit: float = RANGE * RANGE
+	for i: int in range(_spots.size()):
+		var distance: float = position.distance_squared_to(_spots[i])
+		if distance <= limit:
+			nearest = i
+			limit = distance
+	return 4 if nearest == 3 else nearest
+
+func _dispatch(position: Vector3) -> bool:
+	var index: int = _near(position)
+	if _open != -1 or index < 0:
+		return false
+	_show(index)
+	return true
+
+func _interact() -> void:
+	_dispatch(_player.global_position)
+
+func _input(event: InputEvent) -> void:
+	if _cover != null and _cover.visible:
+		_practice_input(event)
+		return
+	if _player == null or not event is InputEventKey:
+		return
+	var key: InputEventKey = event as InputEventKey
+	if not key.pressed or key.echo:
+		return
+	var handled: bool = true
+	if key.physical_keycode == KEY_E or key.keycode == KEY_E:
+		handled = _dispatch(_player.global_position)
+	elif key.physical_keycode == KEY_1 or key.keycode == KEY_1:
+		handled = _story_action(0)
+	elif key.physical_keycode == KEY_2 or key.keycode == KEY_2:
+		handled = _story_action(1)
+	elif key.keycode == KEY_F1:
+		_toggle_settings()
+	elif key.physical_keycode == KEY_C or key.keycode == KEY_C:
+		_player.call(&"recenter_camera")
+	elif key.physical_keycode == KEY_H or key.keycode == KEY_H:
+		_player.call(&"start_camera_glance")
+	elif key.keycode == KEY_ESCAPE:
+		_player.call(&"cancel_camera_glance")
+		if _open != -1:
+			_dismiss()
+		else:
+			handled = false
+	else:
+		handled = false
+	if handled:
+		get_viewport().set_input_as_handled()
+
+func _button(parent: Control, caption: String, callback: Callable) -> Button:
+	var button: Button = Button.new()
+	button.text = caption
+	button.focus_mode = Control.FOCUS_CLICK
+	button.custom_minimum_size.y = 44
+	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	parent.add_child(button)
+	button.pressed.connect(callback)
+	return button
+
+func _line(parent: Control, caption: String) -> Label:
+	var label: Label = Label.new()
+	label.text = caption
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	parent.add_child(label)
+	return label
+
+func _make_ui() -> void:
+	var layer: CanvasLayer = CanvasLayer.new()
+	layer.layer = 30
+	add_child(layer)
+	var root_ui: Control = Control.new()
+	root_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(root_ui)
+	root_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var theme: Theme = Theme.new()
+	theme.default_font = preload("res://assets/fonts/NotoSansMyanmar-Variable.ttf")
+	theme.default_font_size = 18
+	root_ui.theme = theme
+	var model_label: Label = Label.new()
+	model_label.text = "ဇာတ်ကောင်မော်ဒယ်အဟောင်း · Old character model"
+	model_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	model_label.add_theme_font_size_override("font_size", 13)
+	model_label.add_theme_color_override("font_color", Color("e1e9e5"))
+	model_label.add_theme_color_override("font_outline_color", Color("243437"))
+	model_label.add_theme_constant_override("outline_size", 4)
+	root_ui.add_child(model_label)
+	model_label.position = Vector2(12, 12)
+	var settings_button: Button = _button(root_ui, "ချိန်ညှိရန်", _toggle_settings)
+	settings_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	settings_button.offset_left = -145
+	settings_button.offset_right = -12
+	settings_button.offset_top = 12
+	_action = _button(root_ui, "ကြည့်ရန် (E)", _interact)
+	_action.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_action.offset_top = -122
+	_action.offset_bottom = -78
+	_action.hide()
+	_panel = PanelContainer.new()
+	root_ui.add_child(_panel)
+	_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	var card: StyleBoxFlat = StyleBoxFlat.new()
+	card.bg_color = Color("1d3136")
+	card.set_corner_radius_all(14)
+	for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		card.set_content_margin(side, 16)
+	_panel.add_theme_stylebox_override("panel", card)
+	var column: VBoxContainer = VBoxContainer.new()
+	_panel.add_child(column)
+	_title = _line(column, "")
+	_title.add_theme_font_size_override("font_size", 23)
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(_scroll)
+	var content: VBoxContainer = VBoxContainer.new()
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(content)
+	_body = _line(content, "")
+	_settings = VBoxContainer.new()
+	content.add_child(_settings)
+	_line(_settings, "ခေါင်းလောင်းသံ အတိုးအကျယ်")
+	_volume = HSlider.new()
+	_volume.max_value = 1.0
+	_volume.step = 0.05
+	_volume.value = 0.45
+	_volume.custom_minimum_size.y = 36
+	_settings.add_child(_volume)
+	_volume.value_changed.connect(_set_volume)
+	var preview: Button = _button(_settings, "ခေါင်းလောင်းသံ နားထောင်ရန်", _audio.play.bind(0.0))
+	preview.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_rain_button = CheckButton.new()
+	_rain_button.text = "မိုးသံ"
+	_settings.add_child(_rain_button)
+	_rain_button.toggled.connect(_set_rain_enabled)
+	_reduce = CheckButton.new()
+	_reduce.text = "လှုပ်ရှားမှု လျှော့ရန်"
+	_reduce.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_settings.add_child(_reduce)
+	_reduce.toggled.connect(_set_reduced_motion)
+	_line(_settings, "ကင်မရာ ပြန်တည့်ရန် (C) · ခဏ လှည့်ကြည့်ရန် (H)\nကင်မရာ လှည့်ရန် (J/L, R/F)")
+	_practice_button = _button(content, "ဂေါ်လီ စမ်းပစ်မယ်", _open_practice)
+	_choices.append(_button(column, "", _story_action.bind(0)))
+	_choices.append(_button(column, "", _story_action.bind(1)))
+	_close_button = _button(column, "ပိတ်ရန်", _dismiss)
+	_objective = _line(root_ui, "")
+	_objective.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_objective.offset_top = -76
+	_objective.offset_bottom = -24
+	_objective.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_objective.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_objective.add_theme_font_size_override("font_size", 15)
+	_objective.add_theme_color_override("font_outline_color", Color("243437"))
+	_objective.add_theme_constant_override("outline_size", 6)
+	_refresh_story()
+	root_ui.resized.connect(_fit.bind(root_ui))
+	_fit(root_ui)
+	_panel.hide()
+	_make_practice(root_ui)
+
+func _make_practice(root_ui: Control) -> void:
+	_cover = ColorRect.new()
+	_cover.color = Color("182725")
+	root_ui.add_child(_cover)
+	_cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_board = TextureRect.new()
+	_board.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_board.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cover.add_child(_board)
+	_practice_view = SubViewport.new()
+	_practice_view.size = Vector2i(BOARD_SIZE)
+	_practice_view.disable_3d = true
+	_practice_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	_cover.add_child(_practice_view)
+	_practice = GawLi.new()
+	_practice_view.add_child(_practice)
+	_board.texture = _practice_view.get_texture()
+	_back = _button(_cover, "ဇာတ်လမ်းဆီ ပြန်မယ် (Esc)", _close_practice)
+	_cover.resized.connect(_fit_practice)
+	_cover.hide()
+	_cover.process_mode = Node.PROCESS_MODE_DISABLED
+
+func _fit_practice() -> void:
+	var width: float = maxf(1.0, _cover.size.x - 16.0)
+	var height: float = maxf(1.0, _cover.size.y - 68.0)
+	_board.size = BOARD_SIZE * minf(width / BOARD_SIZE.x, height / BOARD_SIZE.y)
+	_board.position = Vector2(8, 8) + (Vector2(width, height) - _board.size) * 0.5
+	_back.size = Vector2(minf(width, 300.0), 44.0)
+	_back.position = Vector2((_cover.size.x - _back.size.x) * 0.5, _cover.size.y - 52.0)
+
+func _open_practice() -> void:
+	if _cover.visible or _open != 4 or _phase != Phase.FRIEND:
+		return
+	_panel_focus = get_viewport().gui_get_focus_owner()
+	if is_instance_valid(_panel_focus):
+		_panel_focus.release_focus()
+	_parked_mode = _player.process_mode
+	_player.process_mode = Node.PROCESS_MODE_DISABLED
+	for child: Node in get_parent().get_children():
+		if child is TouchControls:
+			_touch = child as TouchControls
+			break
+	if is_instance_valid(_touch):
+		_touch_mode = _touch.process_mode
+		_touch_visible = _touch.visible
+		var pad := _touch.pad
+		if pad.stick_finger != -1:
+			pad._apply_stick(Vector2.ZERO)
+		if pad.jump_finger != -1:
+			Input.action_release(&"jump")
+		if pad.sprint_on:
+			pad._set_sprint(false)
+		pad.stick_finger = -1
+		pad.jump_finger = -1
+		pad.stick_knob = Vector2.ZERO
+		pad.queue_redraw()
+		_touch.process_mode = Node.PROCESS_MODE_DISABLED
+		_touch.hide()
+	_return_finger = -1
+	_practice._restart()
+	_cover.process_mode = Node.PROCESS_MODE_INHERIT
+	_practice_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_cover.show()
+	_fit_practice()
+
+func _close_practice() -> void:
+	if not _cover.visible:
+		return
+	_cover.hide()
+	_cover.process_mode = Node.PROCESS_MODE_DISABLED
+	_practice_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	_practice._restart()
+	_player.process_mode = _parked_mode
+	if is_instance_valid(_touch):
+		_touch.visible = _touch_visible
+		_touch.process_mode = _touch_mode
+	_touch = null
+	if is_instance_valid(_panel_focus) and _panel_focus.is_visible_in_tree():
+		_panel_focus.grab_focus()
+	_panel_focus = null
+	practice_closed.emit()
+
+func _practice_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		get_viewport().set_input_as_handled()
+		if event.keycode == KEY_ESCAPE or event.physical_keycode == KEY_ESCAPE:
+			if event.pressed and not event.echo:
+				_close_practice()
+		else:
+			_practice_view.push_input(event, true)
+		return
+	if not (event is InputEventMouse or event is InputEventScreenTouch or event is InputEventScreenDrag):
+		return
+	if event.device == InputEvent.DEVICE_ID_EMULATION:
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventScreenTouch:
+		var over_back: bool = _back.get_global_rect().has_point(event.position)
+		if event.pressed and over_back and _return_finger == -1:
+			_return_finger = event.index
+		if event.index == _return_finger:
+			get_viewport().set_input_as_handled()
+			if not event.pressed:
+				_return_finger = -1
+				if over_back and not event.canceled:
+					_close_practice.call_deferred()
+			return
+	var local_event: InputEvent = _board.make_input_local(event)
+	var point: Vector2 = local_event.get("position")
+	if Rect2(Vector2.ZERO, _board.size).has_point(point) or _practice.pointer != GawLi.NONE:
+		get_viewport().set_input_as_handled()
+		var to_board := Transform2D(0.0, BOARD_SIZE / _board.size, 0.0, Vector2.ZERO)
+		_practice_view.push_input(local_event.xformed_by(to_board), true)
+	elif not event is InputEventMouse:
+		get_viewport().set_input_as_handled()
+
+func _fit(root_ui: Control) -> void:
+	var half: Vector2 = Vector2(minf(248.0, maxf(0.0, root_ui.size.x * 0.5 - 12.0)), minf(160.0, maxf(0.0, root_ui.size.y * 0.5 - 12.0)))
+	_panel.offset_left = -half.x
+	_panel.offset_right = half.x
+	_panel.offset_top = -half.y
+	_panel.offset_bottom = half.y
+	var action_half: float = minf(165.0, half.x)
+	_action.offset_left = -action_half
+	_action.offset_right = action_half
+	_objective.offset_left = -half.x
+	_objective.offset_right = half.x
+
+func _toggle_settings() -> void:
+	if _open == 3:
+		_dismiss()
+	else:
+		_resume = _open if _open in [0, 2, 4] else -1
+		_show(3)
+
+func _dismiss() -> void:
+	var previous: int = _resume if _open == 3 else -1
+	_resume = -1
+	if previous >= 0:
+		_show(previous)
+	else:
+		_close()
+
+func _show(index: int) -> void:
+	_close()
+	_open = index
+	_action.hide()
+	_settings.visible = index == 3
+	_body.visible = index != 3
+	_title.text = "ချိန်ညှိရန်" if index == 3 else TITLES[index]
+	if index == 0 and _phase == Phase.NOTE:
+		_phase = Phase.FRIEND
+	_refresh_story()
+	_panel.show()
+	_scroll.scroll_vertical = 0
+	_close_button.grab_focus()
+	if index == 0 and not _reduce.button_pressed:
+		_panel.modulate.a = 0.65
+		_fade = create_tween()
+		_fade.tween_property(_panel, "modulate:a", 1.0, 0.22)
+	if index == 1:
+		_audio.play()
+
+func _close() -> void:
+	if _fade != null:
+		_fade.kill()
+		_fade = null
+	_panel.modulate.a = 1.0
+	_panel.hide()
+	_open = -1
+	_objective.visible = _phase != Phase.DONE
+
+func _set_volume(value: float) -> void:
+	_audio.volume_db = -80.0 if value <= 0.0 else linear_to_db(value)
+
+func _set_reduced_motion(enabled: bool) -> void:
+	_player.call(&"set_reduced_camera_motion", enabled)
+	if enabled and _fade != null:
+		_fade.kill()
+		_fade = null
+		_panel.modulate.a = 1.0
+
+func _set_rain_enabled(enabled: bool) -> void:
+	_rain_enabled = enabled
+	_rain_button.set_pressed_no_signal(enabled)
+	if enabled:
+		if not _rain.playing:
+			_rain.play()
+	else:
+		_rain.stop()
+
+func _rain_stream() -> AudioStreamWAV:
+	var wav: AudioStreamWAV = AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = 22050
+	var sample_count: int = wav.mix_rate * 4
+	var noise: PackedFloat32Array = PackedFloat32Array()
+	noise.resize(sample_count)
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 41823
+	for i: int in range(sample_count):
+		noise[i] = rng.randf_range(-1.0, 1.0)
+	var pcm: PackedByteArray = PackedByteArray()
+	pcm.resize(sample_count * 2)
+	# Wrap the filter taps so the loop boundary behaves like any other sample.
+	for i: int in range(sample_count):
+		var textured: float = 0.38 * noise[i] + 0.28 * noise[posmod(i - 1, sample_count)] + 0.18 * noise[posmod(i - 2, sample_count)] + 0.16 * noise[posmod(i - 5, sample_count)]
+		var swell: float = 0.85 + 0.15 * cos(TAU * float(i) / float(sample_count))
+		pcm.encode_s16(i * 2, roundi(5600.0 * textured * swell))
+	wav.data = pcm
+	wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	wav.loop_end = sample_count
+	return wav
+
+func _bell_stream() -> AudioStreamWAV:
+	var wav: AudioStreamWAV = AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = 22050
+	var pcm: PackedByteArray = PackedByteArray()
+	var note_samples: int = 5292
+	pcm.resize(note_samples * 4)
+	for i: int in range(note_samples * 2):
+		var frequency: float = 523.25 if i < note_samples else 659.25
+		var t: float = float(i % note_samples) / float(wav.mix_rate)
+		var envelope: float = minf(t / 0.012, 1.0) * minf((0.24 - t) / 0.045, 1.0) * exp(-9.0 * t)
+		var phase: float = TAU * frequency * t
+		pcm.encode_s16(i * 2, roundi(7800.0 * envelope * (sin(phase) + 0.15 * sin(phase * 2.01))))
+	wav.data = pcm
+	return wav
+
+func _run_directed() -> void:
+	var unique: Dictionary = {}
+	for spot: Vector3 in _spots:
+		unique[spot] = true
+	var rejected: bool = not _dispatch(_spawn)
+	var opened: bool = _dispatch(_spots[0]) and _open == 0 and _body.text == BOARD and _fade != null
+	_close()
+	var closed: bool = _open == -1 and not _panel.visible
+	_directed_key(KEY_F1)
+	_volume.value = 0.2
+	var volume_works: bool = is_equal_approx(_audio.volume_db, linear_to_db(0.2))
+	_rain_button.button_pressed = false
+	var muted: bool = not _rain_enabled and not _rain.playing and not _rain_button.button_pressed and _open == 3 and is_equal_approx(_audio.volume_db, linear_to_db(0.2))
+	_close()
+	var pivot: Node3D = _player.get("cam_pivot") as Node3D
+	var facing: float = 0.65
+	_player.set("_facing", facing)
+	var target_yaw: float = wrapf(facing + PI, -PI, PI)
+	_player.call(&"_update_camera_angles", 0.25, Vector2(1.0, -1.0))
+	var orbited: Vector3 = pivot.rotation
+	_player.call(&"_update_camera_angles", 0.25, Vector2.ZERO)
+	var exploration_steady: bool = pivot.rotation.is_equal_approx(orbited)
+	_directed_key(KEY_C)
+	_player.call(&"_update_camera_angles", 0.05, Vector2.ZERO)
+	var yaw_before: float = absf(angle_difference(orbited.y, target_yaw))
+	var yaw_during: float = absf(angle_difference(pivot.rotation.y, target_yaw))
+	var eased: bool = yaw_during > 0.01 and yaw_during < yaw_before and not is_equal_approx(pivot.rotation.x, orbited.x)
+	for i: int in range(90):
+		_player.call(&"_update_camera_angles", 1.0 / 60.0, Vector2.ZERO)
+	var centered: bool = absf(angle_difference(pivot.rotation.y, target_yaw)) < 0.002 and is_equal_approx(pivot.rotation.x, -0.3)
+	var rest: Vector3 = pivot.rotation
+	_directed_key(KEY_H)
+	_player.call(&"_update_camera_angles", 0.35, Vector2.ZERO)
+	var glanced: bool = not pivot.rotation.is_equal_approx(rest)
+	_directed_key(KEY_ESCAPE)
+	var skipped: bool = pivot.rotation.is_equal_approx(rest)
+	_directed_key(KEY_H)
+	_player.call(&"_update_camera_angles", 0.35, Vector2.ZERO)
+	var glanced_again: bool = not pivot.rotation.is_equal_approx(rest)
+	_directed_key(KEY_C)
+	var c_skipped: bool = pivot.rotation.is_equal_approx(rest)
+	_reduce.button_pressed = true
+	_directed_key(KEY_H)
+	_player.call(&"_update_camera_angles", 0.35, Vector2.ZERO)
+	var bypassed: bool = pivot.rotation.is_equal_approx(rest)
+	_player.call(&"_update_camera_angles", 0.25, Vector2(-1.0, 1.0))
+	var changed: bool = not pivot.rotation.is_equal_approx(rest)
+	_directed_key(KEY_C)
+	var instant: bool = changed and pivot.rotation.is_equal_approx(rest)
+	var reopened: bool = _dispatch(_spots[0]) and _open == 0 and _fade == null and is_equal_approx(_panel.modulate.a, 1.0)
+	var passed: bool = (
+		_spots.size() == 4 and unique.size() == 4 and rejected and opened and closed and volume_works and reopened
+		and muted and exploration_steady and eased and centered and glanced and skipped and glanced_again and c_skipped and bypassed and instant
+	)
+	if not passed:
+		print("FIRST_RAIN_CHAPTER_SETUP=FAIL")
+	var story_passed: bool = await _test_story()
+	passed = passed and story_passed
+	print("FIRST_RAIN_DIRECTED_TEST=PASS" if passed else "FIRST_RAIN_DIRECTED_TEST=FAIL")
+	get_tree().quit(0 if passed else 1)
+
+func _directed_key(keycode: Key) -> void:
+	var event: InputEventKey = InputEventKey.new()
+	event.keycode = keycode
+	event.pressed = true
+	_input(event)
+
+enum Phase { NOTE, FRIEND, BOAT, DONE }
+const GOALS: Array[String] = ["သင်ပုန်းက စာဖတ်ပါ", "သင်ပုန်းညာဘက်က လှေနဲ့ စကားပြောပါ", "ရေအိုင်မှာ စက္ကူလှေ လွှတ်ပါ", ""]
+var _phase: Phase = Phase.NOTE
+var _branch: int = -1
+var _resume: int = -1
+var _choices: Array[Button] = []
+var _objective: Label
+var _boat: MeshInstance3D
+var _boat_start: Vector3
+var _friend_boat: MeshInstance3D
+var _friend_boat_start: Vector3
+var _drift: Tween
+
+func _refresh_story() -> void:
+	_objective.text = GOALS[_phase]
+	_objective.visible = _open == -1 and _phase != Phase.DONE
+	_practice_button.visible = _open == 4 and _phase == Phase.FRIEND
+	_choices[0].hide()
+	_choices[1].hide()
+	match _open:
+		0:
+			_body.text = BOARD
+		1:
+			_body.text = "ကျောင်းခေါင်းလောင်းသံလေး နားထောင်ကြည့်ပါ။"
+		2:
+			_body.text = EARLY if _phase < Phase.BOAT else REPLIES[_branch]
+			if _phase == Phase.BOAT:
+				_choices[0].text = "1 · စက္ကူလှေ လွှတ်မယ်"
+				_choices[0].show()
+			elif _phase == Phase.DONE:
+				_body.text = ENDINGS[_branch] + "\nလှေ — ဒီလှေဦးခေါက်လေး သိမ်းထားမယ်။ သင်္ကြန်ကျမှ ပြန်ထုတ်ကြည့်မယ်။"
+		4:
+			if _phase == Phase.NOTE:
+				_body.text = "လှေ — သင်ပုန်းမှာ စာရေးထားတယ်။ ဖတ်ခဲ့ဦး။"
+			elif _phase == Phase.FRIEND:
+				_body.text = "လှေ — ကိုယ့်နေရာလို ခပ်တည်တည်နေပေါ့။ ဟော၊ ငါ့လှေ ညပ်နေပြီ။ နောက်တစ်ယောက်စာ နေရာပေးဦး။\nမင်း — ငါ့လှေ အခုမှ ရှေ့ရောက်တာ။"
+				_choices[0].text = "1 · အတူ ကူထုတ်မယ်"
+				_choices[1].text = "2 · ရေထွက်ပေါက်ထိ ပြိုင်မယ်"
+				_choices[0].show()
+				_choices[1].show()
+			else:
+				_body.text = REPLIES[_branch] if _phase == Phase.BOAT else "လှေ — နောက်မိုးရွာရင် ထပ်လွှတ်ကြမယ်။"
+
+func _story_action(choice: int) -> bool:
+	if _open == 4 and _phase == Phase.FRIEND:
+		_branch = choice
+		_phase = Phase.BOAT
+	elif _open == 2 and _phase == Phase.BOAT and choice == 0:
+		_phase = Phase.DONE
+		var reduced: bool = _reduce.button_pressed
+		var target: Vector3 = _boat_start + Vector3.RIGHT * 0.85
+		var friend_target: Vector3 = _friend_boat_start + Vector3.RIGHT * 0.70
+		if reduced:
+			_boat.global_position = target
+			if _branch == 0:
+				_friend_boat.global_position = friend_target
+		else:
+			_drift = create_tween().set_parallel()
+			_drift.tween_property(_boat, "global_position", target, 1.25)
+			if _branch == 0:
+				_drift.tween_property(_friend_boat, "global_position", friend_target, 1.25)
+	else:
+		return false
+	_refresh_story()
+	_scroll.scroll_vertical = 0
+	_close_button.grab_focus()
+	return true
+
+func _make_story_prop(slot: int, floor_point: Vector3) -> void:
+	var prop: Node3D = Node3D.new()
+	_world_view.add_child(prop)
+	prop.global_position = floor_point
+	match slot:
+		0:
+			_box(prop, Vector3(1.15, 0.64, 0.09), Vector3.UP * 0.88, Color("244838"))
+			for x: float in [-0.46, 0.46]:
+				_box(prop, Vector3(0.07, 0.6, 0.07), Vector3(x, 0.30, 0), Color("695744"))
+			var chalk: Label3D = Label3D.new()
+			chalk.font = preload("res://assets/fonts/NotoSansMyanmar-Variable.ttf")
+			chalk.text = "ဇွန်လ\nမိုးတိတ်ရင် ဆုံမယ်။"
+			chalk.font_size = 28
+			chalk.outline_size = 0
+			chalk.pixel_size = 0.0024
+			chalk.modulate = Color("f2eddd")
+			prop.add_child(chalk)
+			chalk.position = Vector3(0, 0.91, -0.049)
+			chalk.rotate_y(PI)
+			var reverse: Label3D = chalk.duplicate() as Label3D
+			prop.add_child(reverse)
+			reverse.position.z = 0.049
+			reverse.rotation.y = 0.0
+		2:
+			var water: CylinderMesh = CylinderMesh.new()
+			water.top_radius = 0.86
+			water.bottom_radius = 0.86
+			water.height = 0.018
+			water.radial_segments = 20
+			_mesh(prop, water, Vector3.UP * 0.025, Color("548c9f")).scale.z = 0.57
+			var paper: SurfaceTool = SurfaceTool.new()
+			paper.begin(Mesh.PRIMITIVE_TRIANGLES)
+			var bow := Vector3(0.22, 0.09, 0)
+			var stern := Vector3(-0.22, 0.07, 0)
+			var fold := Vector3(0, 0.14, 0)
+			for side: float in [-1.0, 1.0]:
+				var rim := Vector3(0, 0.064, side * 0.105)
+				paper.set_color(Color("f8eed5") if side > 0 else Color("c9bfa9"))
+				for vertex: Vector3 in [bow, rim, fold, fold, rim, stern]:
+					paper.add_vertex(vertex)
+			paper.generate_normals()
+			_boat = _mesh(prop, paper.commit(), Vector3(-0.42, 0.036, 0), Color.WHITE)
+			_boat.material_override.cull_mode = BaseMaterial3D.CULL_DISABLED
+			_boat.material_override.vertex_color_use_as_albedo = true
+			_boat_start = _boat.global_position
+			_friend_boat = _mesh(prop, _boat.mesh, Vector3(-0.34, 0.04, 0.28), Color("f8dea7"))
+			_friend_boat.material_override.cull_mode = BaseMaterial3D.CULL_DISABLED
+			_friend_boat_start = _friend_boat.global_position
+		3:
+			_box(prop, Vector3(0.36, 0.34, 0.21), Vector3.UP * 0.73, Color("f2eee3"))
+			_box(prop, Vector3(0.29, 0.40, 0.21), Vector3.UP * 0.37, Color("286445"))
+			_box(prop, Vector3(0.23, 0.23, 0.22), Vector3.UP * 1.02, Color("b98160"))
+			_box(prop, Vector3(0.24, 0.085, 0.23), Vector3.UP * 1.12, Color("322a27"))
+			for x: float in [-0.12, 0.12]:
+				_box(prop, Vector3(0.08, 0.28, 0.10), Vector3(x * 1.8, 0.72, 0.02), Color("b98160"))
+				_box(prop, Vector3(0.10, 0.17, 0.13), Vector3(x * 0.65, 0.085, 0.02), Color("634739"))
+			var name_tag: Label3D = Label3D.new()
+			name_tag.font = preload("res://assets/fonts/NotoSansMyanmar-Variable.ttf")
+			name_tag.text = "လှေ"
+			name_tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			name_tag.pixel_size = 0.004
+			prop.add_child(name_tag)
+			name_tag.position.y = 1.34
+
+func _box(parent: Node3D, dimensions: Vector3, at: Vector3, tint: Color) -> void:
+	var box: BoxMesh = BoxMesh.new()
+	box.size = dimensions
+	_mesh(parent, box, at, tint)
+
+func _mesh(parent: Node3D, geometry: Mesh, at: Vector3, tint: Color) -> MeshInstance3D:
+	var instance: MeshInstance3D = MeshInstance3D.new()
+	var material: StandardMaterial3D = StandardMaterial3D.new()
+	material.albedo_color = tint
+	instance.mesh = geometry
+	instance.material_override = material
+	parent.add_child(instance)
+	instance.position = at
+	return instance
+
+func _test_story() -> bool:
+	var checks: Dictionary = {}
+	var replies: Array[String] = []
+	var endings: Array[String] = []
+	for branch: int in range(2):
+		_close()
+		_phase = Phase.NOTE
+		_branch = -1
+		_boat.global_position = _boat_start
+		_friend_boat.global_position = _friend_boat_start
+		_drift = null
+		_audio.stop()
+		_reduce.button_pressed = branch == 0
+		var early: bool = _dispatch(_spots[2]) and _body.text == EARLY and not _choices[0].visible
+		_directed_key(KEY_1)
+		checks["EARLY_HINT_%d" % branch] = early and _phase == Phase.NOTE
+		_close()
+		var gated: bool = _dispatch(_spots[3]) and _open == 4 and not _choices[0].visible
+		_close()
+		var ordered: bool = _dispatch(_spots[0]) and _phase == Phase.FRIEND
+		_close()
+		ordered = _dispatch(_spots[3]) and _choices[0].visible and _choices[1].visible and ordered
+		_directed_key(KEY_F1)
+		_directed_key(KEY_1)
+		var interrupted: bool = _open == 3 and _phase == Phase.FRIEND
+		_directed_key(KEY_F1)
+		checks["SETTINGS_RESUME_%d" % branch] = interrupted and _open == 4 and _choices[1].visible
+		var practice_checks: Dictionary = await _test_practice(branch == 1)
+		for check: String in practice_checks:
+			checks["%s_%d" % [check, branch]] = practice_checks[check]
+		if branch == 0:
+			_directed_key(KEY_1)
+		else:
+			_choices[1].pressed.emit()
+		replies.append(_body.text)
+		checks["BRANCH_%d" % branch] = _branch == branch and _phase == Phase.BOAT and _body.text == REPLIES[branch]
+		_close()
+		ordered = _dispatch(_spots[2]) and _phase == Phase.BOAT and ordered
+		_directed_key(KEY_F1)
+		_directed_key(KEY_ESCAPE)
+		checks["LAUNCH_RESUME_%d" % branch] = _open == 2 and _phase == Phase.BOAT and _choices[0].visible
+		if branch == 0:
+			_directed_key(KEY_1)
+		else:
+			_choices[0].pressed.emit()
+		endings.append(_body.text)
+		var drift: Tween = _drift
+		_directed_key(KEY_1)
+		checks["ORDER_%d" % branch] = gated and ordered and _phase == Phase.DONE and drift == _drift and not _choices[0].visible
+		checks["BELL_OPTIONAL_%d" % branch] = _phase == Phase.DONE and not _audio.playing
+		if drift != null and drift.is_running():
+			await drift.finished
+		if branch == 0:
+			checks["REDUCED_MOTION"] = _phase == Phase.DONE and drift == null and _boat.global_position.is_equal_approx(_boat_start + Vector3.RIGHT * 0.85) and _friend_boat.global_position.is_equal_approx(_friend_boat_start + Vector3.RIGHT * 0.70)
+		else:
+			checks["RACE_BOAT"] = drift != null and _boat.global_position.is_equal_approx(_boat_start + Vector3.RIGHT * 0.85) and _friend_boat.global_position.is_equal_approx(_friend_boat_start)
+	checks["DISTINCT_TEXT"] = replies[0] != replies[1] and endings[0] != endings[1]
+	_phase = Phase.FRIEND
+	_show(4)
+	var sample: Control = Control.new()
+	sample.size = Vector2(480, 270)
+	_fit(sample)
+	await get_tree().process_frame
+	checks["SMALL_LAYOUT"] = _panel.size.x <= 456.0 and _panel.size.y <= 246.0 and _scroll.size.y > 0.0 and _choices[0].size.y >= 44.0 and _choices[1].size.y >= 44.0
+	sample.free()
+	_fit(_panel.get_parent() as Control)
+	var passed: bool = true
+	for check: String in checks:
+		if not checks[check]:
+			print("FIRST_RAIN_%s=FAIL" % check)
+			passed = false
+	return passed
+
+func _practice_test_key(code: Key) -> void:
+	for down: bool in [true, false]:
+		var key := InputEventKey.new()
+		key.keycode = code
+		key.physical_keycode = code
+		key.pressed = down
+		get_viewport().push_input(key, true)
+
+func _practice_test_touch(id: int, at: Vector2, down: bool, device: int = 0) -> void:
+	var event := InputEventScreenTouch.new()
+	event.index = id
+	event.position = _practice_test_point(at)
+	event.pressed = down
+	event.device = device
+	get_viewport().push_input(event, true)
+
+func _practice_test_point(at: Vector2) -> Vector2:
+	return _board.get_global_transform_with_canvas() * (at * _board.size / BOARD_SIZE)
+
+func _test_practice(play: bool) -> Dictionary:
+	var checks: Dictionary = {}
+	var pose: Transform3D = _player.global_transform
+	var camera: Camera3D = _world_view.get_camera_3d()
+	var view_pose: Transform3D = camera.global_transform
+	var mode: Node.ProcessMode = _player.process_mode
+	var panel_text: String = _body.text
+	var resume: int = _resume
+	var branch: int = _branch
+	var instant: Array[bool] = []
+	practice_closed.connect(func() -> void: instant.append(_player.global_transform == pose and camera.global_transform == view_pose), CONNECT_ONE_SHOT)
+	checks["PRACTICE_OFFER"] = _practice_button.is_visible_in_tree()
+	_practice_button.pressed.emit()
+	checks["PRACTICE_READY"] = _cover.visible and _back.is_visible_in_tree() and _practice.phase == GawLi.Phase.READY and _practice.shots == 0
+	checks["PRACTICE_PARKED"] = not _player.can_process() and (_touch == null or (not _touch.visible and not _touch.pad.can_process()))
+	if play:
+		_practice_test_key(KEY_ENTER)
+		checks["PRACTICE_KEYBOARD"] = _practice.phase == GawLi.Phase.SHOT
+		_practice_test_key(KEY_R)
+		checks["PRACTICE_RETRY"] = _practice.phase == GawLi.Phase.READY and _practice.shots == 0
+		var origin: Vector2 = GawLi.ORIGIN
+		var pulled: Vector2 = origin - Vector2(65, 0)
+		_practice_test_touch(4, origin, true)
+		_practice_test_touch(5, origin, true)
+		_practice_test_touch(5, pulled, false)
+		_practice_test_touch(4, pulled, false, InputEvent.DEVICE_ID_EMULATION)
+		checks["PRACTICE_POINTER_OWNER"] = _practice.pointer == 4 and _practice.phase == GawLi.Phase.READY
+		var drag := InputEventScreenDrag.new()
+		drag.index = 4
+		drag.position = _practice_test_point(pulled)
+		get_viewport().push_input(drag, true)
+		checks["PRACTICE_DRAG"] = is_equal_approx(_practice.power, 65.0 / 78.0)
+		_practice_test_touch(4, pulled, false)
+		_practice_test_touch(4, pulled, false)
+		for step: int in range(60):
+			_practice._advance_shot(1.0 / 60.0)
+		_practice_test_key(KEY_ENTER)
+		checks["PRACTICE_RESULT"] = _practice.phase == GawLi.Phase.DONE and _practice.shots == 1 and _practice.score == 1
+		_practice_test_key(KEY_C)
+		_practice_test_key(KEY_H)
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		checks["PRACTICE_CAMERA"] = _player.global_transform == pose and camera.global_transform == view_pose
+		var back_center: Vector2 = _back.get_global_rect().get_center()
+		for down: bool in [true, false]:
+			var touch_back := InputEventScreenTouch.new()
+			touch_back.index = 8
+			touch_back.position = back_center
+			touch_back.pressed = down
+			get_viewport().push_input(touch_back, true)
+		await get_tree().process_frame
+		checks["PRACTICE_TOUCH_BACK"] = not _cover.visible
+	else:
+		_practice_test_key(KEY_ESCAPE)
+	checks["PRACTICE_RETURN"] = not _cover.visible and _player.process_mode == mode and instant == [true] and _open == 4 and _resume == resume and _branch == branch and _phase == Phase.FRIEND and _panel.visible and _body.text == panel_text and _choices[0].visible and _choices[1].visible
+	return checks

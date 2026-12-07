@@ -1,0 +1,6 @@
+# First Rain 3D with optional Gaw Li
+Verified snapshot: Prototypes/FirstRainGawLi3D. The player still uses the old labeled model. The minigame is the existing practice adapted to one optional shot; no win gate, no change to the five-chapter draft.
+
+Route: blackboard, friend, practice button. Drag the shooter back then release, or aim with arrows and press Enter. Retry with R or the visible retry button; return with Esc or the on-screen button. The friend dialogue and either boat choice are still available whether you skip, miss, or hit. The small board is virtual 640x360 and fits available space.
+
+Passed Godot integrated story, camera, keyboard, simulated multi-touch/ownership, input scaling, touch return, touch controls suppression and exact restore-at-close tests. The movement verification suite also passed. Its verbose output names the two debug exit-only objects as an AudioStreamWAV and its playback; no runtime failure observed. Physical touch/phone performance is not confirmed. See FIRST-RAIN-PHONE-PLAYTEST.md for Android setup and the uncoached timing check. Keep APK preparation separate from chapter checkpoint work.

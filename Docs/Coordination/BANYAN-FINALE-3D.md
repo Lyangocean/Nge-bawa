@@ -1,0 +1,6 @@
+# Nge Bawa | Chapter 2 paper-boat finale
+- Isolated preview: Prototypes/BanyanFinale3D. Normal play reaches the banyan finale after either caretaker choice. --preview-turn-marker starts on the finale dialogue in memory and does not read or change regular saves.
+- Place လှေ's folded boat and pass it along to mark the next turn. The boat is a real world-space mesh that appears, moves, and is tucked away once the ending closes. The teacher's toy box sets up Lantern Night.
+- Kept the old playable character and original Burmese story. This is the Chapter 2 story sequence, not a complete 3D game or a finished spinning-top minigame. Existing checkpoint remains Chapter 1 only; no production change.
+- Verified both caretaker/boat routes through actual scene entry, keyboard and simulated viewport touch; cannot skip placing, movement and visibility, same-session closing revisit, unchanged Chapter 1 checkpoint, no-save quick start, and First Rain/banyan regressions. No physical-device claim.
+- Next: an optional, non-gating playtest for spinning the recovered ဂျင်.

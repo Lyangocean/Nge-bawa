@@ -1,0 +1,247 @@
+[
+    {
+        "id":  "ch1",
+        "title":  "First Rain \u0026 Crisp Green Longyi",
+        "season":  "June",
+        "location":  "Assembly \u0026 courtyard",
+        "scenes":  [
+                       {
+                           "title":  "A Gap in the Row",
+                           "body":  "The iron bell rings. Rain dots your new green longyi.\nYou: Is this our row?\nBoat friend: You\u0027re in our row now. Look certain.",
+                           "goal":  "Find a place before assembly begins.",
+                           "options":  [
+                                           {
+                                               "label":  "Step into the gap",
+                                               "result":  "Boat friend shifts one slipper over. At the Mone Zay Tan stall after assembly, they save you a spot again.",
+                                               "delta":  0
+                                           }
+                                       ]
+                       },
+                       {
+                           "title":  "One Marble at the Banyan",
+                           "body":  "Top friend: Here. Try my spare marble.\nBoat friend: If it goes in the mud, call it practice.",
+                           "goal":  "Try Gaw Li in a short storyboard beat. The three-shot drill is in the standalone N2 project.",
+                           "options":  [
+                                           {
+                                               "label":  "Roll one practice shot",
+                                               "result":  "The marble rolls wide. Top friend digs it out with a twig and asks you to come back. Rainwater starts running past the veranda.",
+                                               "delta":  0
+                                           }
+                                       ]
+                       },
+                       {
+                           "title":  "The Bent Bow",
+                           "body":  "Two paper boats squeeze into a gutter. One bends at the bow.\nBoat friend: Make room for one more.\nYou: Mine\u0027s just getting ahead.",
+                           "goal":  "Decide what to do when your friend\u0027s paper boat jams.",
+                           "options":  [
+                                           {
+                                               "label":  "Free the boat together",
+                                               "result":  "The boats touch bows and float out side by side. Boat friend fishes theirs out and pockets it.",
+                                               "delta":  1
+                                           },
+                                           {
+                                               "label":  "Race yours to the drain",
+                                               "result":  "Yours reaches the drain first. Boat friend pulls theirs loose alone, folds the bent bow flat and pockets it.",
+                                               "delta":  0
+                                           }
+                                       ]
+                       }
+                   ]
+    },
+    {
+        "id":  "ch2",
+        "title":  "Turf War Under the Banyan Tree",
+        "season":  "August–September",
+        "location":  "Banyan shade",
+        "scenes":  [
+                       {
+                           "title":  "A Hand over the Top",
+                           "body":  "Red-clay Shun Khwet Pauk cups sit on a root.\nOlder classmate: Our shade. Hand it over.\nTop friend: That\u0027s my grandfather\u0027s Gyin. Give it back.",
+                           "goal":  "Get help after the older classmate takes the wooden top.",
+                           "options":  [
+                                           {
+                                               "label":  "Get Uncle with Top friend",
+                                               "result":  "Boat friend stays by the cups. At the caretaker\u0027s bench, Top friend has to say \u0027Grandfather\u0027 twice before the whole story comes out.",
+                                               "delta":  0
+                                           }
+                                       ]
+                       },
+                       {
+                           "title":  "Wait for the Answer",
+                           "body":  "Uncle catches his own spinning top and closes his hand.\nUncle: What do you want to ask for?\nTop friend: Let me finish this time.",
+                           "goal":  "Settle who asks for the heirloom and what they offer.",
+                           "options":  [
+                                           {
+                                               "label":  "Wait for Top friend to ask",
+                                               "result":  "Top friend asks for it back in their own words. The older classmate sets it down. Top friend lets you hold the cord.",
+                                               "delta":  1
+                                           },
+                                           {
+                                               "label":  "Offer the shade for the top",
+                                               "result":  "The older classmate sets down the top. Top friend takes it and says, \u0027You just gave away my place, too.\u0027",
+                                               "delta":  0
+                                           }
+                                       ]
+                       },
+                       {
+                           "title":  "The Boat on the Root",
+                           "body":  "Boat friend unfolds the bent bow.\nBoat friend: Put it beside whoever\u0027s next.\nOlder classmate: Fine. First turn\u0027s ours.",
+                           "goal":  "Try a turn marker before the quarrel starts up again.",
+                           "options":  [
+                                           {
+                                               "label":  "Set out the turn marker",
+                                               "result":  "One turn goes smoothly. Both sides grab for the boat. The teacher holds out a box for the toys. Boat friend slips the paper boat away.",
+                                               "delta":  0
+                                           }
+                                       ]
+                       }
+                   ]
+    },
+    {
+        "id":  "ch3",
+        "title":  "The Great School Escape \u0026 Lantern Night",
+        "season":  "October",
+        "location":  "School \u0026 lantern street",
+        "scenes":  [
+                       {
+                           "title":  "After the Bell",
+                           "body":  "The toy box is locked. Light spills onto the veranda.\nTop friend: It\u0027s our box. Keep going.\nBoat friend: Give us a sign first.",
+                           "goal":  "Cue both buddies to pause at the lit doorway.",
+                           "options":  [
+                                           {
+                                               "label":  "Signal both friends to wait",
+                                               "result":  "Everyone freezes. Inside, the teacher smooths a torn page into a pupil\u0027s notebook and gives it a spare cover.",
+                                               "delta":  0
+                                           }
+                                       ]
+                       },
+                       {
+                           "title":  "The Unopened Box",
+                           "body":  "Top friend draws their hand back. The teacher looks up.\nTeacher: Whose toys go in that box?\nTop friend: Mine\u0027s the one with the worn cord.",
+                           "goal":  "Answer the teacher and decide who will speak for the group.",
+                           "options":  [
+                                           {
+                                               "label":  "Admit your part together",
+                                               "result":  "You both tell her what happened at the root. She lets you help match the toys to their owners for the tribute.",
+                                               "delta":  1
+                                           },
+                                           {
+                                               "label":  "Ask for the box at the tribute",
+                                               "result":  "The teacher agrees to hear the request there. On the veranda, Top friend says, \u0027I\u0027ll say it myself,\u0027 and walks ahead.",
+                                               "delta":  0
+                                           }
+                                       ]
+                       },
+                       {
+                           "title":  "The Lantern Walk",
+                           "body":  "After the Ah-say-ri-ya Pu-zaw-pwe, the teacher sets down the box.\nTeacher: You named them all. Here.\nTop friend: Walk with us a bit?",
+                           "goal":  "Put the recovered heirloom back in your friend\u0027s hands.",
+                           "options":  [
+                                           {
+                                               "label":  "Return the top by lantern light",
+                                               "result":  "Top friend winds the cord tight and pockets the top. All three of you walk slowly enough to keep your lanterns together.",
+                                               "delta":  0
+                                           }
+                                       ]
+                       }
+                   ]
+    },
+    {
+        "id":  "ch4",
+        "title":  "The Five Houses Championship",
+        "season":  "December–January",
+        "location":  "School courtyard",
+        "scenes":  [
+                       {
+                           "title":  "House Ribbons",
+                           "body":  "Five House ribbons flap above the Htote See Toe grid.\nBoat friend: I\u0027m Yellow. You\u0027re Green!\nOlder classmate: So am I. Move over.",
+                           "goal":  "Join Green Bayinnaung beside the older classmate.",
+                           "options":  [
+                                           {
+                                               "label":  "Take your place on Green",
+                                               "result":  "You move half a step. The older classmate holds the end of your ribbon while you tie it.",
+                                               "delta":  0
+                                           }
+                                       ]
+                       },
+                       {
+                           "title":  "Call the Next Runner",
+                           "body":  "Green has one run left in the heat.\nOlder classmate: You taking this one?\nBoat friend, from Yellow: We can hear you thinking!",
+                           "goal":  "Choose who takes Green\u0027s last Htote See Toe run.",
+                           "options":  [
+                                           {
+                                               "label":  "Call your teammate forward",
+                                               "result":  "A defender tags your teammate shy of the line. Green loses the heat. Back at the bench, they offer you a hand up for dodgeball.",
+                                               "delta":  1
+                                           },
+                                           {
+                                               "label":  "Take the last run yourself",
+                                               "result":  "You get back across the line and Green wins the heat. While the others cheer, the older classmate wanders toward the dodgeball court.",
+                                               "delta":  0
+                                           }
+                                       ]
+                       },
+                       {
+                           "title":  "A Gap on the Bench",
+                           "body":  "After Kyar Lu Pyit the older classmate lingers with the ball.\nTop friend: There\u0027s a whole board here.\nOlder classmate: Is that for me?",
+                           "goal":  "Make a place for the older classmate after dodgeball.",
+                           "options":  [
+                                           {
+                                               "label":  "Slide over on the bench",
+                                               "result":  "They sit between Green and Yellow and roll the ball under the bench. Nobody asks whose side the bench is on.",
+                                               "delta":  0
+                                           }
+                                       ]
+                       }
+                   ]
+    },
+    {
+        "id":  "ch5",
+        "title":  "Final Bell \u0026 Thingyan Promise",
+        "season":  "February–April",
+        "location":  "School \u0026 neighborhood",
+        "scenes":  [
+                       {
+                           "title":  "The Last Exam Bell",
+                           "body":  "Bala Sa-oke notebooks pass from hand to hand.\nYou: We\u0027re moving after Thingyan.\nBoat friend: Then write where the boats will go.",
+                           "goal":  "Decide how to tell your friend what you can promise after the move.",
+                           "options":  [
+                                           {
+                                               "label":  "Write the news and a promise",
+                                               "result":  "You write, \u0027I\u0027ll send the first page in June.\u0027 Boat friend reads it twice and walks home with the notebook open.",
+                                               "delta":  1
+                                           },
+                                           {
+                                               "label":  "Ask to talk at dusk",
+                                               "result":  "Boat friend closes the notebook on a blank page. \u0027I\u0027ll wait by the circle. Don\u0027t make me guess.\u0027",
+                                               "delta":  0
+                                           }
+                                       ]
+                       },
+                       {
+                           "title":  "The Dusk Circle",
+                           "body":  "The Shwe Sun Nyo circle is forming.\nYou: Can we keep one page for June?\nBoat friend: One page. Come stand by me.",
+                           "goal":  "Open a space for your friend and the older classmate before the song starts.",
+                           "options":  [
+                                           {
+                                               "label":  "Make room in the circle",
+                                               "result":  "The older classmate ducks into the gap. Boat friend holds out a hand for yours, and the circle starts to move.",
+                                               "delta":  0
+                                           }
+                                       ]
+                       },
+                       {
+                           "title":  "One Dry Pocket",
+                           "body":  "Thingyan water splashes across the street. Boat friend holds the bent boat above it.\nBoat friend: You take June.\nYou: Make room for one more.",
+                           "goal":  "Exchange the keepsakes before you leave.",
+                           "options":  [
+                                           {
+                                               "label":  "Trade the boat for the first page",
+                                               "result":  "You tear out a page for Boat friend. They tuck the boat into your dry pocket and walk with you as far as the corner.",
+                                               "delta":  0
+                                           }
+                                       ]
+                       }
+                   ]
+    }
+]
