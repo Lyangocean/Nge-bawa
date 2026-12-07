@@ -1,0 +1,32 @@
+{
+ "textured_front": {
+  "max": 4,
+  "px_over_8": 0,
+  "pixels": 640000
+ },
+ "textured_side": {
+  "max": 2,
+  "px_over_8": 0,
+  "pixels": 640000
+ },
+ "textured_threequarter": {
+  "max": 5,
+  "px_over_8": 0,
+  "pixels": 640000
+ },
+ "clay_front": {
+  "max": 2,
+  "px_over_8": 0,
+  "pixels": 640000
+ },
+ "clay_side": {
+  "max": 2,
+  "px_over_8": 0,
+  "pixels": 640000
+ },
+ "clay_threequarter": {
+  "max": 4,
+  "px_over_8": 0,
+  "pixels": 640000
+ }
+}

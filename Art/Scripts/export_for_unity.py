@@ -1,6 +1,13 @@
-"""Headless Blender export script for Unity-ready GLB and FBX packages.
-Run:
-  /Applications/Blender.app/Contents/MacOS/Blender --background \
+"""Headless Blender export script for game-ready GLB (Godot/web) and FBX (Unity) files.
+
+Usually run through the full pipeline (export -> compress -> Godot import -> check):
+  powershell -ExecutionPolicy Bypass -File Tools\\build_assets.ps1
+
+Or on its own (Windows):
+  C:\\Tools\\blender-5.2.5-windows-x64\\blender.exe --background ^
+    Art\\Blender\\myanmar_schoolyard_world.blend --python Art\\Scripts\\export_for_unity.py
+macOS:
+  /Applications/Blender.app/Contents/MacOS/Blender --background \\
     Art/Blender/myanmar_schoolyard_world.blend --python Art/Scripts/export_for_unity.py
 """
 
@@ -104,7 +111,12 @@ def export_character():
     # Put WalkCycle and Idle cleanly into NLA tracks for glTF/FBX multi-clip export
     if arm_obj.animation_data is None:
         arm_obj.animation_data_create()
-    for name, act, end_f in (("Walk", walk_act, 33), ("Idle", idle_act, 49)):
+    clips = [("Walk", walk_act, 33), ("Idle", idle_act, 49)]
+    # M2 clips: track name = action name, so Godot sees e.g. "Student_Glide-loop" (and loops it).
+    for m2_name, m2_end in (("Student_JumpStart", 7), ("Student_JumpAir-loop", 17), ("Student_Land", 9),
+                           ("Student_HitchStart", 9), ("Student_Glide-loop", 25)):
+        clips.append((m2_name, bpy.data.actions.get(m2_name), m2_end))
+    for name, act, end_f in clips:
         if act is not None:
             tr = arm_obj.animation_data.nla_tracks.new()
             tr.name = name

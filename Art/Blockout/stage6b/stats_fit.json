@@ -1,0 +1,170 @@
+{
+  "torso_fit": {
+    "fitted": 414,
+    "missed": 0,
+    "repaired": 2
+  },
+  "longyi_fit": {
+    "knot_columns_replaced": 77,
+    "waistband_columns_tucked": 124,
+    "roll_step_mm": {
+      "upper": 3.6,
+      "lower": 3.1
+    },
+    "flap_step_mm": 16.2,
+    "measured": {
+      "edge_ok_columns": 28,
+      "flap_jump_mm": 14.8,
+      "flap_angle_deg": [
+        -25.0,
+        -27.0,
+        -28.7
+      ]
+    },
+    "roll_edge_z_range": {
+      "lower": [
+        0.3752,
+        0.3985
+      ],
+      "upper": [
+        0.3895,
+        0.4235
+      ]
+    }
+  },
+  "pelvis_clamped": 7,
+  "arm_L_fit": {
+    "missed": 0,
+    "repaired": 0
+  },
+  "arm_L_sleeve": {
+    "sleeve_missed": 6,
+    "repaired": 10,
+    "angle_match_rad": 0.373,
+    "cuff_step_mm": {
+      "median": 1.4,
+      "max": 5.3
+    }
+  },
+  "hand_L": {
+    "palm_width": 0.0793,
+    "palm_thickness": 0.042,
+    "finger_length_middle": 0.0618
+  },
+  "arm_R_fit": {
+    "missed": 1,
+    "repaired": 2
+  },
+  "arm_R_sleeve": {
+    "sleeve_missed": 6,
+    "repaired": 10,
+    "angle_match_rad": 0.37,
+    "cuff_step_mm": {
+      "median": 1.6,
+      "max": 14.2
+    }
+  },
+  "hand_R": {
+    "palm_width": 0.0793,
+    "palm_thickness": 0.042,
+    "finger_length_middle": 0.0618
+  },
+  "foot_profile_L (centre, half width, height)": [
+    [
+      -0.0028,
+      0.0423,
+      0.0426
+    ],
+    [
+      -0.0036,
+      0.0458,
+      0.0374
+    ],
+    [
+      -0.0055,
+      0.0482,
+      0.0309
+    ],
+    [
+      -0.0082,
+      0.0477,
+      0.0246
+    ],
+    [
+      -0.0115,
+      0.042,
+      0.0197
+    ],
+    [
+      -0.0131,
+      0.031,
+      0.0167
+    ],
+    [
+      -0.0106,
+      0.0168,
+      0.0136
+    ]
+  ],
+  "legs_fit": {
+    "missed": 69,
+    "repaired": 69
+  },
+  "legs_clamped": 43,
+  "mirror_pairs": 2369,
+  "asymmetry_by_part_mm": {
+    "arm_R": 9.0,
+    "arm_L": 9.0,
+    "torso": 6.1,
+    "leg_R": 3.4,
+    "leg_L": 3.4,
+    "hand_R": 0.0,
+    "hand_L": 0.0,
+    "pelvis": 0.0
+  },
+  "symmetrize_max_move_mm": 9.03,
+  "flipped_faces": 2950,
+  "polygons": {
+    "quads": 3978,
+    "triangles": 72
+  },
+  "rigid_collar": {
+    "faces_cut": 4729,
+    "triangles": 1152,
+    "vertices": 650,
+    "boundary_edges": 146,
+    "non_manifold_edges": 0,
+    "pieces": 1
+  },
+  "rigid_flipflop": {
+    "faces_cut": 14193,
+    "triangles": 1128,
+    "vertices": 580,
+    "boundary_edges": 0,
+    "non_manifold_edges": 0,
+    "pieces": 8
+  },
+  "rigid_knot": {
+    "faces_cut": 4092,
+    "triangles": 768,
+    "vertices": 386,
+    "boundary_edges": 0,
+    "non_manifold_edges": 0,
+    "pieces": 1
+  },
+  "Student_Body": {
+    "triangles": 5148,
+    "vertices": 2587,
+    "boundary_edges": 24,
+    "non_manifold_edges": 0,
+    "pieces": 1
+  },
+  "neck_normals_matched_vertices": 57,
+  "Student_Longyi": {
+    "triangles": 2880,
+    "vertices": 1488,
+    "boundary_edges": 96,
+    "non_manifold_edges": 0,
+    "pieces": 1
+  }
+}

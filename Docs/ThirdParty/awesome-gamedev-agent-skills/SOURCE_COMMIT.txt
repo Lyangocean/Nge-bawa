@@ -1,0 +1,2 @@
+523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10
+https://github.com/gamedev-skills/awesome-gamedev-agent-skills

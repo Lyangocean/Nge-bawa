@@ -1,0 +1,7882 @@
+{
+ "L01_h0": {
+  "rest_identity_max_m": {
+   "Student_Body": 0.0,
+   "Student_Longyi": 0.0,
+   "Student_FlipFlops": 0.0,
+   "Student_HeadSkin": 0.0,
+   "Student_Ear_R": 0.0,
+   "Student_Ear_L": 0.0,
+   "Student_FaceOverlay": 0.0,
+   "Student_Hair": 0.0,
+   "Student_HairTuft": 0.0
+  },
+  "intersections": {
+   "body_longyi": {
+    "edges": 53,
+    "rest_edges": 53,
+    "new": 0,
+    "hits_by_bone": {
+     "hips": 27,
+     "thigh.R": 13,
+     "bag.01": 13,
+     "thigh.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "longyi_body": {
+    "edges": 104,
+    "rest_edges": 104,
+    "new": 0,
+    "hits_by_bone": {
+     "hips": 57,
+     "bag.01": 25,
+     "thigh.R": 23,
+     "thigh.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_self": {
+    "edges": 65,
+    "rest_edges": 65,
+    "new": 0,
+    "hits_by_bone": {
+     "upper_arm.R": 15,
+     "bag.01": 15,
+     "shoulder.R": 7,
+     "f_ring.01.R": 6,
+     "thumb.01.R": 6,
+     "f_ring.01.L": 5,
+     "thumb.01.L": 5,
+     "f_middle.01.L": 4
+    },
+    "new_edges_list": 0
+   },
+   "longyi_self": {
+    "edges": 61,
+    "rest_edges": 61,
+    "new": 0,
+    "hits_by_bone": {
+     "hips": 43,
+     "thigh.R": 18
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 17,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 44,
+    "rest_edges": 44,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "f_pinky.03.R"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "shoulder.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 6,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "elbow.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 86,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 86,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 49.4,
+   "upper_arm.R_from_vertical": 49.4,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L01_h1": {
+  "rest_identity_max_m": {
+   "Student_Body": 0.0,
+   "Student_Longyi": 0.0,
+   "Student_FlipFlops": 0.0,
+   "Student_HeadSkin": 0.0,
+   "Student_Ear_R": 0.0,
+   "Student_Ear_L": 0.0,
+   "Student_FaceOverlay": 0.0,
+   "Student_Hair": 0.0,
+   "Student_HairTuft": 0.0
+  },
+  "intersections": {
+   "body_longyi": {
+    "edges": 53,
+    "rest_edges": 53,
+    "new": 0,
+    "hits_by_bone": {
+     "hips": 27,
+     "thigh.R": 13,
+     "bag.01": 13,
+     "thigh.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "longyi_body": {
+    "edges": 104,
+    "rest_edges": 104,
+    "new": 0,
+    "hits_by_bone": {
+     "hips": 57,
+     "bag.01": 25,
+     "thigh.R": 23,
+     "thigh.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_self": {
+    "edges": 65,
+    "rest_edges": 65,
+    "new": 0,
+    "hits_by_bone": {
+     "upper_arm.R": 15,
+     "bag.01": 15,
+     "shoulder.R": 7,
+     "f_ring.01.R": 6,
+     "thumb.01.R": 6,
+     "f_ring.01.L": 5,
+     "thumb.01.L": 5,
+     "f_middle.01.L": 4
+    },
+    "new_edges_list": 0
+   },
+   "longyi_self": {
+    "edges": 59,
+    "rest_edges": 59,
+    "new": 0,
+    "hits_by_bone": {
+     "hips": 41,
+     "thigh.R": 18
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 17,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 44,
+    "rest_edges": 44,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "f_pinky.03.R"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "shoulder.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 6,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "elbow.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 86,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 86,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 49.4,
+   "upper_arm.R_from_vertical": 49.4,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L02_h0": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 102,
+    "rest_edges": 53,
+    "new": 49,
+    "hits_by_bone": {
+     "forearm.R": 29,
+     "forearm.L": 29,
+     "hips": 22,
+     "upper_arm.R": 12,
+     "upper_arm.L": 9,
+     "bag.01": 5
+    },
+    "new_edges_list": 49
+   },
+   "longyi_body": {
+    "edges": 169,
+    "rest_edges": 104,
+    "new": 65,
+    "hits_by_bone": {
+     "hips": 46,
+     "forearm.L": 40,
+     "forearm.R": 36,
+     "upper_arm.R": 28,
+     "upper_arm.L": 17,
+     "bag.01": 10,
+     "thumb.02.R": 2,
+     "thumb.02.L": 1
+    },
+    "new_edges_list": 68
+   },
+   "body_self": {
+    "edges": 166,
+    "rest_edges": 65,
+    "new": 101,
+    "hits_by_bone": {
+     "upper_arm.R": 57,
+     "upper_arm.L": 46,
+     "bag.01": 17,
+     "forearm.R": 8,
+     "shoulder.R": 8,
+     "forearm.L": 8,
+     "f_ring.01.R": 6,
+     "thumb.01.R": 6
+    },
+    "new_edges_list": 123
+   },
+   "longyi_self": {
+    "edges": 61,
+    "rest_edges": 61,
+    "new": 0,
+    "hits_by_bone": {
+     "thumb.03.R": 26,
+     "hips": 16,
+     "thumb.03.L": 13,
+     "thumb.02.R": 6
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 17,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 44,
+    "rest_edges": 44,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 3.45828593461029,
+    "min": 0.36460382513398487,
+    "p995": 1.4501959206766568,
+    "over_1_4": 58,
+    "under_0_6": 10,
+    "worst_at_bone": "tassel.F"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999449663937745,
+    "thickness_p5": 0.9902462782373208,
+    "thickness_p95": 1.0060385612531737
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999446968448714,
+    "thickness_p5": 0.9913874136215071,
+    "thickness_p95": 1.0053213694685925
+   },
+   "elbow.L": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991837402046939,
+    "thickness_p5": 0.9758552490542611,
+    "thickness_p95": 1.0037006975106453,
+    "section_area_ratio": 0.9993863717534562,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991847464343524,
+    "thickness_p5": 0.9758552963649005,
+    "thickness_p95": 1.003700455673946,
+    "section_area_ratio": 0.9984442621011947,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000448371085,
+    "thickness_p5": 0.9999967536620117,
+    "thickness_p95": 1.0000033048852524,
+    "section_area_ratio": 0.9999035499997151,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999999868921364,
+    "thickness_p5": 0.9999983062888387,
+    "thickness_p95": 1.0000010708204696,
+    "section_area_ratio": 0.999901240732663,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 19.0,
+   "upper_arm.R_from_vertical": 19.0,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L02_h1": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 102,
+    "rest_edges": 53,
+    "new": 49,
+    "hits_by_bone": {
+     "forearm.R": 29,
+     "forearm.L": 29,
+     "hips": 22,
+     "upper_arm.R": 12,
+     "upper_arm.L": 9,
+     "bag.01": 5
+    },
+    "new_edges_list": 49
+   },
+   "longyi_body": {
+    "edges": 169,
+    "rest_edges": 104,
+    "new": 65,
+    "hits_by_bone": {
+     "hips": 46,
+     "forearm.L": 40,
+     "forearm.R": 36,
+     "upper_arm.R": 28,
+     "upper_arm.L": 17,
+     "bag.01": 10,
+     "thumb.02.R": 2,
+     "thumb.02.L": 1
+    },
+    "new_edges_list": 68
+   },
+   "body_self": {
+    "edges": 166,
+    "rest_edges": 65,
+    "new": 101,
+    "hits_by_bone": {
+     "upper_arm.R": 57,
+     "upper_arm.L": 46,
+     "bag.01": 17,
+     "forearm.R": 8,
+     "shoulder.R": 8,
+     "forearm.L": 8,
+     "f_ring.01.R": 6,
+     "thumb.01.R": 6
+    },
+    "new_edges_list": 123
+   },
+   "longyi_self": {
+    "edges": 59,
+    "rest_edges": 59,
+    "new": 0,
+    "hits_by_bone": {
+     "thumb.03.R": 24,
+     "hips": 16,
+     "thumb.03.L": 12,
+     "thumb.02.R": 7
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 17,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 44,
+    "rest_edges": 44,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 3.45828593461029,
+    "min": 0.36460382513398487,
+    "p995": 1.4501959206766568,
+    "over_1_4": 58,
+    "under_0_6": 10,
+    "worst_at_bone": "tassel.F"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999449663937745,
+    "thickness_p5": 0.9902462782373208,
+    "thickness_p95": 1.0060385612531737
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999446968448714,
+    "thickness_p5": 0.9913874136215071,
+    "thickness_p95": 1.0053213694685925
+   },
+   "elbow.L": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991837402046939,
+    "thickness_p5": 0.9758552490542611,
+    "thickness_p95": 1.0037006975106453,
+    "section_area_ratio": 0.9993863717534562,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991847464343524,
+    "thickness_p5": 0.9758552963649005,
+    "thickness_p95": 1.003700455673946,
+    "section_area_ratio": 0.9984442621011947,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000448371085,
+    "thickness_p5": 0.9999967536620117,
+    "thickness_p95": 1.0000033048852524,
+    "section_area_ratio": 0.9999035499997151,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999999868921364,
+    "thickness_p5": 0.9999983062888387,
+    "thickness_p95": 1.0000010708204696,
+    "section_area_ratio": 0.999901240732663,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 19.0,
+   "upper_arm.R_from_vertical": 19.0,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L03_h0": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 125,
+    "rest_edges": 53,
+    "new": 72,
+    "hits_by_bone": {
+     "forearm.L": 28,
+     "hips": 23,
+     "forearm.R": 19,
+     "bag.01": 15,
+     "hand.L": 11,
+     "thigh.R": 10,
+     "upper_arm.R": 9,
+     "upper_arm.L": 7
+    },
+    "new_edges_list": 72
+   },
+   "longyi_body": {
+    "edges": 184,
+    "rest_edges": 104,
+    "new": 80,
+    "hits_by_bone": {
+     "forearm.L": 47,
+     "hips": 44,
+     "forearm.R": 28,
+     "bag.01": 26,
+     "upper_arm.L": 15,
+     "upper_arm.R": 14,
+     "hand.L": 13,
+     "longyi.R": 6
+    },
+    "new_edges_list": 83
+   },
+   "body_self": {
+    "edges": 160,
+    "rest_edges": 65,
+    "new": 95,
+    "hits_by_bone": {
+     "upper_arm.R": 61,
+     "upper_arm.L": 36,
+     "bag.01": 19,
+     "forearm.L": 10,
+     "thumb.01.R": 8,
+     "forearm.R": 8,
+     "shoulder.R": 6,
+     "f_middle.01.R": 5
+    },
+    "new_edges_list": 119
+   },
+   "longyi_self": {
+    "edges": 70,
+    "rest_edges": 61,
+    "new": 9,
+    "hits_by_bone": {
+     "thumb.03.R": 34,
+     "thumb.03.L": 22,
+     "hips": 14
+    },
+    "new_edges_list": 31
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 62,
+     "shoulder.L": 32,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 51,
+     "shoulder.L": 17,
+     "shoulder.R": 10
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 46,
+    "rest_edges": 44,
+    "new": 2,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 3
+   },
+   "flipflops_body": {
+    "edges": 134,
+    "rest_edges": 140,
+    "new": -6,
+    "hits_by_bone": {
+     "foot.L": 70,
+     "foot.R": 66,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 5
+   },
+   "body_flipflops": {
+    "edges": 75,
+    "rest_edges": 76,
+    "new": -1,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 50
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 3,
+   "legs_through_cloth_max_depth_mm": 1.0463198785215928,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {
+    "longyi.R": 1,
+    "thigh.R": 2
+   },
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.115205022030069,
+    "min": 0.8937182504528685,
+    "p995": 1.09425960675968,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.B"
+   },
+   "longyi_hem_rows": {
+    "max": 1.115205022030069,
+    "min": 0.9283465463793631
+   },
+   "Student_Body": {
+    "max": 3.4583324759244243,
+    "min": 0.3521570700257679,
+    "p995": 1.4538856637352122,
+    "over_1_4": 57,
+    "under_0_6": 11,
+    "worst_at_bone": "tassel.F"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0025031863958695,
+    "min": 0.8116105302526014,
+    "p995": 1.0002191235677804,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "foot.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 0.00011575769076621611,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0000001423241431,
+    "thickness_p5": 0.999072039153463,
+    "thickness_p95": 1.0009031021609525,
+    "section_area_ratio": 0.9998560696536466,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999443546288501,
+    "thickness_p5": 0.9902464493894575,
+    "thickness_p95": 1.0060376497125774
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999440819739834,
+    "thickness_p5": 0.991387228714542,
+    "thickness_p95": 1.0053204956946342
+   },
+   "elbow.L": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991835477980928,
+    "thickness_p5": 0.9758550686133504,
+    "thickness_p95": 1.0037007828673732,
+    "section_area_ratio": 0.9993863884611046,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991844424794859,
+    "thickness_p5": 0.9758547781071865,
+    "thickness_p95": 1.0036996737157275,
+    "section_area_ratio": 0.9984440360413654,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000506231288,
+    "thickness_p5": 0.9999967948357121,
+    "thickness_p95": 1.0000025542751625,
+    "section_area_ratio": 0.9999039405120715,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000861139133,
+    "thickness_p5": 0.999997436449407,
+    "thickness_p95": 1.0000013712426383,
+    "section_area_ratio": 0.9999012953426801,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 1.5,
+    "band_vertices": 9,
+    "thickness_median": 0.9998878184424891,
+    "thickness_p5": 0.9997373064765284,
+    "thickness_p95": 0.9999797415507459
+   },
+   "hip.R": {
+    "flex_deg": -6.3,
+    "band_vertices": 9,
+    "thickness_median": 0.9998089496356721,
+    "thickness_p5": 0.9989187554475499,
+    "thickness_p95": 0.999917303614728
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999999286922399,
+    "thickness_p5": 0.9999999107862025,
+    "thickness_p95": 1.0000000584865365,
+    "section_area_ratio": 0.9999998712243306,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 14.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9855950407290668,
+    "thickness_p5": 0.9750912192341783,
+    "thickness_p95": 0.9942936225969349,
+    "section_area_ratio": 0.9946619467990842,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0000000653178005,
+    "thickness_p5": 0.9999996021673923,
+    "thickness_p95": 1.0000004470042994,
+    "section_area_ratio": 0.9999999631429497,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 6.0,
+    "band_vertices": 38,
+    "thickness_median": 0.9972942187605378,
+    "thickness_p5": 0.9328823012030935,
+    "thickness_p95": 1.004604322568235,
+    "section_area_ratio": 0.968812378381143,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 18.6,
+   "upper_arm.R_from_vertical": 19.5,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 6.2
+  }
+ },
+ "L03_h1": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 128,
+    "rest_edges": 53,
+    "new": 75,
+    "hits_by_bone": {
+     "forearm.L": 28,
+     "hips": 23,
+     "forearm.R": 19,
+     "bag.01": 15,
+     "hand.L": 11,
+     "longyi.R": 10,
+     "thigh.R": 10,
+     "upper_arm.R": 9
+    },
+    "new_edges_list": 75
+   },
+   "longyi_body": {
+    "edges": 193,
+    "rest_edges": 104,
+    "new": 89,
+    "hits_by_bone": {
+     "forearm.L": 47,
+     "hips": 44,
+     "forearm.R": 28,
+     "bag.01": 26,
+     "longyi.R": 23,
+     "upper_arm.L": 15,
+     "upper_arm.R": 14,
+     "hand.L": 13
+    },
+    "new_edges_list": 92
+   },
+   "body_self": {
+    "edges": 160,
+    "rest_edges": 65,
+    "new": 95,
+    "hits_by_bone": {
+     "upper_arm.R": 61,
+     "upper_arm.L": 36,
+     "bag.01": 19,
+     "forearm.L": 10,
+     "thumb.01.R": 8,
+     "forearm.R": 8,
+     "shoulder.R": 6,
+     "f_middle.01.R": 5
+    },
+    "new_edges_list": 119
+   },
+   "longyi_self": {
+    "edges": 71,
+    "rest_edges": 59,
+    "new": 12,
+    "hits_by_bone": {
+     "thumb.03.R": 30,
+     "thumb.03.L": 24,
+     "hips": 17
+    },
+    "new_edges_list": 31
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 62,
+     "shoulder.L": 32,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 51,
+     "shoulder.L": 17,
+     "shoulder.R": 10
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 46,
+    "rest_edges": 44,
+    "new": 2,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 3
+   },
+   "flipflops_body": {
+    "edges": 134,
+    "rest_edges": 140,
+    "new": -6,
+    "hits_by_bone": {
+     "foot.L": 70,
+     "foot.R": 66,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 5
+   },
+   "body_flipflops": {
+    "edges": 75,
+    "rest_edges": 76,
+    "new": -1,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 50
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 4,
+   "legs_through_cloth_max_depth_mm": 1.0463198785215928,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {
+    "longyi.R": 2,
+    "thigh.R": 2
+   },
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.2089023168497466,
+    "min": 0.8720741714193975,
+    "p995": 1.0973385070534458,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.B"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0851735943063405,
+    "min": 0.9447604558146901
+   },
+   "Student_Body": {
+    "max": 3.4583324759244243,
+    "min": 0.3521570700257679,
+    "p995": 1.4538856637352122,
+    "over_1_4": 57,
+    "under_0_6": 11,
+    "worst_at_bone": "tassel.F"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0025031863958695,
+    "min": 0.8116105302526014,
+    "p995": 1.0002191235677804,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "foot.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 0.00011575769076621611,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0000001423241431,
+    "thickness_p5": 0.999072039153463,
+    "thickness_p95": 1.0009031021609525,
+    "section_area_ratio": 0.9998560696536466,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999443546288501,
+    "thickness_p5": 0.9902464493894575,
+    "thickness_p95": 1.0060376497125774
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999440819739834,
+    "thickness_p5": 0.991387228714542,
+    "thickness_p95": 1.0053204956946342
+   },
+   "elbow.L": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991835477980928,
+    "thickness_p5": 0.9758550686133504,
+    "thickness_p95": 1.0037007828673732,
+    "section_area_ratio": 0.9993863884611046,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991844424794859,
+    "thickness_p5": 0.9758547781071865,
+    "thickness_p95": 1.0036996737157275,
+    "section_area_ratio": 0.9984440360413654,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000506231288,
+    "thickness_p5": 0.9999967948357121,
+    "thickness_p95": 1.0000025542751625,
+    "section_area_ratio": 0.9999039405120715,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000861139133,
+    "thickness_p5": 0.999997436449407,
+    "thickness_p95": 1.0000013712426383,
+    "section_area_ratio": 0.9999012953426801,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 1.5,
+    "band_vertices": 9,
+    "thickness_median": 0.9998878184424891,
+    "thickness_p5": 0.9997373064765284,
+    "thickness_p95": 0.9999797415507459
+   },
+   "hip.R": {
+    "flex_deg": -6.3,
+    "band_vertices": 9,
+    "thickness_median": 0.9998089496356721,
+    "thickness_p5": 0.9989187554475499,
+    "thickness_p95": 0.999917303614728
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999999286922399,
+    "thickness_p5": 0.9999999107862025,
+    "thickness_p95": 1.0000000584865365,
+    "section_area_ratio": 0.9999998712243306,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 14.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9855950407290668,
+    "thickness_p5": 0.9750912192341783,
+    "thickness_p95": 0.9942936225969349,
+    "section_area_ratio": 0.9946619467990842,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0000000653178005,
+    "thickness_p5": 0.9999996021673923,
+    "thickness_p95": 1.0000004470042994,
+    "section_area_ratio": 0.9999999631429497,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 6.0,
+    "band_vertices": 38,
+    "thickness_median": 0.9972942187605378,
+    "thickness_p5": 0.9328823012030935,
+    "thickness_p95": 1.004604322568235,
+    "section_area_ratio": 0.968812378381143,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 18.6,
+   "upper_arm.R_from_vertical": 19.5,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 6.2
+  }
+ },
+ "L04a_h0": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 102,
+    "rest_edges": 53,
+    "new": 49,
+    "hits_by_bone": {
+     "forearm.R": 29,
+     "forearm.L": 29,
+     "hips": 22,
+     "upper_arm.R": 12,
+     "upper_arm.L": 9,
+     "bag.01": 5
+    },
+    "new_edges_list": 49
+   },
+   "longyi_body": {
+    "edges": 169,
+    "rest_edges": 104,
+    "new": 65,
+    "hits_by_bone": {
+     "hips": 46,
+     "forearm.L": 40,
+     "forearm.R": 36,
+     "upper_arm.R": 28,
+     "upper_arm.L": 17,
+     "bag.01": 10,
+     "thumb.02.R": 2,
+     "thumb.02.L": 1
+    },
+    "new_edges_list": 68
+   },
+   "body_self": {
+    "edges": 168,
+    "rest_edges": 65,
+    "new": 103,
+    "hits_by_bone": {
+     "upper_arm.R": 57,
+     "upper_arm.L": 46,
+     "bag.01": 17,
+     "shoulder.R": 11,
+     "forearm.R": 8,
+     "forearm.L": 8,
+     "f_ring.01.R": 6,
+     "thumb.01.R": 6
+    },
+    "new_edges_list": 122
+   },
+   "longyi_self": {
+    "edges": 61,
+    "rest_edges": 61,
+    "new": 0,
+    "hits_by_bone": {
+     "thumb.03.R": 26,
+     "hips": 16,
+     "thumb.03.L": 13,
+     "thumb.02.R": 6
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 105,
+    "rest_edges": 102,
+    "new": 3,
+    "hits_by_bone": {
+     "neck": 70,
+     "shoulder.L": 29,
+     "shoulder.R": 12
+    },
+    "new_edges_list": 4
+   },
+   "body_headskin": {
+    "edges": 73,
+    "rest_edges": 68,
+    "new": 5,
+    "hits_by_bone": {
+     "neck": 57,
+     "shoulder.L": 21,
+     "shoulder.R": 6
+    },
+    "new_edges_list": 5
+   },
+   "hair_body": {
+    "edges": 45,
+    "rest_edges": 44,
+    "new": 1,
+    "hits_by_bone": {
+     "neck": 51,
+     "chest": 3
+    },
+    "new_edges_list": 3
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 3.45828593461029,
+    "min": 0.36460382513398487,
+    "p995": 1.4501959206766568,
+    "over_1_4": 58,
+    "under_0_6": 10,
+    "worst_at_bone": "tassel.F"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": -0.2,
+    "band_vertices": 18,
+    "thickness_median": 0.9999982440656037,
+    "thickness_p5": 0.9938001772524833,
+    "thickness_p95": 1.0033804495099323,
+    "section_area_ratio": 0.9917039731726205,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999449663937745,
+    "thickness_p5": 0.9902462782373208,
+    "thickness_p95": 1.0060385612531737
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999446968448714,
+    "thickness_p5": 0.9913874136215071,
+    "thickness_p95": 1.0053213694685925
+   },
+   "elbow.L": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991837402046939,
+    "thickness_p5": 0.9758552490542611,
+    "thickness_p95": 1.0037006975106453,
+    "section_area_ratio": 0.9993863717534562,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991847464343524,
+    "thickness_p5": 0.9758552963649005,
+    "thickness_p95": 1.003700455673946,
+    "section_area_ratio": 0.9984442621011947,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000448371085,
+    "thickness_p5": 0.9999967536620117,
+    "thickness_p95": 1.0000033048852524,
+    "section_area_ratio": 0.9999035499997151,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999999868921364,
+    "thickness_p5": 0.9999983062888387,
+    "thickness_p95": 1.0000010708204696,
+    "section_area_ratio": 0.999901240732663,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 19.0,
+   "upper_arm.R_from_vertical": 19.0,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L04a_h1": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 102,
+    "rest_edges": 53,
+    "new": 49,
+    "hits_by_bone": {
+     "forearm.R": 29,
+     "forearm.L": 29,
+     "hips": 22,
+     "upper_arm.R": 12,
+     "upper_arm.L": 9,
+     "bag.01": 5
+    },
+    "new_edges_list": 49
+   },
+   "longyi_body": {
+    "edges": 169,
+    "rest_edges": 104,
+    "new": 65,
+    "hits_by_bone": {
+     "hips": 46,
+     "forearm.L": 40,
+     "forearm.R": 36,
+     "upper_arm.R": 28,
+     "upper_arm.L": 17,
+     "bag.01": 10,
+     "thumb.02.R": 2,
+     "thumb.02.L": 1
+    },
+    "new_edges_list": 68
+   },
+   "body_self": {
+    "edges": 168,
+    "rest_edges": 65,
+    "new": 103,
+    "hits_by_bone": {
+     "upper_arm.R": 57,
+     "upper_arm.L": 46,
+     "bag.01": 17,
+     "shoulder.R": 11,
+     "forearm.R": 8,
+     "forearm.L": 8,
+     "f_ring.01.R": 6,
+     "thumb.01.R": 6
+    },
+    "new_edges_list": 122
+   },
+   "longyi_self": {
+    "edges": 59,
+    "rest_edges": 59,
+    "new": 0,
+    "hits_by_bone": {
+     "thumb.03.R": 24,
+     "hips": 16,
+     "thumb.03.L": 12,
+     "thumb.02.R": 7
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 105,
+    "rest_edges": 102,
+    "new": 3,
+    "hits_by_bone": {
+     "neck": 70,
+     "shoulder.L": 29,
+     "shoulder.R": 12
+    },
+    "new_edges_list": 4
+   },
+   "body_headskin": {
+    "edges": 73,
+    "rest_edges": 68,
+    "new": 5,
+    "hits_by_bone": {
+     "neck": 57,
+     "shoulder.L": 21,
+     "shoulder.R": 6
+    },
+    "new_edges_list": 5
+   },
+   "hair_body": {
+    "edges": 45,
+    "rest_edges": 44,
+    "new": 1,
+    "hits_by_bone": {
+     "neck": 51,
+     "chest": 3
+    },
+    "new_edges_list": 3
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 3.45828593461029,
+    "min": 0.36460382513398487,
+    "p995": 1.4501959206766568,
+    "over_1_4": 58,
+    "under_0_6": 10,
+    "worst_at_bone": "tassel.F"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": -0.2,
+    "band_vertices": 18,
+    "thickness_median": 0.9999982440656037,
+    "thickness_p5": 0.9938001772524833,
+    "thickness_p95": 1.0033804495099323,
+    "section_area_ratio": 0.9917039731726205,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999449663937745,
+    "thickness_p5": 0.9902462782373208,
+    "thickness_p95": 1.0060385612531737
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999446968448714,
+    "thickness_p5": 0.9913874136215071,
+    "thickness_p95": 1.0053213694685925
+   },
+   "elbow.L": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991837402046939,
+    "thickness_p5": 0.9758552490542611,
+    "thickness_p95": 1.0037006975106453,
+    "section_area_ratio": 0.9993863717534562,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991847464343524,
+    "thickness_p5": 0.9758552963649005,
+    "thickness_p95": 1.003700455673946,
+    "section_area_ratio": 0.9984442621011947,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000448371085,
+    "thickness_p5": 0.9999967536620117,
+    "thickness_p95": 1.0000033048852524,
+    "section_area_ratio": 0.9999035499997151,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999999868921364,
+    "thickness_p5": 0.9999983062888387,
+    "thickness_p95": 1.0000010708204696,
+    "section_area_ratio": 0.999901240732663,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 19.0,
+   "upper_arm.R_from_vertical": 19.0,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L04b_h0": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 102,
+    "rest_edges": 53,
+    "new": 49,
+    "hits_by_bone": {
+     "forearm.R": 29,
+     "forearm.L": 29,
+     "hips": 22,
+     "upper_arm.R": 12,
+     "upper_arm.L": 9,
+     "bag.01": 5
+    },
+    "new_edges_list": 49
+   },
+   "longyi_body": {
+    "edges": 169,
+    "rest_edges": 104,
+    "new": 65,
+    "hits_by_bone": {
+     "hips": 46,
+     "forearm.L": 40,
+     "forearm.R": 36,
+     "upper_arm.R": 28,
+     "upper_arm.L": 17,
+     "bag.01": 10,
+     "thumb.02.R": 2,
+     "thumb.02.L": 1
+    },
+    "new_edges_list": 68
+   },
+   "body_self": {
+    "edges": 158,
+    "rest_edges": 65,
+    "new": 93,
+    "hits_by_bone": {
+     "upper_arm.R": 50,
+     "upper_arm.L": 38,
+     "bag.01": 18,
+     "thumb.01.R": 9,
+     "forearm.R": 8,
+     "forearm.L": 8,
+     "thumb.01.L": 8,
+     "shoulder.R": 7
+    },
+    "new_edges_list": 115
+   },
+   "longyi_self": {
+    "edges": 61,
+    "rest_edges": 61,
+    "new": 0,
+    "hits_by_bone": {
+     "thumb.03.R": 26,
+     "hips": 16,
+     "thumb.03.L": 13,
+     "thumb.02.R": 6
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 61,
+     "shoulder.L": 34,
+     "shoulder.R": 14
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 50,
+     "shoulder.L": 19,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 46,
+    "rest_edges": 44,
+    "new": 2,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 3
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 3.45828593461029,
+    "min": 0.36460382513398487,
+    "p995": 1.4501959206766568,
+    "over_1_4": 58,
+    "under_0_6": 10,
+    "worst_at_bone": "tassel.F"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.5,
+    "band_vertices": 18,
+    "thickness_median": 1.0000008774021834,
+    "thickness_p5": 0.9951160382743294,
+    "thickness_p95": 1.004255032777719,
+    "section_area_ratio": 1.0007946208610021,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999449663937745,
+    "thickness_p5": 0.9902462782373208,
+    "thickness_p95": 1.0060385612531737
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999446968448714,
+    "thickness_p5": 0.9913874136215071,
+    "thickness_p95": 1.0053213694685925
+   },
+   "elbow.L": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991837402046939,
+    "thickness_p5": 0.9758552490542611,
+    "thickness_p95": 1.0037006975106453,
+    "section_area_ratio": 0.9993863717534562,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991847464343524,
+    "thickness_p5": 0.9758552963649005,
+    "thickness_p95": 1.003700455673946,
+    "section_area_ratio": 0.9984442621011947,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000448371085,
+    "thickness_p5": 0.9999967536620117,
+    "thickness_p95": 1.0000033048852524,
+    "section_area_ratio": 0.9999035499997151,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999999868921364,
+    "thickness_p5": 0.9999983062888387,
+    "thickness_p95": 1.0000010708204696,
+    "section_area_ratio": 0.999901240732663,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 19.0,
+   "upper_arm.R_from_vertical": 19.0,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L04b_h1": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 102,
+    "rest_edges": 53,
+    "new": 49,
+    "hits_by_bone": {
+     "forearm.R": 29,
+     "forearm.L": 29,
+     "hips": 22,
+     "upper_arm.R": 12,
+     "upper_arm.L": 9,
+     "bag.01": 5
+    },
+    "new_edges_list": 49
+   },
+   "longyi_body": {
+    "edges": 169,
+    "rest_edges": 104,
+    "new": 65,
+    "hits_by_bone": {
+     "hips": 46,
+     "forearm.L": 40,
+     "forearm.R": 36,
+     "upper_arm.R": 28,
+     "upper_arm.L": 17,
+     "bag.01": 10,
+     "thumb.02.R": 2,
+     "thumb.02.L": 1
+    },
+    "new_edges_list": 68
+   },
+   "body_self": {
+    "edges": 158,
+    "rest_edges": 65,
+    "new": 93,
+    "hits_by_bone": {
+     "upper_arm.R": 50,
+     "upper_arm.L": 38,
+     "bag.01": 18,
+     "thumb.01.R": 9,
+     "forearm.R": 8,
+     "forearm.L": 8,
+     "thumb.01.L": 8,
+     "shoulder.R": 7
+    },
+    "new_edges_list": 115
+   },
+   "longyi_self": {
+    "edges": 59,
+    "rest_edges": 59,
+    "new": 0,
+    "hits_by_bone": {
+     "thumb.03.R": 24,
+     "hips": 16,
+     "thumb.03.L": 12,
+     "thumb.02.R": 7
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 61,
+     "shoulder.L": 34,
+     "shoulder.R": 14
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 50,
+     "shoulder.L": 19,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 46,
+    "rest_edges": 44,
+    "new": 2,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 3
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 3.45828593461029,
+    "min": 0.36460382513398487,
+    "p995": 1.4501959206766568,
+    "over_1_4": 58,
+    "under_0_6": 10,
+    "worst_at_bone": "tassel.F"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.5,
+    "band_vertices": 18,
+    "thickness_median": 1.0000008774021834,
+    "thickness_p5": 0.9951160382743294,
+    "thickness_p95": 1.004255032777719,
+    "section_area_ratio": 1.0007946208610021,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999449663937745,
+    "thickness_p5": 0.9902462782373208,
+    "thickness_p95": 1.0060385612531737
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999446968448714,
+    "thickness_p5": 0.9913874136215071,
+    "thickness_p95": 1.0053213694685925
+   },
+   "elbow.L": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991837402046939,
+    "thickness_p5": 0.9758552490542611,
+    "thickness_p95": 1.0037006975106453,
+    "section_area_ratio": 0.9993863717534562,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991847464343524,
+    "thickness_p5": 0.9758552963649005,
+    "thickness_p95": 1.003700455673946,
+    "section_area_ratio": 0.9984442621011947,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000448371085,
+    "thickness_p5": 0.9999967536620117,
+    "thickness_p95": 1.0000033048852524,
+    "section_area_ratio": 0.9999035499997151,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999999868921364,
+    "thickness_p5": 0.9999983062888387,
+    "thickness_p95": 1.0000010708204696,
+    "section_area_ratio": 0.999901240732663,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 19.0,
+   "upper_arm.R_from_vertical": 19.0,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L04c_h0": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 102,
+    "rest_edges": 53,
+    "new": 49,
+    "hits_by_bone": {
+     "forearm.R": 29,
+     "forearm.L": 29,
+     "hips": 22,
+     "upper_arm.R": 12,
+     "upper_arm.L": 9,
+     "bag.01": 5
+    },
+    "new_edges_list": 49
+   },
+   "longyi_body": {
+    "edges": 169,
+    "rest_edges": 104,
+    "new": 65,
+    "hits_by_bone": {
+     "hips": 46,
+     "forearm.L": 40,
+     "forearm.R": 36,
+     "upper_arm.R": 28,
+     "upper_arm.L": 17,
+     "bag.01": 10,
+     "thumb.02.R": 2,
+     "thumb.02.L": 1
+    },
+    "new_edges_list": 68
+   },
+   "body_self": {
+    "edges": 165,
+    "rest_edges": 65,
+    "new": 100,
+    "hits_by_bone": {
+     "upper_arm.R": 65,
+     "upper_arm.L": 45,
+     "bag.01": 19,
+     "thumb.01.R": 7,
+     "forearm.R": 6,
+     "thumb.01.L": 6,
+     "f_ring.01.R": 5,
+     "forearm.L": 5
+    },
+    "new_edges_list": 127
+   },
+   "longyi_self": {
+    "edges": 61,
+    "rest_edges": 61,
+    "new": 0,
+    "hits_by_bone": {
+     "thumb.03.R": 26,
+     "hips": 16,
+     "thumb.03.L": 13,
+     "thumb.02.R": 6
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 53,
+     "shoulder.L": 36,
+     "shoulder.R": 20
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 43,
+     "shoulder.L": 22,
+     "shoulder.R": 13
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 45,
+    "rest_edges": 44,
+    "new": 1,
+    "hits_by_bone": {
+     "neck": 50,
+     "chest": 3
+    },
+    "new_edges_list": 2
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 3.45828593461029,
+    "min": 0.36460382513398487,
+    "p995": 1.4501959206766568,
+    "over_1_4": 58,
+    "under_0_6": 10,
+    "worst_at_bone": "tassel.F"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 8.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0000022933973391,
+    "thickness_p5": 0.9994906722934016,
+    "thickness_p95": 1.0139999257141177,
+    "section_area_ratio": 1.015449933416956,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999449663937745,
+    "thickness_p5": 0.9902462782373208,
+    "thickness_p95": 1.0060385612531737
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999446968448714,
+    "thickness_p5": 0.9913874136215071,
+    "thickness_p95": 1.0053213694685925
+   },
+   "elbow.L": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991837402046939,
+    "thickness_p5": 0.9758552490542611,
+    "thickness_p95": 1.0037006975106453,
+    "section_area_ratio": 0.9993863717534562,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991847464343524,
+    "thickness_p5": 0.9758552963649005,
+    "thickness_p95": 1.003700455673946,
+    "section_area_ratio": 0.9984442621011947,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000448371085,
+    "thickness_p5": 0.9999967536620117,
+    "thickness_p95": 1.0000033048852524,
+    "section_area_ratio": 0.9999035499997151,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999999868921364,
+    "thickness_p5": 0.9999983062888387,
+    "thickness_p95": 1.0000010708204696,
+    "section_area_ratio": 0.999901240732663,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 19.0,
+   "upper_arm.R_from_vertical": 19.0,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L04c_h1": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 102,
+    "rest_edges": 53,
+    "new": 49,
+    "hits_by_bone": {
+     "forearm.R": 29,
+     "forearm.L": 29,
+     "hips": 22,
+     "upper_arm.R": 12,
+     "upper_arm.L": 9,
+     "bag.01": 5
+    },
+    "new_edges_list": 49
+   },
+   "longyi_body": {
+    "edges": 169,
+    "rest_edges": 104,
+    "new": 65,
+    "hits_by_bone": {
+     "hips": 46,
+     "forearm.L": 40,
+     "forearm.R": 36,
+     "upper_arm.R": 28,
+     "upper_arm.L": 17,
+     "bag.01": 10,
+     "thumb.02.R": 2,
+     "thumb.02.L": 1
+    },
+    "new_edges_list": 68
+   },
+   "body_self": {
+    "edges": 165,
+    "rest_edges": 65,
+    "new": 100,
+    "hits_by_bone": {
+     "upper_arm.R": 65,
+     "upper_arm.L": 45,
+     "bag.01": 19,
+     "thumb.01.R": 7,
+     "forearm.R": 6,
+     "thumb.01.L": 6,
+     "f_ring.01.R": 5,
+     "forearm.L": 5
+    },
+    "new_edges_list": 127
+   },
+   "longyi_self": {
+    "edges": 59,
+    "rest_edges": 59,
+    "new": 0,
+    "hits_by_bone": {
+     "thumb.03.R": 24,
+     "hips": 16,
+     "thumb.03.L": 12,
+     "thumb.02.R": 7
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 53,
+     "shoulder.L": 36,
+     "shoulder.R": 20
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 43,
+     "shoulder.L": 22,
+     "shoulder.R": 13
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 45,
+    "rest_edges": 44,
+    "new": 1,
+    "hits_by_bone": {
+     "neck": 50,
+     "chest": 3
+    },
+    "new_edges_list": 2
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 3.45828593461029,
+    "min": 0.36460382513398487,
+    "p995": 1.4501959206766568,
+    "over_1_4": 58,
+    "under_0_6": 10,
+    "worst_at_bone": "tassel.F"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 8.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0000022933973391,
+    "thickness_p5": 0.9994906722934016,
+    "thickness_p95": 1.0139999257141177,
+    "section_area_ratio": 1.015449933416956,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999449663937745,
+    "thickness_p5": 0.9902462782373208,
+    "thickness_p95": 1.0060385612531737
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999446968448714,
+    "thickness_p5": 0.9913874136215071,
+    "thickness_p95": 1.0053213694685925
+   },
+   "elbow.L": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991837402046939,
+    "thickness_p5": 0.9758552490542611,
+    "thickness_p95": 1.0037006975106453,
+    "section_area_ratio": 0.9993863717534562,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991847464343524,
+    "thickness_p5": 0.9758552963649005,
+    "thickness_p95": 1.003700455673946,
+    "section_area_ratio": 0.9984442621011947,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000448371085,
+    "thickness_p5": 0.9999967536620117,
+    "thickness_p95": 1.0000033048852524,
+    "section_area_ratio": 0.9999035499997151,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999999868921364,
+    "thickness_p5": 0.9999983062888387,
+    "thickness_p95": 1.0000010708204696,
+    "section_area_ratio": 0.999901240732663,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 19.0,
+   "upper_arm.R_from_vertical": 19.0,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L04d_h0": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 102,
+    "rest_edges": 53,
+    "new": 49,
+    "hits_by_bone": {
+     "forearm.R": 29,
+     "forearm.L": 29,
+     "hips": 22,
+     "upper_arm.R": 12,
+     "upper_arm.L": 9,
+     "bag.01": 5
+    },
+    "new_edges_list": 49
+   },
+   "longyi_body": {
+    "edges": 169,
+    "rest_edges": 104,
+    "new": 65,
+    "hits_by_bone": {
+     "hips": 46,
+     "forearm.L": 40,
+     "forearm.R": 36,
+     "upper_arm.R": 28,
+     "upper_arm.L": 17,
+     "bag.01": 10,
+     "thumb.02.R": 2,
+     "thumb.02.L": 1
+    },
+    "new_edges_list": 68
+   },
+   "body_self": {
+    "edges": 152,
+    "rest_edges": 65,
+    "new": 87,
+    "hits_by_bone": {
+     "upper_arm.R": 51,
+     "upper_arm.L": 41,
+     "bag.01": 15,
+     "shoulder.R": 8,
+     "f_ring.01.R": 6,
+     "thumb.01.R": 6,
+     "f_ring.01.L": 5,
+     "f_middle.01.R": 5
+    },
+    "new_edges_list": 108
+   },
+   "longyi_self": {
+    "edges": 61,
+    "rest_edges": 61,
+    "new": 0,
+    "hits_by_bone": {
+     "thumb.03.R": 26,
+     "hips": 16,
+     "thumb.03.L": 13,
+     "thumb.02.R": 6
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 71,
+     "shoulder.L": 26,
+     "shoulder.R": 12
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 69,
+    "rest_edges": 68,
+    "new": 1,
+    "hits_by_bone": {
+     "neck": 56,
+     "shoulder.L": 16,
+     "shoulder.R": 8
+    },
+    "new_edges_list": 1
+   },
+   "hair_body": {
+    "edges": 44,
+    "rest_edges": 44,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 3.45828593461029,
+    "min": 0.36460382513398487,
+    "p995": 1.4501959206766568,
+    "over_1_4": 58,
+    "under_0_6": 10,
+    "worst_at_bone": "tassel.F"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": -8.0,
+    "band_vertices": 18,
+    "thickness_median": 0.9999998294866959,
+    "thickness_p5": 0.9848219966116766,
+    "thickness_p95": 1.0005254215634118,
+    "section_area_ratio": 0.9764032343726137,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999449663937745,
+    "thickness_p5": 0.9902462782373208,
+    "thickness_p95": 1.0060385612531737
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999446968448714,
+    "thickness_p5": 0.9913874136215071,
+    "thickness_p95": 1.0053213694685925
+   },
+   "elbow.L": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991837402046939,
+    "thickness_p5": 0.9758552490542611,
+    "thickness_p95": 1.0037006975106453,
+    "section_area_ratio": 0.9993863717534562,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991847464343524,
+    "thickness_p5": 0.9758552963649005,
+    "thickness_p95": 1.003700455673946,
+    "section_area_ratio": 0.9984442621011947,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000448371085,
+    "thickness_p5": 0.9999967536620117,
+    "thickness_p95": 1.0000033048852524,
+    "section_area_ratio": 0.9999035499997151,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999999868921364,
+    "thickness_p5": 0.9999983062888387,
+    "thickness_p95": 1.0000010708204696,
+    "section_area_ratio": 0.999901240732663,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 19.0,
+   "upper_arm.R_from_vertical": 19.0,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L04d_h1": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 102,
+    "rest_edges": 53,
+    "new": 49,
+    "hits_by_bone": {
+     "forearm.R": 29,
+     "forearm.L": 29,
+     "hips": 22,
+     "upper_arm.R": 12,
+     "upper_arm.L": 9,
+     "bag.01": 5
+    },
+    "new_edges_list": 49
+   },
+   "longyi_body": {
+    "edges": 169,
+    "rest_edges": 104,
+    "new": 65,
+    "hits_by_bone": {
+     "hips": 46,
+     "forearm.L": 40,
+     "forearm.R": 36,
+     "upper_arm.R": 28,
+     "upper_arm.L": 17,
+     "bag.01": 10,
+     "thumb.02.R": 2,
+     "thumb.02.L": 1
+    },
+    "new_edges_list": 68
+   },
+   "body_self": {
+    "edges": 152,
+    "rest_edges": 65,
+    "new": 87,
+    "hits_by_bone": {
+     "upper_arm.R": 51,
+     "upper_arm.L": 41,
+     "bag.01": 15,
+     "shoulder.R": 8,
+     "f_ring.01.R": 6,
+     "thumb.01.R": 6,
+     "f_ring.01.L": 5,
+     "f_middle.01.R": 5
+    },
+    "new_edges_list": 108
+   },
+   "longyi_self": {
+    "edges": 59,
+    "rest_edges": 59,
+    "new": 0,
+    "hits_by_bone": {
+     "thumb.03.R": 24,
+     "hips": 16,
+     "thumb.03.L": 12,
+     "thumb.02.R": 7
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 71,
+     "shoulder.L": 26,
+     "shoulder.R": 12
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 69,
+    "rest_edges": 68,
+    "new": 1,
+    "hits_by_bone": {
+     "neck": 56,
+     "shoulder.L": 16,
+     "shoulder.R": 8
+    },
+    "new_edges_list": 1
+   },
+   "hair_body": {
+    "edges": 44,
+    "rest_edges": 44,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 3.45828593461029,
+    "min": 0.36460382513398487,
+    "p995": 1.4501959206766568,
+    "over_1_4": 58,
+    "under_0_6": 10,
+    "worst_at_bone": "tassel.F"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": -8.0,
+    "band_vertices": 18,
+    "thickness_median": 0.9999998294866959,
+    "thickness_p5": 0.9848219966116766,
+    "thickness_p95": 1.0005254215634118,
+    "section_area_ratio": 0.9764032343726137,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999449663937745,
+    "thickness_p5": 0.9902462782373208,
+    "thickness_p95": 1.0060385612531737
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999446968448714,
+    "thickness_p5": 0.9913874136215071,
+    "thickness_p95": 1.0053213694685925
+   },
+   "elbow.L": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991837402046939,
+    "thickness_p5": 0.9758552490542611,
+    "thickness_p95": 1.0037006975106453,
+    "section_area_ratio": 0.9993863717534562,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991847464343524,
+    "thickness_p5": 0.9758552963649005,
+    "thickness_p95": 1.003700455673946,
+    "section_area_ratio": 0.9984442621011947,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000448371085,
+    "thickness_p5": 0.9999967536620117,
+    "thickness_p95": 1.0000033048852524,
+    "section_area_ratio": 0.9999035499997151,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999999868921364,
+    "thickness_p5": 0.9999983062888387,
+    "thickness_p95": 1.0000010708204696,
+    "section_area_ratio": 0.999901240732663,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 19.0,
+   "upper_arm.R_from_vertical": 19.0,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L05_h0": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 173,
+    "rest_edges": 53,
+    "new": 120,
+    "hits_by_bone": {
+     "thumb.01.R": 29,
+     "hips": 21,
+     "forearm.R": 20,
+     "f_index.01.R": 18,
+     "f_middle.01.R": 14,
+     "upper_arm.R": 14,
+     "longyi.R": 10,
+     "f_middle.02.R": 9
+    },
+    "new_edges_list": 120
+   },
+   "longyi_body": {
+    "edges": 190,
+    "rest_edges": 104,
+    "new": 86,
+    "hits_by_bone": {
+     "hips": 46,
+     "thumb.01.R": 33,
+     "forearm.R": 31,
+     "upper_arm.R": 20,
+     "bag.01": 17,
+     "upper_arm.L": 15,
+     "f_index.01.R": 11,
+     "hand.R": 9
+    },
+    "new_edges_list": 89
+   },
+   "body_self": {
+    "edges": 166,
+    "rest_edges": 65,
+    "new": 101,
+    "hits_by_bone": {
+     "upper_arm.R": 62,
+     "upper_arm.L": 41,
+     "thumb.01.R": 22,
+     "bag.01": 14,
+     "shoulder.R": 8,
+     "thumb.01.L": 8,
+     "forearm.R": 7,
+     "f_middle.01.R": 5
+    },
+    "new_edges_list": 118
+   },
+   "longyi_self": {
+    "edges": 61,
+    "rest_edges": 61,
+    "new": 0,
+    "hits_by_bone": {
+     "hips": 39,
+     "thumb.03.R": 14,
+     "thigh.R": 8
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 17,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 44,
+    "rest_edges": 44,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 3.4582676044924683,
+    "min": 0.4838916646920824,
+    "p995": 1.463001511700947,
+    "over_1_4": 69,
+    "under_0_6": 15,
+    "worst_at_bone": "f_pinky.02.L"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 20.3,
+    "band_vertices": 4,
+    "thickness_median": 0.9905193150222267,
+    "thickness_p5": 0.9616578337900594,
+    "thickness_p95": 0.9929237207130176
+   },
+   "shoulder.R": {
+    "flex_deg": 7.7,
+    "band_vertices": 6,
+    "thickness_median": 0.982829890914231,
+    "thickness_p5": 0.982829890914231,
+    "thickness_p95": 1.0118784816239643
+   },
+   "elbow.L": {
+    "flex_deg": 19.3,
+    "band_vertices": 86,
+    "thickness_median": 0.998584805573747,
+    "thickness_p5": 0.9532569649604803,
+    "thickness_p95": 1.0044587681933614,
+    "section_area_ratio": 0.9972580144109101,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 9.5,
+    "band_vertices": 86,
+    "thickness_median": 0.9994970017614927,
+    "thickness_p5": 0.9806604860682435,
+    "thickness_p95": 1.0032671443628258,
+    "section_area_ratio": 0.9989585033033019,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000001590264633,
+    "thickness_p5": 0.9999981057142019,
+    "thickness_p95": 1.0000024733372197,
+    "section_area_ratio": 0.9999031033470546,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999996813148219,
+    "thickness_p5": 0.9999987287929416,
+    "thickness_p95": 1.0000007820874903,
+    "section_area_ratio": 0.9999013998424973,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 35.4,
+   "upper_arm.R_from_vertical": 22.7,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L05_h1": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 165,
+    "rest_edges": 53,
+    "new": 112,
+    "hits_by_bone": {
+     "thumb.01.R": 29,
+     "hips": 21,
+     "forearm.R": 20,
+     "f_index.01.R": 18,
+     "f_middle.01.R": 14,
+     "upper_arm.R": 14,
+     "f_middle.02.R": 9,
+     "f_index.02.R": 9
+    },
+    "new_edges_list": 112
+   },
+   "longyi_body": {
+    "edges": 190,
+    "rest_edges": 104,
+    "new": 86,
+    "hits_by_bone": {
+     "hips": 46,
+     "thumb.01.R": 33,
+     "forearm.R": 31,
+     "upper_arm.R": 20,
+     "bag.01": 17,
+     "upper_arm.L": 15,
+     "f_index.01.R": 11,
+     "hand.R": 9
+    },
+    "new_edges_list": 89
+   },
+   "body_self": {
+    "edges": 166,
+    "rest_edges": 65,
+    "new": 101,
+    "hits_by_bone": {
+     "upper_arm.R": 62,
+     "upper_arm.L": 41,
+     "thumb.01.R": 22,
+     "bag.01": 14,
+     "shoulder.R": 8,
+     "thumb.01.L": 8,
+     "forearm.R": 7,
+     "f_middle.01.R": 5
+    },
+    "new_edges_list": 118
+   },
+   "longyi_self": {
+    "edges": 59,
+    "rest_edges": 59,
+    "new": 0,
+    "hits_by_bone": {
+     "hips": 37,
+     "thumb.03.R": 15,
+     "thigh.R": 7
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 17,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 44,
+    "rest_edges": 44,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 3.4582676044924683,
+    "min": 0.4838916646920824,
+    "p995": 1.463001511700947,
+    "over_1_4": 69,
+    "under_0_6": 15,
+    "worst_at_bone": "f_pinky.02.L"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 20.3,
+    "band_vertices": 4,
+    "thickness_median": 0.9905193150222267,
+    "thickness_p5": 0.9616578337900594,
+    "thickness_p95": 0.9929237207130176
+   },
+   "shoulder.R": {
+    "flex_deg": 7.7,
+    "band_vertices": 6,
+    "thickness_median": 0.982829890914231,
+    "thickness_p5": 0.982829890914231,
+    "thickness_p95": 1.0118784816239643
+   },
+   "elbow.L": {
+    "flex_deg": 19.3,
+    "band_vertices": 86,
+    "thickness_median": 0.998584805573747,
+    "thickness_p5": 0.9532569649604803,
+    "thickness_p95": 1.0044587681933614,
+    "section_area_ratio": 0.9972580144109101,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 9.5,
+    "band_vertices": 86,
+    "thickness_median": 0.9994970017614927,
+    "thickness_p5": 0.9806604860682435,
+    "thickness_p95": 1.0032671443628258,
+    "section_area_ratio": 0.9989585033033019,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000001590264633,
+    "thickness_p5": 0.9999981057142019,
+    "thickness_p95": 1.0000024733372197,
+    "section_area_ratio": 0.9999031033470546,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999996813148219,
+    "thickness_p5": 0.9999987287929416,
+    "thickness_p95": 1.0000007820874903,
+    "section_area_ratio": 0.9999013998424973,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 35.4,
+   "upper_arm.R_from_vertical": 22.7,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L06_h0": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 230,
+    "rest_edges": 53,
+    "new": 177,
+    "hits_by_bone": {
+     "shin.R": 36,
+     "thumb.01.L": 30,
+     "upper_arm.R": 21,
+     "hips": 21,
+     "forearm.L": 19,
+     "thigh.R": 18,
+     "f_index.01.L": 18,
+     "thigh.L": 16
+    },
+    "new_edges_list": 177
+   },
+   "longyi_body": {
+    "edges": 277,
+    "rest_edges": 104,
+    "new": 173,
+    "hits_by_bone": {
+     "hips": 39,
+     "shin.R": 38,
+     "upper_arm.R": 33,
+     "thumb.01.L": 30,
+     "forearm.L": 27,
+     "thigh.L": 26,
+     "thigh.R": 24,
+     "upper_arm.L": 17
+    },
+    "new_edges_list": 176
+   },
+   "body_self": {
+    "edges": 147,
+    "rest_edges": 65,
+    "new": 82,
+    "hits_by_bone": {
+     "upper_arm.R": 63,
+     "upper_arm.L": 39,
+     "thumb.01.L": 20,
+     "forearm.L": 9,
+     "f_middle.01.R": 5,
+     "shoulder.R": 4,
+     "thumb.01.R": 4,
+     "bag.01": 4
+    },
+    "new_edges_list": 106
+   },
+   "longyi_self": {
+    "edges": 62,
+    "rest_edges": 61,
+    "new": 1,
+    "hits_by_bone": {
+     "hips": 36,
+     "forearm.R": 14,
+     "thigh.R": 12
+    },
+    "new_edges_list": 26
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 16,
+     "shoulder.R": 10
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 43,
+    "rest_edges": 44,
+    "new": -1,
+    "hits_by_bone": {
+     "neck": 51,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 132,
+    "rest_edges": 140,
+    "new": -8,
+    "hits_by_bone": {
+     "foot.R": 69,
+     "foot.L": 66,
+     "toe.R": 10,
+     "toe.L": 1
+    },
+    "new_edges_list": 15
+   },
+   "body_flipflops": {
+    "edges": 102,
+    "rest_edges": 76,
+    "new": 26,
+    "hits_by_bone": {
+     "foot.R": 60,
+     "foot.L": 52,
+     "toe.R": 14
+    },
+    "new_edges_list": 28
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 34,
+   "legs_through_cloth_max_depth_mm": 27.049494720533517,
+   "legs_through_cloth_over_2mm": 26,
+   "legs_through_regions": {
+    "f_index.01.L": 1,
+    "f_index.03.L": 3,
+    "shin.R": 18,
+    "thigh.L": 5,
+    "thigh.R": 3,
+    "thumb.02.L": 2,
+    "thumb.03.L": 2
+   },
+   "cloth_inside_body_new_vertices": 61,
+   "cloth_inside_body_max_depth_mm": 43.463556175486474,
+   "cloth_inside_body_over_2mm": 48,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 2.5105404406037413,
+    "min": 0.8280201460582682,
+    "p995": 2.1701947484268627,
+    "over_1_4": 145,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.B"
+   },
+   "longyi_hem_rows": {
+    "max": 2.5105404406037413,
+    "min": 0.8848541524924012
+   },
+   "Student_Body": {
+    "max": 3.45831306825001,
+    "min": 0.17448678250722297,
+    "p995": 1.5008616199782134,
+    "over_1_4": 76,
+    "under_0_6": 21,
+    "worst_at_bone": "upper_arm.R"
+   },
+   "Student_FlipFlops": {
+    "max": 1.498870693138255,
+    "min": 0.6222988371300525,
+    "p995": 1.3512144192616984,
+    "over_1_4": 6,
+    "under_0_6": 0,
+    "worst_at_bone": "foot.L"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 2.9987103133954918e-05,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": -0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0000002488733664,
+    "thickness_p5": 0.9999998668624701,
+    "thickness_p95": 1.000002316628502,
+    "section_area_ratio": 1.0000007525091401,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 6.6,
+    "band_vertices": 4,
+    "thickness_median": 0.9954341887860196,
+    "thickness_p5": 0.9851880088265309,
+    "thickness_p95": 1.012073067903259
+   },
+   "shoulder.R": {
+    "flex_deg": 16.2,
+    "band_vertices": 6,
+    "thickness_median": 0.9970435345859029,
+    "thickness_p5": 0.9710277382392625,
+    "thickness_p95": 0.9970435345859029
+   },
+   "elbow.L": {
+    "flex_deg": 13.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9989969587026226,
+    "thickness_p5": 0.9706612827090211,
+    "thickness_p95": 1.0040825092128267,
+    "section_area_ratio": 0.9988889054454627,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 21.2,
+    "band_vertices": 86,
+    "thickness_median": 0.9984306804210552,
+    "thickness_p5": 0.9468832899567348,
+    "thickness_p95": 1.0045080810693254,
+    "section_area_ratio": 0.9963422349814625,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000894569132,
+    "thickness_p5": 0.9999993106651759,
+    "thickness_p95": 1.0000016526425668,
+    "section_area_ratio": 0.9999035685144791,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999996423371926,
+    "thickness_p5": 0.9999973095535353,
+    "thickness_p95": 1.0000023526251476,
+    "section_area_ratio": 0.9999012379806571,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": -20.5,
+    "band_vertices": 9,
+    "thickness_median": 0.9990577773255133,
+    "thickness_p5": 0.993623636312712,
+    "thickness_p95": 0.9993131848849739
+   },
+   "hip.R": {
+    "flex_deg": -16.4,
+    "band_vertices": 9,
+    "thickness_median": 0.9995074633245267,
+    "thickness_p5": 0.9954869287926331,
+    "thickness_p95": 0.999641234893666
+   },
+   "knee.L": {
+    "flex_deg": 5.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9974093701582142,
+    "thickness_p5": 0.994279629187303,
+    "thickness_p95": 1.000383089712504,
+    "section_area_ratio": 0.9996363145114596,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 18.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9776229226230269,
+    "thickness_p5": 0.9630022053359908,
+    "thickness_p95": 0.9896964542145809,
+    "section_area_ratio": 0.9909476037643756,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 11.9,
+    "band_vertices": 38,
+    "thickness_median": 0.9945890318198007,
+    "thickness_p5": 0.8697686198683958,
+    "thickness_p95": 1.0059484969123043,
+    "section_area_ratio": 0.9435340414641485,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": -11.9,
+    "band_vertices": 38,
+    "thickness_median": 1.0047783748553212,
+    "thickness_p5": 0.9843078666158355,
+    "thickness_p95": 1.1346094610748199,
+    "section_area_ratio": 1.0781723371847536,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 23.7,
+   "upper_arm.R_from_vertical": 28.6,
+   "thigh.L_from_vertical": 22.7,
+   "thigh.R_from_vertical": 20.7
+  }
+ },
+ "L06_h1": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 204,
+    "rest_edges": 53,
+    "new": 151,
+    "hits_by_bone": {
+     "thumb.01.L": 30,
+     "thigh.R": 24,
+     "upper_arm.R": 21,
+     "hips": 21,
+     "forearm.L": 19,
+     "thigh.L": 18,
+     "f_index.01.L": 18,
+     "f_index.03.L": 14
+    },
+    "new_edges_list": 151
+   },
+   "longyi_body": {
+    "edges": 285,
+    "rest_edges": 104,
+    "new": 181,
+    "hits_by_bone": {
+     "thigh.L": 52,
+     "thigh.R": 40,
+     "hips": 39,
+     "upper_arm.R": 33,
+     "thumb.01.L": 30,
+     "forearm.L": 27,
+     "f_index.03.L": 25,
+     "upper_arm.L": 17
+    },
+    "new_edges_list": 184
+   },
+   "body_self": {
+    "edges": 147,
+    "rest_edges": 65,
+    "new": 82,
+    "hits_by_bone": {
+     "upper_arm.R": 63,
+     "upper_arm.L": 39,
+     "thumb.01.L": 20,
+     "forearm.L": 9,
+     "f_middle.01.R": 5,
+     "shoulder.R": 4,
+     "thumb.01.R": 4,
+     "bag.01": 4
+    },
+    "new_edges_list": 106
+   },
+   "longyi_self": {
+    "edges": 58,
+    "rest_edges": 59,
+    "new": -1,
+    "hits_by_bone": {
+     "hips": 38,
+     "thigh.R": 11,
+     "forearm.R": 9
+    },
+    "new_edges_list": 27
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 16,
+     "shoulder.R": 10
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 43,
+    "rest_edges": 44,
+    "new": -1,
+    "hits_by_bone": {
+     "neck": 51,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 132,
+    "rest_edges": 140,
+    "new": -8,
+    "hits_by_bone": {
+     "foot.R": 69,
+     "foot.L": 66,
+     "toe.R": 10,
+     "toe.L": 1
+    },
+    "new_edges_list": 15
+   },
+   "body_flipflops": {
+    "edges": 102,
+    "rest_edges": 76,
+    "new": 26,
+    "hits_by_bone": {
+     "foot.R": 60,
+     "foot.L": 52,
+     "toe.R": 14
+    },
+    "new_edges_list": 28
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 15,
+   "legs_through_cloth_max_depth_mm": 12.60026545836184,
+   "legs_through_cloth_over_2mm": 11,
+   "legs_through_regions": {
+    "f_index.01.L": 1,
+    "f_index.03.L": 3,
+    "thigh.L": 3,
+    "thigh.R": 4,
+    "thumb.02.L": 2,
+    "thumb.03.L": 2
+   },
+   "cloth_inside_body_new_vertices": 40,
+   "cloth_inside_body_max_depth_mm": 10.323319393026066,
+   "cloth_inside_body_over_2mm": 27,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.9851410336575728,
+    "min": 0.6405842876707468,
+    "p995": 1.762104155957898,
+    "over_1_4": 149,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.B"
+   },
+   "longyi_hem_rows": {
+    "max": 1.8950932839698105,
+    "min": 0.8529126042485518
+   },
+   "Student_Body": {
+    "max": 3.45831306825001,
+    "min": 0.17448678250722297,
+    "p995": 1.5008616199782134,
+    "over_1_4": 76,
+    "under_0_6": 21,
+    "worst_at_bone": "upper_arm.R"
+   },
+   "Student_FlipFlops": {
+    "max": 1.498870693138255,
+    "min": 0.6222988371300525,
+    "p995": 1.3512144192616984,
+    "over_1_4": 6,
+    "under_0_6": 0,
+    "worst_at_bone": "foot.L"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 2.9987103133954918e-05,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": -0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0000002488733664,
+    "thickness_p5": 0.9999998668624701,
+    "thickness_p95": 1.000002316628502,
+    "section_area_ratio": 1.0000007525091401,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 6.6,
+    "band_vertices": 4,
+    "thickness_median": 0.9954341887860196,
+    "thickness_p5": 0.9851880088265309,
+    "thickness_p95": 1.012073067903259
+   },
+   "shoulder.R": {
+    "flex_deg": 16.2,
+    "band_vertices": 6,
+    "thickness_median": 0.9970435345859029,
+    "thickness_p5": 0.9710277382392625,
+    "thickness_p95": 0.9970435345859029
+   },
+   "elbow.L": {
+    "flex_deg": 13.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9989969587026226,
+    "thickness_p5": 0.9706612827090211,
+    "thickness_p95": 1.0040825092128267,
+    "section_area_ratio": 0.9988889054454627,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 21.2,
+    "band_vertices": 86,
+    "thickness_median": 0.9984306804210552,
+    "thickness_p5": 0.9468832899567348,
+    "thickness_p95": 1.0045080810693254,
+    "section_area_ratio": 0.9963422349814625,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000894569132,
+    "thickness_p5": 0.9999993106651759,
+    "thickness_p95": 1.0000016526425668,
+    "section_area_ratio": 0.9999035685144791,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999996423371926,
+    "thickness_p5": 0.9999973095535353,
+    "thickness_p95": 1.0000023526251476,
+    "section_area_ratio": 0.9999012379806571,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": -20.5,
+    "band_vertices": 9,
+    "thickness_median": 0.9990577773255133,
+    "thickness_p5": 0.993623636312712,
+    "thickness_p95": 0.9993131848849739
+   },
+   "hip.R": {
+    "flex_deg": -16.4,
+    "band_vertices": 9,
+    "thickness_median": 0.9995074633245267,
+    "thickness_p5": 0.9954869287926331,
+    "thickness_p95": 0.999641234893666
+   },
+   "knee.L": {
+    "flex_deg": 5.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9974093701582142,
+    "thickness_p5": 0.994279629187303,
+    "thickness_p95": 1.000383089712504,
+    "section_area_ratio": 0.9996363145114596,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 18.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9776229226230269,
+    "thickness_p5": 0.9630022053359908,
+    "thickness_p95": 0.9896964542145809,
+    "section_area_ratio": 0.9909476037643756,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 11.9,
+    "band_vertices": 38,
+    "thickness_median": 0.9945890318198007,
+    "thickness_p5": 0.8697686198683958,
+    "thickness_p95": 1.0059484969123043,
+    "section_area_ratio": 0.9435340414641485,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": -11.9,
+    "band_vertices": 38,
+    "thickness_median": 1.0047783748553212,
+    "thickness_p5": 0.9843078666158355,
+    "thickness_p95": 1.1346094610748199,
+    "section_area_ratio": 1.0781723371847536,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 23.7,
+   "upper_arm.R_from_vertical": 28.6,
+   "thigh.L_from_vertical": 22.7,
+   "thigh.R_from_vertical": 20.7
+  }
+ },
+ "L07_h0": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 153,
+    "rest_edges": 53,
+    "new": 100,
+    "hits_by_bone": {
+     "forearm.R": 27,
+     "forearm.L": 27,
+     "hips": 22,
+     "shin.R": 20,
+     "upper_arm.R": 14,
+     "longyi.R": 11,
+     "upper_arm.L": 11,
+     "thigh.R": 7
+    },
+    "new_edges_list": 100
+   },
+   "longyi_body": {
+    "edges": 238,
+    "rest_edges": 104,
+    "new": 134,
+    "hits_by_bone": {
+     "forearm.L": 45,
+     "hips": 44,
+     "forearm.R": 41,
+     "upper_arm.R": 27,
+     "shin.R": 22,
+     "upper_arm.L": 16,
+     "thigh.R": 10,
+     "bag.01": 10
+    },
+    "new_edges_list": 137
+   },
+   "body_self": {
+    "edges": 173,
+    "rest_edges": 65,
+    "new": 108,
+    "hits_by_bone": {
+     "upper_arm.R": 58,
+     "upper_arm.L": 41,
+     "bag.01": 28,
+     "shoulder.R": 10,
+     "thumb.01.L": 9,
+     "forearm.R": 7,
+     "f_ring.01.R": 6,
+     "f_middle.01.R": 5
+    },
+    "new_edges_list": 123
+   },
+   "longyi_self": {
+    "edges": 55,
+    "rest_edges": 61,
+    "new": -6,
+    "hits_by_bone": {
+     "thumb.03.R": 24,
+     "hips": 12,
+     "thumb.03.L": 12,
+     "thumb.02.R": 7
+    },
+    "new_edges_list": 19
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 17,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 44,
+    "rest_edges": 44,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 133,
+    "rest_edges": 140,
+    "new": -7,
+    "hits_by_bone": {
+     "foot.L": 70,
+     "foot.R": 64,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 5
+   },
+   "body_flipflops": {
+    "edges": 75,
+    "rest_edges": 76,
+    "new": -1,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 48
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 25,
+   "legs_through_cloth_max_depth_mm": 19.833992059329134,
+   "legs_through_cloth_over_2mm": 23,
+   "legs_through_regions": {
+    "f_pinky.01.R": 2,
+    "f_pinky.03.R": 1,
+    "f_ring.01.R": 1,
+    "f_ring.03.R": 1,
+    "hand.R": 2,
+    "longyi.R": 4,
+    "shin.R": 11,
+    "thigh.R": 1,
+    "thumb.02.R": 2
+   },
+   "cloth_inside_body_new_vertices": 52,
+   "cloth_inside_body_max_depth_mm": 36.35592439873714,
+   "cloth_inside_body_over_2mm": 41,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.5070247301606148,
+    "min": 0.7874934345906335,
+    "p995": 1.3891954566103595,
+    "over_1_4": 25,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.F"
+   },
+   "longyi_hem_rows": {
+    "max": 1.5070247301606148,
+    "min": 0.9080810262747543
+   },
+   "Student_Body": {
+    "max": 3.458340945035714,
+    "min": 0.3522479770798195,
+    "p995": 1.4782521647314815,
+    "over_1_4": 65,
+    "under_0_6": 18,
+    "worst_at_bone": "f_pinky.02.L"
+   },
+   "Student_FlipFlops": {
+    "max": 1.003858161832977,
+    "min": 0.7485355352071055,
+    "p995": 1.0004055054023298,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "foot.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 2.9802322387695312e-05,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0000000548721781,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 5.6,
+    "band_vertices": 4,
+    "thickness_median": 1.0011299139417345,
+    "thickness_p5": 0.9865556685357867,
+    "thickness_p95": 1.0042787991491984
+   },
+   "shoulder.R": {
+    "flex_deg": 3.2,
+    "band_vertices": 6,
+    "thickness_median": 0.997882252579531,
+    "thickness_p5": 0.99410005431152,
+    "thickness_p95": 1.0062693160167222
+   },
+   "elbow.L": {
+    "flex_deg": 13.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9989961484356544,
+    "thickness_p5": 0.9706609785496801,
+    "thickness_p95": 1.0040814662374467,
+    "section_area_ratio": 0.9988890279388025,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 13.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9989963090683972,
+    "thickness_p5": 0.9706611250632073,
+    "thickness_p95": 1.0040820553501697,
+    "section_area_ratio": 0.9978939359053111,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000002590540338,
+    "thickness_p5": 0.9999987114482766,
+    "thickness_p95": 1.0000016521119175,
+    "section_area_ratio": 0.9999040141628052,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999997582540614,
+    "thickness_p5": 0.999997009914607,
+    "thickness_p95": 1.0000015529013981,
+    "section_area_ratio": 0.9999008282221609,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.3,
+    "band_vertices": 9,
+    "thickness_median": 0.9999936966531177,
+    "thickness_p5": 0.9999586149204269,
+    "thickness_p95": 0.9999954759317659
+   },
+   "hip.R": {
+    "flex_deg": -17.5,
+    "band_vertices": 9,
+    "thickness_median": 0.9992673867141965,
+    "thickness_p5": 0.9950476547244753,
+    "thickness_p95": 0.9994666612650046
+   },
+   "knee.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9981902269369367,
+    "thickness_p5": 0.9957091964569202,
+    "thickness_p95": 1.0005879053337825,
+    "section_area_ratio": 0.9998360340146419,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 48.0,
+    "band_vertices": 4,
+    "thickness_median": 0.8692252690666689,
+    "thickness_p5": 0.8114805271175234,
+    "thickness_p95": 0.9196975464847225,
+    "section_area_ratio": 0.9632228350086318,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0000000506827267,
+    "thickness_p5": 0.9999995759376307,
+    "thickness_p95": 1.000000296967256,
+    "section_area_ratio": 0.999999992426917,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 8.0,
+    "band_vertices": 38,
+    "thickness_median": 0.9963616566136131,
+    "thickness_p5": 0.911145857963878,
+    "thickness_p95": 1.0053791883616474,
+    "section_area_ratio": 0.9599614909780059,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 20.6,
+   "upper_arm.R_from_vertical": 18.2,
+   "thigh.L_from_vertical": 3.0,
+   "thigh.R_from_vertical": 19.7
+  }
+ },
+ "L07_h1": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 132,
+    "rest_edges": 53,
+    "new": 79,
+    "hits_by_bone": {
+     "forearm.R": 27,
+     "forearm.L": 27,
+     "hips": 22,
+     "upper_arm.R": 14,
+     "thigh.R": 13,
+     "upper_arm.L": 11,
+     "bag.01": 6,
+     "f_pinky.03.R": 3
+    },
+    "new_edges_list": 79
+   },
+   "longyi_body": {
+    "edges": 226,
+    "rest_edges": 104,
+    "new": 122,
+    "hits_by_bone": {
+     "forearm.L": 45,
+     "hips": 44,
+     "forearm.R": 41,
+     "upper_arm.R": 27,
+     "thigh.R": 23,
+     "upper_arm.L": 16,
+     "f_pinky.03.R": 12,
+     "bag.01": 10
+    },
+    "new_edges_list": 125
+   },
+   "body_self": {
+    "edges": 173,
+    "rest_edges": 65,
+    "new": 108,
+    "hits_by_bone": {
+     "upper_arm.R": 58,
+     "upper_arm.L": 41,
+     "bag.01": 28,
+     "shoulder.R": 10,
+     "thumb.01.L": 9,
+     "forearm.R": 7,
+     "f_ring.01.R": 6,
+     "f_middle.01.R": 5
+    },
+    "new_edges_list": 123
+   },
+   "longyi_self": {
+    "edges": 68,
+    "rest_edges": 59,
+    "new": 9,
+    "hits_by_bone": {
+     "thumb.03.R": 31,
+     "hips": 18,
+     "thumb.03.L": 12,
+     "thumb.02.R": 8
+    },
+    "new_edges_list": 25
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 17,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 44,
+    "rest_edges": 44,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 133,
+    "rest_edges": 140,
+    "new": -7,
+    "hits_by_bone": {
+     "foot.L": 70,
+     "foot.R": 64,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 5
+   },
+   "body_flipflops": {
+    "edges": 75,
+    "rest_edges": 76,
+    "new": -1,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 48
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 12,
+   "legs_through_cloth_max_depth_mm": 9.303860307193727,
+   "legs_through_cloth_over_2mm": 10,
+   "legs_through_regions": {
+    "f_pinky.01.R": 2,
+    "f_pinky.03.R": 1,
+    "f_ring.01.R": 1,
+    "f_ring.03.R": 1,
+    "hand.R": 2,
+    "thigh.R": 3,
+    "thumb.02.R": 2
+   },
+   "cloth_inside_body_new_vertices": 28,
+   "cloth_inside_body_max_depth_mm": 6.737370462213385,
+   "cloth_inside_body_over_2mm": 18,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.5170540925839582,
+    "min": 0.693943385141987,
+    "p995": 1.3091204546522137,
+    "over_1_4": 7,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.B"
+   },
+   "longyi_hem_rows": {
+    "max": 1.3462777364492624,
+    "min": 0.8879397494939081
+   },
+   "Student_Body": {
+    "max": 3.458340945035714,
+    "min": 0.3522479770798195,
+    "p995": 1.4782521647314815,
+    "over_1_4": 65,
+    "under_0_6": 18,
+    "worst_at_bone": "f_pinky.02.L"
+   },
+   "Student_FlipFlops": {
+    "max": 1.003858161832977,
+    "min": 0.7485355352071055,
+    "p995": 1.0004055054023298,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "foot.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 2.9802322387695312e-05,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0000000548721781,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 5.6,
+    "band_vertices": 4,
+    "thickness_median": 1.0011299139417345,
+    "thickness_p5": 0.9865556685357867,
+    "thickness_p95": 1.0042787991491984
+   },
+   "shoulder.R": {
+    "flex_deg": 3.2,
+    "band_vertices": 6,
+    "thickness_median": 0.997882252579531,
+    "thickness_p5": 0.99410005431152,
+    "thickness_p95": 1.0062693160167222
+   },
+   "elbow.L": {
+    "flex_deg": 13.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9989961484356544,
+    "thickness_p5": 0.9706609785496801,
+    "thickness_p95": 1.0040814662374467,
+    "section_area_ratio": 0.9988890279388025,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 13.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9989963090683972,
+    "thickness_p5": 0.9706611250632073,
+    "thickness_p95": 1.0040820553501697,
+    "section_area_ratio": 0.9978939359053111,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000002590540338,
+    "thickness_p5": 0.9999987114482766,
+    "thickness_p95": 1.0000016521119175,
+    "section_area_ratio": 0.9999040141628052,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999997582540614,
+    "thickness_p5": 0.999997009914607,
+    "thickness_p95": 1.0000015529013981,
+    "section_area_ratio": 0.9999008282221609,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.3,
+    "band_vertices": 9,
+    "thickness_median": 0.9999936966531177,
+    "thickness_p5": 0.9999586149204269,
+    "thickness_p95": 0.9999954759317659
+   },
+   "hip.R": {
+    "flex_deg": -17.5,
+    "band_vertices": 9,
+    "thickness_median": 0.9992673867141965,
+    "thickness_p5": 0.9950476547244753,
+    "thickness_p95": 0.9994666612650046
+   },
+   "knee.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9981902269369367,
+    "thickness_p5": 0.9957091964569202,
+    "thickness_p95": 1.0005879053337825,
+    "section_area_ratio": 0.9998360340146419,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 48.0,
+    "band_vertices": 4,
+    "thickness_median": 0.8692252690666689,
+    "thickness_p5": 0.8114805271175234,
+    "thickness_p95": 0.9196975464847225,
+    "section_area_ratio": 0.9632228350086318,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0000000506827267,
+    "thickness_p5": 0.9999995759376307,
+    "thickness_p95": 1.000000296967256,
+    "section_area_ratio": 0.999999992426917,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 8.0,
+    "band_vertices": 38,
+    "thickness_median": 0.9963616566136131,
+    "thickness_p5": 0.911145857963878,
+    "thickness_p95": 1.0053791883616474,
+    "section_area_ratio": 0.9599614909780059,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 20.6,
+   "upper_arm.R_from_vertical": 18.2,
+   "thigh.L_from_vertical": 3.0,
+   "thigh.R_from_vertical": 19.7
+  }
+ },
+ "L08_h0": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 246,
+    "rest_edges": 53,
+    "new": 193,
+    "hits_by_bone": {
+     "shin.L": 40,
+     "thumb.01.R": 31,
+     "upper_arm.L": 22,
+     "forearm.R": 21,
+     "hips": 21,
+     "f_index.03.R": 19,
+     "thigh.L": 18,
+     "thigh.R": 16
+    },
+    "new_edges_list": 193
+   },
+   "longyi_body": {
+    "edges": 290,
+    "rest_edges": 104,
+    "new": 186,
+    "hits_by_bone": {
+     "hips": 43,
+     "shin.L": 42,
+     "thumb.01.R": 38,
+     "upper_arm.L": 34,
+     "forearm.R": 31,
+     "thigh.L": 20,
+     "thigh.R": 19,
+     "bag.01": 17
+    },
+    "new_edges_list": 186
+   },
+   "body_self": {
+    "edges": 171,
+    "rest_edges": 65,
+    "new": 106,
+    "hits_by_bone": {
+     "upper_arm.R": 61,
+     "upper_arm.L": 50,
+     "thumb.01.R": 20,
+     "bag.01": 18,
+     "forearm.R": 9,
+     "shoulder.R": 7,
+     "f_ring.01.R": 5,
+     "thumb.01.L": 5
+    },
+    "new_edges_list": 129
+   },
+   "longyi_self": {
+    "edges": 63,
+    "rest_edges": 61,
+    "new": 2,
+    "hits_by_bone": {
+     "hips": 43,
+     "thumb.03.R": 15,
+     "thigh.R": 5
+    },
+    "new_edges_list": 20
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 17,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 43,
+    "rest_edges": 44,
+    "new": -1,
+    "hits_by_bone": {
+     "neck": 51,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 127,
+    "rest_edges": 140,
+    "new": -13,
+    "hits_by_bone": {
+     "foot.L": 66,
+     "foot.R": 64,
+     "toe.L": 10,
+     "toe.R": 1
+    },
+    "new_edges_list": 19
+   },
+   "body_flipflops": {
+    "edges": 98,
+    "rest_edges": 76,
+    "new": 22,
+    "hits_by_bone": {
+     "foot.L": 54,
+     "foot.R": 48,
+     "toe.L": 14
+    },
+    "new_edges_list": 28
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 35,
+   "legs_through_cloth_max_depth_mm": 27.12989707345588,
+   "legs_through_cloth_over_2mm": 27,
+   "legs_through_regions": {
+    "f_index.01.R": 1,
+    "f_index.03.R": 3,
+    "shin.L": 18,
+    "thigh.L": 4,
+    "thigh.R": 5,
+    "thumb.02.R": 2,
+    "thumb.03.R": 2
+   },
+   "cloth_inside_body_new_vertices": 58,
+   "cloth_inside_body_max_depth_mm": 43.58348964218044,
+   "cloth_inside_body_over_2mm": 50,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 2.484257343242179,
+    "min": 0.7564626538457511,
+    "p995": 2.2482434094647794,
+    "over_1_4": 115,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.F"
+   },
+   "longyi_hem_rows": {
+    "max": 2.484257343242179,
+    "min": 0.8926318945065075
+   },
+   "Student_Body": {
+    "max": 3.458330279911445,
+    "min": 0.33168976743525763,
+    "p995": 1.4871615943832452,
+    "over_1_4": 72,
+    "under_0_6": 16,
+    "worst_at_bone": "f_pinky.02.L"
+   },
+   "Student_FlipFlops": {
+    "max": 1.4988699273473371,
+    "min": 0.6223009854447684,
+    "p995": 1.3512123810358228,
+    "over_1_4": 6,
+    "under_0_6": 0,
+    "worst_at_bone": "foot.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 2.998528225717223e-05,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": -0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0000002401119485,
+    "thickness_p5": 0.9999998917691255,
+    "thickness_p95": 1.0000022161321205,
+    "section_area_ratio": 1.000000761178778,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 16.2,
+    "band_vertices": 4,
+    "thickness_median": 0.9948973475110878,
+    "thickness_p5": 0.9681301960955674,
+    "thickness_p95": 0.997043640343649
+   },
+   "shoulder.R": {
+    "flex_deg": 6.6,
+    "band_vertices": 6,
+    "thickness_median": 0.9851873653753026,
+    "thickness_p5": 0.9851873653753026,
+    "thickness_p95": 1.011320889333502
+   },
+   "elbow.L": {
+    "flex_deg": 21.2,
+    "band_vertices": 86,
+    "thickness_median": 0.9984302548047577,
+    "thickness_p5": 0.9468815161669522,
+    "thickness_p95": 1.004508715012264,
+    "section_area_ratio": 0.9968110038254262,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 13.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9989965700829662,
+    "thickness_p5": 0.9706621183488635,
+    "thickness_p95": 1.0040818191161722,
+    "section_area_ratio": 0.9978935258714487,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.000000313515729,
+    "thickness_p5": 0.9999981320547211,
+    "thickness_p95": 1.0000025706177638,
+    "section_area_ratio": 0.9999039189699456,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999998486002196,
+    "thickness_p5": 0.9999981737564734,
+    "thickness_p95": 1.000001151949719,
+    "section_area_ratio": 0.9999014216428239,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": -16.4,
+    "band_vertices": 9,
+    "thickness_median": 0.9995074693783706,
+    "thickness_p5": 0.9954869367713742,
+    "thickness_p95": 0.9996412327246069
+   },
+   "hip.R": {
+    "flex_deg": -20.5,
+    "band_vertices": 9,
+    "thickness_median": 0.9990577773255133,
+    "thickness_p5": 0.993623636312712,
+    "thickness_p95": 0.9993131848849739
+   },
+   "knee.L": {
+    "flex_deg": 18.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9776229177016467,
+    "thickness_p5": 0.9630019689280256,
+    "thickness_p95": 0.9896963519389004,
+    "section_area_ratio": 0.9915381607914968,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 5.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9974093879706988,
+    "thickness_p5": 0.9942797668547038,
+    "thickness_p95": 1.0003831307263689,
+    "section_area_ratio": 0.999515224961055,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": -11.9,
+    "band_vertices": 38,
+    "thickness_median": 1.0047781801194695,
+    "thickness_p5": 0.9843077444819738,
+    "thickness_p95": 1.1337697910877524,
+    "section_area_ratio": 1.0763208607657877,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 11.9,
+    "band_vertices": 38,
+    "thickness_median": 0.9945720014963626,
+    "thickness_p5": 0.8690208194689668,
+    "thickness_p95": 1.0059486319882511,
+    "section_area_ratio": 0.9450671534577747,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 28.6,
+   "upper_arm.R_from_vertical": 23.7,
+   "thigh.L_from_vertical": 20.7,
+   "thigh.R_from_vertical": 22.7
+  }
+ },
+ "L08_h1": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 197,
+    "rest_edges": 53,
+    "new": 144,
+    "hits_by_bone": {
+     "thumb.01.R": 31,
+     "upper_arm.L": 22,
+     "forearm.R": 21,
+     "hips": 21,
+     "thigh.L": 18,
+     "f_index.03.R": 16,
+     "thigh.R": 16,
+     "f_index.01.R": 15
+    },
+    "new_edges_list": 144
+   },
+   "longyi_body": {
+    "edges": 291,
+    "rest_edges": 104,
+    "new": 187,
+    "hits_by_bone": {
+     "hips": 43,
+     "thumb.01.R": 38,
+     "thigh.L": 38,
+     "thigh.R": 37,
+     "upper_arm.L": 34,
+     "forearm.R": 31,
+     "f_index.03.R": 24,
+     "bag.01": 17
+    },
+    "new_edges_list": 187
+   },
+   "body_self": {
+    "edges": 171,
+    "rest_edges": 65,
+    "new": 106,
+    "hits_by_bone": {
+     "upper_arm.R": 61,
+     "upper_arm.L": 50,
+     "thumb.01.R": 20,
+     "bag.01": 18,
+     "forearm.R": 9,
+     "shoulder.R": 7,
+     "f_ring.01.R": 5,
+     "thumb.01.L": 5
+    },
+    "new_edges_list": 129
+   },
+   "longyi_self": {
+    "edges": 61,
+    "rest_edges": 59,
+    "new": 2,
+    "hits_by_bone": {
+     "hips": 41,
+     "thumb.03.R": 16,
+     "thigh.R": 5
+    },
+    "new_edges_list": 23
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 17,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 43,
+    "rest_edges": 44,
+    "new": -1,
+    "hits_by_bone": {
+     "neck": 51,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 127,
+    "rest_edges": 140,
+    "new": -13,
+    "hits_by_bone": {
+     "foot.L": 66,
+     "foot.R": 64,
+     "toe.L": 10,
+     "toe.R": 1
+    },
+    "new_edges_list": 19
+   },
+   "body_flipflops": {
+    "edges": 98,
+    "rest_edges": 76,
+    "new": 22,
+    "hits_by_bone": {
+     "foot.L": 54,
+     "foot.R": 48,
+     "toe.L": 14
+    },
+    "new_edges_list": 28
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 15,
+   "legs_through_cloth_max_depth_mm": 12.168256970216019,
+   "legs_through_cloth_over_2mm": 12,
+   "legs_through_regions": {
+    "f_index.01.R": 1,
+    "f_index.03.R": 3,
+    "thigh.L": 4,
+    "thigh.R": 3,
+    "thumb.02.R": 2,
+    "thumb.03.R": 2
+   },
+   "cloth_inside_body_new_vertices": 41,
+   "cloth_inside_body_max_depth_mm": 10.084237962149862,
+   "cloth_inside_body_over_2mm": 29,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.9698941907802536,
+    "min": 0.6466317540100291,
+    "p995": 1.7505869853625882,
+    "over_1_4": 129,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.F"
+   },
+   "longyi_hem_rows": {
+    "max": 1.9698941907802536,
+    "min": 0.842376116711685
+   },
+   "Student_Body": {
+    "max": 3.458330279911445,
+    "min": 0.33168976743525763,
+    "p995": 1.4871615943832452,
+    "over_1_4": 72,
+    "under_0_6": 16,
+    "worst_at_bone": "f_pinky.02.L"
+   },
+   "Student_FlipFlops": {
+    "max": 1.4988699273473371,
+    "min": 0.6223009854447684,
+    "p995": 1.3512123810358228,
+    "over_1_4": 6,
+    "under_0_6": 0,
+    "worst_at_bone": "foot.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 2.998528225717223e-05,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": -0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0000002401119485,
+    "thickness_p5": 0.9999998917691255,
+    "thickness_p95": 1.0000022161321205,
+    "section_area_ratio": 1.000000761178778,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 16.2,
+    "band_vertices": 4,
+    "thickness_median": 0.9948973475110878,
+    "thickness_p5": 0.9681301960955674,
+    "thickness_p95": 0.997043640343649
+   },
+   "shoulder.R": {
+    "flex_deg": 6.6,
+    "band_vertices": 6,
+    "thickness_median": 0.9851873653753026,
+    "thickness_p5": 0.9851873653753026,
+    "thickness_p95": 1.011320889333502
+   },
+   "elbow.L": {
+    "flex_deg": 21.2,
+    "band_vertices": 86,
+    "thickness_median": 0.9984302548047577,
+    "thickness_p5": 0.9468815161669522,
+    "thickness_p95": 1.004508715012264,
+    "section_area_ratio": 0.9968110038254262,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 13.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9989965700829662,
+    "thickness_p5": 0.9706621183488635,
+    "thickness_p95": 1.0040818191161722,
+    "section_area_ratio": 0.9978935258714487,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.000000313515729,
+    "thickness_p5": 0.9999981320547211,
+    "thickness_p95": 1.0000025706177638,
+    "section_area_ratio": 0.9999039189699456,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999998486002196,
+    "thickness_p5": 0.9999981737564734,
+    "thickness_p95": 1.000001151949719,
+    "section_area_ratio": 0.9999014216428239,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": -16.4,
+    "band_vertices": 9,
+    "thickness_median": 0.9995074693783706,
+    "thickness_p5": 0.9954869367713742,
+    "thickness_p95": 0.9996412327246069
+   },
+   "hip.R": {
+    "flex_deg": -20.5,
+    "band_vertices": 9,
+    "thickness_median": 0.9990577773255133,
+    "thickness_p5": 0.993623636312712,
+    "thickness_p95": 0.9993131848849739
+   },
+   "knee.L": {
+    "flex_deg": 18.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9776229177016467,
+    "thickness_p5": 0.9630019689280256,
+    "thickness_p95": 0.9896963519389004,
+    "section_area_ratio": 0.9915381607914968,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 5.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9974093879706988,
+    "thickness_p5": 0.9942797668547038,
+    "thickness_p95": 1.0003831307263689,
+    "section_area_ratio": 0.999515224961055,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": -11.9,
+    "band_vertices": 38,
+    "thickness_median": 1.0047781801194695,
+    "thickness_p5": 0.9843077444819738,
+    "thickness_p95": 1.1337697910877524,
+    "section_area_ratio": 1.0763208607657877,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 11.9,
+    "band_vertices": 38,
+    "thickness_median": 0.9945720014963626,
+    "thickness_p5": 0.8690208194689668,
+    "thickness_p95": 1.0059486319882511,
+    "section_area_ratio": 0.9450671534577747,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 28.6,
+   "upper_arm.R_from_vertical": 23.7,
+   "thigh.L_from_vertical": 20.7,
+   "thigh.R_from_vertical": 22.7
+  }
+ },
+ "L09_h0": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 163,
+    "rest_edges": 53,
+    "new": 110,
+    "hits_by_bone": {
+     "shin.L": 28,
+     "thigh.L": 25,
+     "forearm.L": 23,
+     "forearm.R": 20,
+     "upper_arm.R": 14,
+     "upper_arm.L": 13,
+     "hips": 12,
+     "longyi.L": 12
+    },
+    "new_edges_list": 110
+   },
+   "longyi_body": {
+    "edges": 252,
+    "rest_edges": 104,
+    "new": 148,
+    "hits_by_bone": {
+     "thigh.L": 37,
+     "forearm.L": 37,
+     "upper_arm.R": 30,
+     "forearm.R": 29,
+     "shin.L": 26,
+     "hips": 22,
+     "upper_arm.L": 19,
+     "longyi.L": 13
+    },
+    "new_edges_list": 151
+   },
+   "body_self": {
+    "edges": 205,
+    "rest_edges": 65,
+    "new": 140,
+    "hits_by_bone": {
+     "upper_arm.R": 81,
+     "upper_arm.L": 61,
+     "bag.01": 16,
+     "forearm.R": 9,
+     "shin.L": 9,
+     "thumb.01.L": 8,
+     "forearm.L": 8,
+     "shoulder.R": 7
+    },
+    "new_edges_list": 158
+   },
+   "longyi_self": {
+    "edges": 63,
+    "rest_edges": 61,
+    "new": 2,
+    "hits_by_bone": {
+     "thigh.R": 17,
+     "hips": 16,
+     "thumb.03.L": 12,
+     "thumb.03.R": 12,
+     "thumb.02.R": 6
+    },
+    "new_edges_list": 27
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 17,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 44,
+    "rest_edges": 44,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 141,
+    "rest_edges": 140,
+    "new": 1,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 66,
+     "longyi.L": 6,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 1
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 53,
+     "foot.R": 52,
+     "longyi.L": 3
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 42,
+   "legs_through_cloth_max_depth_mm": 38.13280640808087,
+   "legs_through_cloth_over_2mm": 36,
+   "legs_through_regions": {
+    "longyi.L": 11,
+    "shin.L": 13,
+    "tassel.F": 8,
+    "thigh.L": 10
+   },
+   "cloth_inside_body_new_vertices": 67,
+   "cloth_inside_body_max_depth_mm": 36.97700337289258,
+   "cloth_inside_body_over_2mm": 62,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.9889758361439434,
+    "min": 0.788852255910697,
+    "p995": 1.6653055884626853,
+    "over_1_4": 92,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.B"
+   },
+   "longyi_hem_rows": {
+    "max": 1.9889758361439434,
+    "min": 0.8566601148514417
+   },
+   "Student_Body": {
+    "max": 3.4583622210934637,
+    "min": 0.1733943873331632,
+    "p995": 1.6175903658143571,
+    "over_1_4": 106,
+    "under_0_6": 49,
+    "worst_at_bone": "upper_arm.L"
+   },
+   "Student_FlipFlops": {
+    "max": 1.1554564449473181,
+    "min": 0.9997239767219807,
+    "p995": 1.0494329552024955,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "foot.L"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 2.9802322387695312e-05,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0000000898841286,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999449663937745,
+    "thickness_p5": 0.9902462782373208,
+    "thickness_p95": 1.0060385612531737
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999446997770564,
+    "thickness_p5": 0.9913874526781291,
+    "thickness_p95": 1.0053214065630671
+   },
+   "elbow.L": {
+    "flex_deg": 58.8,
+    "band_vertices": 86,
+    "thickness_median": 0.9865227773115919,
+    "thickness_p5": 0.7426425459639141,
+    "thickness_p95": 1.004788804858256,
+    "section_area_ratio": 1.0213191704863656,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 58.8,
+    "band_vertices": 86,
+    "thickness_median": 0.986522881133044,
+    "thickness_p5": 0.7426419465846287,
+    "thickness_p95": 1.0047894778634336,
+    "section_area_ratio": 1.020134962464229,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000001016310816,
+    "thickness_p5": 0.999998532198445,
+    "thickness_p95": 1.0000020488388452,
+    "section_area_ratio": 0.9999032500933276,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999998752542472,
+    "thickness_p5": 0.9999976341208002,
+    "thickness_p95": 1.0000020241665515,
+    "section_area_ratio": 0.9999011476651701,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": -25.4,
+    "band_vertices": 9,
+    "thickness_median": 0.9986520120959685,
+    "thickness_p5": 0.9908692976267991,
+    "thickness_p95": 0.9990183824583152
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 60.0,
+    "band_vertices": 4,
+    "thickness_median": 0.8056557178630158,
+    "thickness_p5": 0.7277627140240912,
+    "thickness_p95": 0.875021505452928,
+    "section_area_ratio": 0.979298448390875,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0000000115781569,
+    "thickness_p5": 0.9999999694568702,
+    "thickness_p95": 1.000000055169473,
+    "section_area_ratio": 0.9999999352483195,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": -5.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0021120631190767,
+    "thickness_p5": 0.994275050635228,
+    "thickness_p95": 1.056332062720946,
+    "section_area_ratio": 1.0282746611961224,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 0.9999999726965277,
+    "thickness_p95": 1.000000356212136,
+    "section_area_ratio": 1.000000040910443,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 19.0,
+   "upper_arm.R_from_vertical": 19.0,
+   "thigh.L_from_vertical": 27.6,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L09_h1": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 129,
+    "rest_edges": 53,
+    "new": 76,
+    "hits_by_bone": {
+     "thigh.L": 23,
+     "forearm.L": 23,
+     "forearm.R": 20,
+     "upper_arm.R": 14,
+     "upper_arm.L": 13,
+     "tassel.F": 13,
+     "hips": 12,
+     "thumb.03.L": 5
+    },
+    "new_edges_list": 76
+   },
+   "longyi_body": {
+    "edges": 245,
+    "rest_edges": 104,
+    "new": 141,
+    "hits_by_bone": {
+     "thigh.L": 52,
+     "forearm.L": 37,
+     "upper_arm.R": 30,
+     "tassel.F": 30,
+     "forearm.R": 29,
+     "hips": 22,
+     "upper_arm.L": 19,
+     "thumb.03.L": 10
+    },
+    "new_edges_list": 144
+   },
+   "body_self": {
+    "edges": 205,
+    "rest_edges": 65,
+    "new": 140,
+    "hits_by_bone": {
+     "upper_arm.R": 81,
+     "upper_arm.L": 61,
+     "bag.01": 16,
+     "forearm.R": 9,
+     "shin.L": 9,
+     "thumb.01.L": 8,
+     "forearm.L": 8,
+     "shoulder.R": 7
+    },
+    "new_edges_list": 158
+   },
+   "longyi_self": {
+    "edges": 61,
+    "rest_edges": 59,
+    "new": 2,
+    "hits_by_bone": {
+     "hips": 18,
+     "thumb.03.L": 16,
+     "thigh.R": 13,
+     "thumb.03.R": 9,
+     "thumb.02.R": 5
+    },
+    "new_edges_list": 27
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 17,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 44,
+    "rest_edges": 44,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 141,
+    "rest_edges": 140,
+    "new": 1,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 66,
+     "longyi.L": 6,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 1
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 53,
+     "foot.R": 52,
+     "longyi.L": 3
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 16,
+   "legs_through_cloth_max_depth_mm": 18.048268452989568,
+   "legs_through_cloth_over_2mm": 11,
+   "legs_through_regions": {
+    "tassel.F": 7,
+    "thigh.L": 9
+   },
+   "cloth_inside_body_new_vertices": 65,
+   "cloth_inside_body_max_depth_mm": 15.002558450233673,
+   "cloth_inside_body_over_2mm": 55,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.7170286273613826,
+    "min": 0.6619173517435438,
+    "p995": 1.4943175888965234,
+    "over_1_4": 86,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.B"
+   },
+   "longyi_hem_rows": {
+    "max": 1.5861333787729202,
+    "min": 0.8368699242360913
+   },
+   "Student_Body": {
+    "max": 3.4583622210934637,
+    "min": 0.1733943873331632,
+    "p995": 1.6175903658143571,
+    "over_1_4": 106,
+    "under_0_6": 49,
+    "worst_at_bone": "upper_arm.L"
+   },
+   "Student_FlipFlops": {
+    "max": 1.1554564449473181,
+    "min": 0.9997239767219807,
+    "p995": 1.0494329552024955,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "foot.L"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 2.9802322387695312e-05,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0000000898841286,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999449663937745,
+    "thickness_p5": 0.9902462782373208,
+    "thickness_p95": 1.0060385612531737
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999446997770564,
+    "thickness_p5": 0.9913874526781291,
+    "thickness_p95": 1.0053214065630671
+   },
+   "elbow.L": {
+    "flex_deg": 58.8,
+    "band_vertices": 86,
+    "thickness_median": 0.9865227773115919,
+    "thickness_p5": 0.7426425459639141,
+    "thickness_p95": 1.004788804858256,
+    "section_area_ratio": 1.0213191704863656,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 58.8,
+    "band_vertices": 86,
+    "thickness_median": 0.986522881133044,
+    "thickness_p5": 0.7426419465846287,
+    "thickness_p95": 1.0047894778634336,
+    "section_area_ratio": 1.020134962464229,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000001016310816,
+    "thickness_p5": 0.999998532198445,
+    "thickness_p95": 1.0000020488388452,
+    "section_area_ratio": 0.9999032500933276,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999998752542472,
+    "thickness_p5": 0.9999976341208002,
+    "thickness_p95": 1.0000020241665515,
+    "section_area_ratio": 0.9999011476651701,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": -25.4,
+    "band_vertices": 9,
+    "thickness_median": 0.9986520120959685,
+    "thickness_p5": 0.9908692976267991,
+    "thickness_p95": 0.9990183824583152
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 60.0,
+    "band_vertices": 4,
+    "thickness_median": 0.8056557178630158,
+    "thickness_p5": 0.7277627140240912,
+    "thickness_p95": 0.875021505452928,
+    "section_area_ratio": 0.979298448390875,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0000000115781569,
+    "thickness_p5": 0.9999999694568702,
+    "thickness_p95": 1.000000055169473,
+    "section_area_ratio": 0.9999999352483195,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": -5.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0021120631190767,
+    "thickness_p5": 0.994275050635228,
+    "thickness_p95": 1.056332062720946,
+    "section_area_ratio": 1.0282746611961224,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 0.9999999726965277,
+    "thickness_p95": 1.000000356212136,
+    "section_area_ratio": 1.000000040910443,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 19.0,
+   "upper_arm.R_from_vertical": 19.0,
+   "thigh.L_from_vertical": 27.6,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L10_h0": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 115,
+    "rest_edges": 53,
+    "new": 62,
+    "hits_by_bone": {
+     "forearm.L": 28,
+     "forearm.R": 27,
+     "thumb.03.R": 17,
+     "hips": 16,
+     "upper_arm.R": 12,
+     "upper_arm.L": 9,
+     "bag.01": 5,
+     "thumb.02.R": 2
+    },
+    "new_edges_list": 62
+   },
+   "longyi_body": {
+    "edges": 179,
+    "rest_edges": 104,
+    "new": 75,
+    "hits_by_bone": {
+     "forearm.L": 39,
+     "forearm.R": 35,
+     "hips": 30,
+     "upper_arm.R": 28,
+     "thumb.03.R": 19,
+     "upper_arm.L": 17,
+     "bag.01": 10,
+     "thumb.02.R": 5
+    },
+    "new_edges_list": 78
+   },
+   "body_self": {
+    "edges": 133,
+    "rest_edges": 65,
+    "new": 68,
+    "hits_by_bone": {
+     "upper_arm.R": 58,
+     "upper_arm.L": 33,
+     "bag.01": 13,
+     "forearm.L": 9,
+     "shoulder.R": 8,
+     "f_ring.01.R": 6,
+     "forearm.R": 5,
+     "f_ring.01.L": 4
+    },
+    "new_edges_list": 99
+   },
+   "longyi_self": {
+    "edges": 61,
+    "rest_edges": 61,
+    "new": 0,
+    "hits_by_bone": {
+     "thumb.03.R": 38,
+     "thumb.03.L": 16,
+     "hips": 7
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 17,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 44,
+    "rest_edges": 44,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 2.1011199599704073,
+    "min": 0.36460382513398487,
+    "p995": 1.3285786853283612,
+    "over_1_4": 37,
+    "under_0_6": 12,
+    "worst_at_bone": "upper_arm.R"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999449663937745,
+    "thickness_p5": 0.9902462782373208,
+    "thickness_p95": 1.0060385612531737
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999446968448714,
+    "thickness_p5": 0.9913874136215071,
+    "thickness_p95": 1.0053213694685925
+   },
+   "elbow.L": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991837402046939,
+    "thickness_p5": 0.9758552490542611,
+    "thickness_p95": 1.0037006975106453,
+    "section_area_ratio": 0.9993863717534562,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991847464343524,
+    "thickness_p5": 0.9758552963649005,
+    "thickness_p95": 1.003700455673946,
+    "section_area_ratio": 0.9984442621011947,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000044893436,
+    "thickness_p5": 0.9894801110397283,
+    "thickness_p95": 1.0000026137232232,
+    "section_area_ratio": 0.9991713636627906,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999999344643453,
+    "thickness_p5": 0.9894808086931411,
+    "thickness_p95": 1.0000009481483616,
+    "section_area_ratio": 0.9990932662813132,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 19.0,
+   "upper_arm.R_from_vertical": 19.0,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L10_h1": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 115,
+    "rest_edges": 53,
+    "new": 62,
+    "hits_by_bone": {
+     "forearm.L": 28,
+     "forearm.R": 27,
+     "thumb.03.R": 17,
+     "hips": 16,
+     "upper_arm.R": 12,
+     "upper_arm.L": 9,
+     "bag.01": 5,
+     "thumb.02.R": 2
+    },
+    "new_edges_list": 62
+   },
+   "longyi_body": {
+    "edges": 179,
+    "rest_edges": 104,
+    "new": 75,
+    "hits_by_bone": {
+     "forearm.L": 39,
+     "forearm.R": 35,
+     "hips": 30,
+     "upper_arm.R": 28,
+     "thumb.03.R": 19,
+     "upper_arm.L": 17,
+     "bag.01": 10,
+     "thumb.02.R": 5
+    },
+    "new_edges_list": 78
+   },
+   "body_self": {
+    "edges": 133,
+    "rest_edges": 65,
+    "new": 68,
+    "hits_by_bone": {
+     "upper_arm.R": 58,
+     "upper_arm.L": 33,
+     "bag.01": 13,
+     "forearm.L": 9,
+     "shoulder.R": 8,
+     "f_ring.01.R": 6,
+     "forearm.R": 5,
+     "f_ring.01.L": 4
+    },
+    "new_edges_list": 99
+   },
+   "longyi_self": {
+    "edges": 59,
+    "rest_edges": 59,
+    "new": 0,
+    "hits_by_bone": {
+     "thumb.03.R": 37,
+     "thumb.03.L": 18,
+     "hips": 4
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 17,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 44,
+    "rest_edges": 44,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 2.1011199599704073,
+    "min": 0.36460382513398487,
+    "p995": 1.3285786853283612,
+    "over_1_4": 37,
+    "under_0_6": 12,
+    "worst_at_bone": "upper_arm.R"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999449663937745,
+    "thickness_p5": 0.9902462782373208,
+    "thickness_p95": 1.0060385612531737
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999446968448714,
+    "thickness_p5": 0.9913874136215071,
+    "thickness_p95": 1.0053213694685925
+   },
+   "elbow.L": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991837402046939,
+    "thickness_p5": 0.9758552490542611,
+    "thickness_p95": 1.0037006975106453,
+    "section_area_ratio": 0.9993863717534562,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 11.4,
+    "band_vertices": 86,
+    "thickness_median": 0.9991847464343524,
+    "thickness_p5": 0.9758552963649005,
+    "thickness_p95": 1.003700455673946,
+    "section_area_ratio": 0.9984442621011947,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000044893436,
+    "thickness_p5": 0.9894801110397283,
+    "thickness_p95": 1.0000026137232232,
+    "section_area_ratio": 0.9991713636627906,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999999344643453,
+    "thickness_p5": 0.9894808086931411,
+    "thickness_p95": 1.0000009481483616,
+    "section_area_ratio": 0.9990932662813132,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 19.0,
+   "upper_arm.R_from_vertical": 19.0,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L11_h0": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 120,
+    "rest_edges": 53,
+    "new": 67,
+    "hits_by_bone": {
+     "forearm.R": 24,
+     "forearm.L": 24,
+     "thumb.02.R": 17,
+     "hips": 14,
+     "thumb.03.R": 12,
+     "upper_arm.R": 12,
+     "upper_arm.L": 10,
+     "bag.01": 5
+    },
+    "new_edges_list": 67
+   },
+   "longyi_body": {
+    "edges": 183,
+    "rest_edges": 104,
+    "new": 79,
+    "hits_by_bone": {
+     "forearm.L": 39,
+     "forearm.R": 34,
+     "upper_arm.R": 27,
+     "hips": 24,
+     "thumb.03.R": 18,
+     "upper_arm.L": 17,
+     "thumb.02.R": 14,
+     "thumb.03.L": 10
+    },
+    "new_edges_list": 82
+   },
+   "body_self": {
+    "edges": 214,
+    "rest_edges": 65,
+    "new": 149,
+    "hits_by_bone": {
+     "upper_arm.R": 63,
+     "upper_arm.L": 42,
+     "bag.01": 18,
+     "shoulder.R": 10,
+     "thumb.01.R": 10,
+     "f_pinky.03.R": 9,
+     "f_ring.01.L": 9,
+     "f_pinky.03.L": 9
+    },
+    "new_edges_list": 178
+   },
+   "longyi_self": {
+    "edges": 61,
+    "rest_edges": 61,
+    "new": 0,
+    "hits_by_bone": {
+     "thumb.03.R": 43,
+     "thumb.03.L": 18
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 17,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 44,
+    "rest_edges": 44,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 14.324348455213492,
+    "min": 0.08232919917653216,
+    "p995": 2.036783045331976,
+    "over_1_4": 219,
+    "under_0_6": 123,
+    "worst_at_bone": "f_pinky.01.L"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999449663937745,
+    "thickness_p5": 0.9902462782373208,
+    "thickness_p95": 1.0060385612531737
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999446968448714,
+    "thickness_p5": 0.9913874136215071,
+    "thickness_p95": 1.0053213694685925
+   },
+   "elbow.L": {
+    "flex_deg": 29.1,
+    "band_vertices": 86,
+    "thickness_median": 0.9974661489511198,
+    "thickness_p5": 0.9165917903191965,
+    "thickness_p95": 1.0045028711192152,
+    "section_area_ratio": 0.9956008218663733,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 29.1,
+    "band_vertices": 86,
+    "thickness_median": 0.9974656322194881,
+    "thickness_p5": 0.9165913902590951,
+    "thickness_p95": 1.0045009596742642,
+    "section_area_ratio": 0.9949111313327484,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000940337253,
+    "thickness_p5": 0.9999969015126777,
+    "thickness_p95": 1.0000029758725224,
+    "section_area_ratio": 0.9997009246655628,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999998251476758,
+    "thickness_p5": 0.9999984606433628,
+    "thickness_p95": 1.000002060865325,
+    "section_area_ratio": 0.9996841503645635,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 19.0,
+   "upper_arm.R_from_vertical": 19.0,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ },
+ "L11_h1": {
+  "intersections": {
+   "body_longyi": {
+    "edges": 120,
+    "rest_edges": 53,
+    "new": 67,
+    "hits_by_bone": {
+     "forearm.R": 24,
+     "forearm.L": 24,
+     "thumb.02.R": 17,
+     "hips": 14,
+     "thumb.03.R": 12,
+     "upper_arm.R": 12,
+     "upper_arm.L": 10,
+     "bag.01": 5
+    },
+    "new_edges_list": 67
+   },
+   "longyi_body": {
+    "edges": 183,
+    "rest_edges": 104,
+    "new": 79,
+    "hits_by_bone": {
+     "forearm.L": 39,
+     "forearm.R": 34,
+     "upper_arm.R": 27,
+     "hips": 24,
+     "thumb.03.R": 18,
+     "upper_arm.L": 17,
+     "thumb.02.R": 14,
+     "thumb.03.L": 10
+    },
+    "new_edges_list": 82
+   },
+   "body_self": {
+    "edges": 214,
+    "rest_edges": 65,
+    "new": 149,
+    "hits_by_bone": {
+     "upper_arm.R": 63,
+     "upper_arm.L": 42,
+     "bag.01": 18,
+     "shoulder.R": 10,
+     "thumb.01.R": 10,
+     "f_pinky.03.R": 9,
+     "f_ring.01.L": 9,
+     "f_pinky.03.L": 9
+    },
+    "new_edges_list": 178
+   },
+   "longyi_self": {
+    "edges": 59,
+    "rest_edges": 59,
+    "new": 0,
+    "hits_by_bone": {
+     "thumb.03.R": 39,
+     "thumb.03.L": 20
+    },
+    "new_edges_list": 0
+   },
+   "headskin_body": {
+    "edges": 102,
+    "rest_edges": 102,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 63,
+     "shoulder.L": 31,
+     "shoulder.R": 15
+    },
+    "new_edges_list": 0
+   },
+   "body_headskin": {
+    "edges": 68,
+    "rest_edges": 68,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "shoulder.L": 17,
+     "shoulder.R": 9
+    },
+    "new_edges_list": 0
+   },
+   "hair_body": {
+    "edges": 44,
+    "rest_edges": 44,
+    "new": 0,
+    "hits_by_bone": {
+     "neck": 52,
+     "chest": 2
+    },
+    "new_edges_list": 0
+   },
+   "flipflops_body": {
+    "edges": 140,
+    "rest_edges": 140,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.R": 70,
+     "foot.L": 70,
+     "toe.R": 1,
+     "toe.L": 1
+    },
+    "new_edges_list": 0
+   },
+   "body_flipflops": {
+    "edges": 76,
+    "rest_edges": 76,
+    "new": 0,
+    "hits_by_bone": {
+     "foot.L": 56,
+     "foot.R": 52
+    },
+    "new_edges_list": 0
+   }
+  },
+  "longyi_penetration": {
+   "legs_through_cloth_new_vertices": 0,
+   "legs_through_cloth_max_depth_mm": 0.0,
+   "legs_through_cloth_over_2mm": 0,
+   "legs_through_regions": {},
+   "cloth_inside_body_new_vertices": 0,
+   "cloth_inside_body_max_depth_mm": 0.0,
+   "cloth_inside_body_over_2mm": 0,
+   "rest_baseline": {
+    "legs_through": 65,
+    "cloth_inside": 145
+   }
+  },
+  "stretch": {
+   "Student_Longyi": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "longyi.R"
+   },
+   "longyi_hem_rows": {
+    "max": 1.0,
+    "min": 1.0
+   },
+   "Student_Body": {
+    "max": 14.324348455213492,
+    "min": 0.08232919917653216,
+    "p995": 2.036783045331976,
+    "over_1_4": 219,
+    "under_0_6": 123,
+    "worst_at_bone": "f_pinky.01.L"
+   },
+   "Student_FlipFlops": {
+    "max": 1.0,
+    "min": 1.0,
+    "p995": 1.0,
+    "over_1_4": 0,
+    "under_0_6": 0,
+    "worst_at_bone": "toe.R"
+   }
+  },
+  "waist_knot_rigid_offset_mm": 5.551115123125783e-14,
+  "waist_knot_vertices": 1345,
+  "joints": {
+   "neck": {
+    "flex_deg": 0.0,
+    "band_vertices": 18,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 179.27883365348094
+   },
+   "shoulder.L": {
+    "flex_deg": 4.0,
+    "band_vertices": 4,
+    "thickness_median": 0.9999449663937745,
+    "thickness_p5": 0.9902462782373208,
+    "thickness_p95": 1.0060385612531737
+   },
+   "shoulder.R": {
+    "flex_deg": 4.0,
+    "band_vertices": 6,
+    "thickness_median": 0.9999446968448714,
+    "thickness_p5": 0.9913874136215071,
+    "thickness_p95": 1.0053213694685925
+   },
+   "elbow.L": {
+    "flex_deg": 29.1,
+    "band_vertices": 86,
+    "thickness_median": 0.9974661489511198,
+    "thickness_p5": 0.9165917903191965,
+    "thickness_p95": 1.0045028711192152,
+    "section_area_ratio": 0.9956008218663733,
+    "section_area_rest_cm2": 48.41401245999864
+   },
+   "elbow.R": {
+    "flex_deg": 29.1,
+    "band_vertices": 86,
+    "thickness_median": 0.9974656322194881,
+    "thickness_p5": 0.9165913902590951,
+    "thickness_p95": 1.0045009596742642,
+    "section_area_ratio": 0.9949111313327484,
+    "section_area_rest_cm2": 48.451994209965136
+   },
+   "wrist.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 93,
+    "thickness_median": 1.0000000940337253,
+    "thickness_p5": 0.9999969015126777,
+    "thickness_p95": 1.0000029758725224,
+    "section_area_ratio": 0.9997009246655628,
+    "section_area_rest_cm2": 31.568867434519913
+   },
+   "wrist.R": {
+    "flex_deg": -0.0,
+    "band_vertices": 93,
+    "thickness_median": 0.9999998251476758,
+    "thickness_p5": 0.9999984606433628,
+    "thickness_p95": 1.000002060865325,
+    "section_area_ratio": 0.9996841503645635,
+    "section_area_rest_cm2": 31.56183084965754
+   },
+   "hip.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "hip.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 9,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0
+   },
+   "knee.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30524054096017
+   },
+   "knee.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 4,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 79.30523957391215
+   },
+   "ankle.L": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.29623979611333
+   },
+   "ankle.R": {
+    "flex_deg": 0.0,
+    "band_vertices": 38,
+    "thickness_median": 1.0,
+    "thickness_p5": 1.0,
+    "thickness_p95": 1.0,
+    "section_area_ratio": 1.0,
+    "section_area_rest_cm2": 72.51365225889144
+   }
+  },
+  "angles": {
+   "upper_arm.L_from_vertical": 19.0,
+   "upper_arm.R_from_vertical": 19.0,
+   "thigh.L_from_vertical": 3.9,
+   "thigh.R_from_vertical": 3.9
+  }
+ }
+}

@@ -9,14 +9,50 @@ import os
 import bpy
 import bmesh
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 from bpy_extras import anim_utils
 
-ROOT = (
-    os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-    if "__file__" in globals()
-    else "/Users/luekbrett/Documents/nge bawa"
-)
+def _find_project_root():
+    """Locate the repo root (the folder holding Art/Textures) on any OS.
+
+    Works from the command line (--python), Blender's Text Editor and the
+    Blender MCP, where __file__ may be missing or only a text-block name.
+    Override with the NGE_BAWA_ROOT environment variable if needed.
+    """
+    candidates = [os.environ.get("NGE_BAWA_ROOT", "")]
+    if "__file__" in globals():
+        candidates.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+    if bpy.data.filepath:  # e.g. <root>/Art/Blender/myanmar_schoolyard_world.blend
+        candidates.append(os.path.join(os.path.dirname(bpy.data.filepath), "..", ".."))
+    for c in candidates:
+        if c and os.path.isdir(os.path.join(c, "Art", "Textures")):
+            return os.path.abspath(c)
+    raise RuntimeError("Project root not found: open Art/Blender/myanmar_schoolyard_world.blend or set NGE_BAWA_ROOT")
+
+
+ROOT = _find_project_root()
 TEX_DIR = os.path.join(ROOT, "Art", "Textures")
+
+# M2 "bouncy pose-to-pose" clips (style kit doc 02): (action name, last frame) at 24 fps.
+# "-loop" suffix = Godot enables looping on import.
+M2_ACTIONS = (
+    ("Student_JumpStart", 7),
+    ("Student_JumpAir-loop", 17),
+    ("Student_Land", 9),
+    ("Student_HitchStart", 9),
+    ("Student_Glide-loop", 25),
+)
+
+# Cubic Bezier for the crown cowlick (root hidden inside the hair cap, tip curling back).
+HAIR_TUFT_PATH = ((0.0, 0.030, 1.285), (0.0, 0.026, 1.338), (0.0, 0.062, 1.372), (0.0, 0.108, 1.360))
+
+# 2D UV-swap face (style kit doc 02): a thin patch floating over the face, UVs on atlas cell 0
+# (Blender v is bottom-up, so the atlas's top-left cell is u 0..1/3, v 2/3..1).
+FACE_Z_TOP = 1.19          # atlas cell top edge (under the fringe)
+FACE_Z_SPAN = 0.235        # height of one atlas cell on the face
+FACE_Z_BOTTOM = 0.975      # patch stops above the chin taper (UVs still follow the full span)
+FACE_AZIMUTH = math.radians(40.0)
+FACE_OFFSET = 0.005        # metres off the skin (the kit's +0.001 z-fights on phones)
 
 
 def get_or_create_collection(name):
@@ -33,7 +69,7 @@ def remove_existing_character():
         for obj in list(col.objects):
             bpy.data.objects.remove(obj, do_unlink=True)
         bpy.data.collections.remove(col)
-    for act_name in ("Student_WalkCycle", "Student_Idle", "Student_WorldWalk"):
+    for act_name in ("Student_WalkCycle", "Student_Idle", "Student_WorldWalk") + tuple(a for a, _ in M2_ACTIONS):
         if act_name in bpy.data.actions:
             bpy.data.actions.remove(bpy.data.actions[act_name])
 
@@ -104,12 +140,40 @@ def make_pbr_char_mat(
     return mat
 
 
+def make_face_atlas_mat(name):
+    """Unlit-looking face atlas preview for Blender (Godot swaps in face_uv_swap.gdshader)."""
+    if name in bpy.data.materials:
+        bpy.data.materials.remove(bpy.data.materials[name])
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Roughness"].default_value = 0.9
+    path = os.path.join(TEX_DIR, "face_atlas.png")
+    if os.path.exists(path):
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = bpy.data.images.load(path, check_existing=True)
+        tex.interpolation = "Closest"
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+        nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
+    if hasattr(mat, "surface_render_method"):
+        mat.surface_render_method = "DITHERED"
+    mat.diffuse_color = (0.23, 0.15, 0.13, 1.0)
+    return mat
+
+
 def set_smooth(obj):
     for p in obj.data.polygons:
         p.use_smooth = True
 
 
 def add_lofted_tube(bm, rings, cap_bottom=True, cap_top=True, mat_idx=0):
+    # Faces wind outward only when the rings go bottom -> top. A top-down list (the pahso)
+    # used to come out inside-out, so the game's back-face culling hid the front of the
+    # skirt and the legs showed through. Normalise the order here.
+    if rings[0][0] > rings[-1][0]:
+        rings = list(reversed(rings))
+        cap_bottom, cap_top = cap_top, cap_bottom
     ring_verts = []
     n_segs = rings[0][5]
     for (z, rx, ry, cx, cy, segs) in rings:
@@ -211,6 +275,17 @@ def create_armature(col):
             f"toe.{side}", (sx * 0.084, -0.095, 0.022), (sx * 0.084, -0.155, 0.022), parent=ft, connected=True, align_vec=(0, 0, 1)
         )
 
+    # --- Secondary-motion chains for Godot's SpringBoneSimulator3D (M2) ---
+    # Shan bag: hangs from the strap end at the right hip; two links so it swings, then settles.
+    bag1 = add_bone("bag.01", (0.170, 0.015, 0.660), (0.175, 0.015, 0.520), parent=chest)
+    bag2 = add_bone("bag.02", (0.175, 0.015, 0.520), (0.180, 0.015, 0.400), parent=bag1, connected=True)
+    # Tassels on the bag's bottom corners (front = -Y).
+    for name, ty in (("tassel.F", -0.082), ("tassel.B", 0.112)):
+        add_bone(name, (0.185, ty, 0.405), (0.185, ty, 0.350), parent=bag2)
+    # Cowlick on the crown: bounces on every landing.
+    tuft1 = add_bone("hair_tuft.01", HAIR_TUFT_PATH[0], (0.0, 0.034, 1.335), parent=head)
+    add_bone("hair_tuft.02", (0.0, 0.034, 1.335), HAIR_TUFT_PATH[3], parent=tuft1, connected=True)
+
     bpy.ops.object.mode_set(mode="OBJECT")
     return arm_obj
 
@@ -231,8 +306,9 @@ def bind_box_uvs(bm, tile_m=0.52):
 
 
 def build_student_meshes(col, arm_obj, mats):
-    def bind_mesh(name, bm, weight_fn, tile_m=0.45):
-        bind_box_uvs(bm, tile_m=tile_m)
+    def bind_mesh(name, bm, weight_fn, tile_m=0.45, keep_uvs=False):
+        if not keep_uvs:
+            bind_box_uvs(bm, tile_m=tile_m)
         mesh = bpy.data.meshes.new(name)
         bm.to_mesh(mesh)
         bm.free()
@@ -278,6 +354,10 @@ def build_student_meshes(col, arm_obj, mats):
         for p in v.link_faces:
             p.material_index = idx["skin"]
 
+    # Snapshot the bare skull (only the neck, which sits inside it, is in the bmesh so far) for
+    # projecting the face overlay; rays are cast inward from outside so the neck is never hit.
+    skull_bvh = BVHTree.FromBMesh(bm_head)
+
     # Sculpted ears with warm inner ear recess
     for sx in (1.0, -1.0):
         er = bmesh.ops.create_icosphere(bm_head, subdivisions=2, radius=0.032)
@@ -304,73 +384,8 @@ def build_student_meshes(col, arm_obj, mats):
         for p in v.link_faces:
             p.material_index = idx["blush"]
 
-    # Warm expressive 4-layer Pixar eyes (sclera + chestnut iris + glossy dark pupil + catchlight + eyelid rim)
-    for sx in (1.0, -1.0):
-        ex = sx * 0.058
-        ey = -0.145
-        ez = 1.112
-        # Sclera
-        ew = bmesh.ops.create_icosphere(bm_head, subdivisions=2, radius=0.026)
-        for v in ew["verts"]:
-            v.co.x = v.co.x * 0.95 + ex
-            v.co.y = v.co.y * 0.52 + ey
-            v.co.z = v.co.z * 1.12 + ez
-            for p in v.link_faces:
-                p.material_index = idx["eye_white"]
-        # Warm brown iris
-        ir = bmesh.ops.create_icosphere(bm_head, subdivisions=2, radius=0.0195)
-        for v in ir["verts"]:
-            v.co.x = v.co.x * 0.94 + ex * 0.98
-            v.co.y = v.co.y * 0.45 + (ey - 0.008)
-            v.co.z = v.co.z * 1.10 + ez
-            for p in v.link_faces:
-                p.material_index = idx["iris"]
-        # Glossy dark pupil
-        ep = bmesh.ops.create_icosphere(bm_head, subdivisions=2, radius=0.0125)
-        for v in ep["verts"]:
-            v.co.x += ex * 0.97
-            v.co.y = v.co.y * 0.40 + (ey - 0.012)
-            v.co.z = v.co.z * 1.08 + ez
-            for p in v.link_faces:
-                p.material_index = idx["eye_dark"]
-        # Sparkle catchlight dot
-        eg = bmesh.ops.create_icosphere(bm_head, subdivisions=1, radius=0.0048)
-        for v in eg["verts"]:
-            v.co += Vector((ex + 0.006, ey - 0.016, ez + 0.007))
-            for p in v.link_faces:
-                p.material_index = idx["eye_white"]
-        # Upper lash/eyelid crease arc
-        elid = bmesh.ops.create_cube(bm_head, size=1.0)
-        bmesh.ops.scale(bm_head, vec=(0.048, 0.016, 0.009), verts=elid["verts"])
-        for v in elid["verts"]:
-            lx = v.co.x
-            v.co.x += ex
-            v.co.y += ey - 0.008
-            v.co.z += ez + 0.025 - (lx ** 2) * 18.0
-            for p in v.link_faces:
-                p.material_index = idx["hair"]
-        # Expressive curved Pixar eyebrow
-        eb = bmesh.ops.create_cube(bm_head, size=1.0)
-        bmesh.ops.scale(bm_head, vec=(0.048, 0.015, 0.011), verts=eb["verts"])
-        for v in eb["verts"]:
-            bx_l = v.co.x
-            v.co.x += ex
-            v.co.y += ey - 0.007
-            v.co.z += ez + 0.044 - (bx_l ** 2) * 8.0 + sx * bx_l * 0.08
-            for p in v.link_faces:
-                p.material_index = idx["hair"]
-        bmesh.ops.bevel(bm_head, geom=[e for e in bm_head.edges if all(vv in eb["verts"] for vv in e.verts)], offset=0.003, segments=1, affect="EDGES")
-
-    # Gentle warm closed smile line (warm approachable expression)
-    for mi in range(7):
-        t = (mi - 3) / 3.0
-        sm = bmesh.ops.create_icosphere(bm_head, subdivisions=1, radius=0.0062)
-        for v in sm["verts"]:
-            v.co.x = v.co.x * 1.4 + t * 0.028
-            v.co.y = v.co.y * 0.6 - 0.153 + (t * t) * 0.010
-            v.co.z = v.co.z * 0.8 + 1.036 + (t * t) * 0.007
-            for p in v.link_faces:
-                p.material_index = idx["mouth"]
+    # No modelled eyes, brows or mouth: the face is a 2D UV-swap overlay (Student_FaceOverlay,
+    # built after the head) so Godot can swap expressions with one shader uniform.
 
     # Flush curved rectangular Myanmar Thanaka patches on cheeks (matching Style 4!)
     for sx in (1.0, -1.0):
@@ -452,6 +467,91 @@ def build_student_meshes(col, arm_obj, mats):
         return {"head": 1.0}
 
     bind_mesh("Student_Head", bm_head, head_weights)
+
+    # === 1b. 2D UV-SWAP FACE OVERLAY (style kit: "EyesMesh/MouthMesh floating off the head") ===
+    # A 14x12 grid raycast onto the bare skull and lifted FACE_OFFSET along its normal.
+    # Columns sweep +-FACE_AZIMUTH around the -Y front; UVs cover atlas cell 0 only, and
+    # Godot's face_uv_swap shader adds (cell * 1/3) to pick the expression.
+    bm_face = bmesh.new()
+    cols, rows = 14, 12
+    grid = []
+    for r_i in range(rows + 1):
+        z = FACE_Z_TOP - (FACE_Z_TOP - FACE_Z_BOTTOM) * r_i / rows
+        row = []
+        for c_i in range(cols + 1):
+            a = -FACE_AZIMUTH + 2.0 * FACE_AZIMUTH * c_i / cols
+            ray = Vector((math.sin(a), -math.cos(a), 0.0))
+            loc, nrm, _i, _d = skull_bvh.ray_cast(Vector((0.0, 0.0, z)) + ray * 0.5, -ray)
+            if loc is None:  # past the chin taper: reuse the row above
+                loc, nrm = grid[-1][c_i][1], grid[-1][c_i][2]
+            v = bm_face.verts.new(loc + nrm * FACE_OFFSET)
+            uv = (c_i / cols / 3.0, 1.0 - (FACE_Z_TOP - z) / FACE_Z_SPAN / 3.0)
+            row.append((v, loc, nrm, uv))
+        grid.append(row)
+    uv_layer = bm_face.loops.layers.uv.verify()
+    for r_i in range(rows):
+        for c_i in range(cols):
+            quad = (grid[r_i][c_i], grid[r_i + 1][c_i], grid[r_i + 1][c_i + 1], grid[r_i][c_i + 1])
+            f = bm_face.faces.new([q[0] for q in quad])  # CCW seen from the front
+            f.material_index = idx["face"]
+            for loop, q in zip(f.loops, quad):
+                loop[uv_layer].uv = q[3]
+    bm_face.normal_update()
+    bm_face.faces.ensure_lookup_table()
+    if bm_face.faces[0].normal.y > 0.0:  # must face -Y (out of the face)
+        bmesh.ops.reverse_faces(bm_face, faces=list(bm_face.faces), flip_multires=False)
+    bind_mesh("Student_FaceOverlay", bm_face, lambda co: {"head": 1.0}, keep_uvs=True)
+
+    # === 1c. CROWN COWLICK on its own spring chain (hair_tuft.01 -> hair_tuft.02) ===
+    def bezier(t):
+        p = [Vector(c) for c in HAIR_TUFT_PATH]
+        u = 1.0 - t
+        return p[0] * u ** 3 + p[1] * 3 * u * u * t + p[2] * 3 * u * t * t + p[3] * t ** 3
+
+    bm_tuft = bmesh.new()
+    n_rings, n_segs = 9, 8
+    for offset, scale, lean in ((Vector((0.006, 0.0, 0.0)), 1.0, 0.0), (Vector((-0.026, 0.010, -0.008)), 0.72, -0.45)):
+        root = Vector(HAIR_TUFT_PATH[0])
+        lean_m = Matrix.Rotation(lean, 3, "Y")
+        rings = []
+        for k in range(n_rings + 1):
+            t = k / n_rings
+            p = bezier(t)
+            tangent = (bezier(min(1.0, t + 0.02)) - bezier(max(0.0, t - 0.02))).normalized()
+            side = Vector((1.0, 0.0, 0.0))
+            normal = tangent.cross(side).normalized()
+            radius = (0.017 * (1.0 - t) ** 0.8 + 0.0015) * scale
+            ring = []
+            for s in range(n_segs):
+                ang = 2.0 * math.pi * s / n_segs
+                local = (p - root) * scale + side * math.cos(ang) * radius + normal * math.sin(ang) * radius * 0.6
+                ring.append(bm_tuft.verts.new(root + lean_m @ local + offset))
+            rings.append(ring)
+        for k in range(n_rings):
+            for s in range(n_segs):
+                s2 = (s + 1) % n_segs
+                f = bm_tuft.faces.new((rings[k][s], rings[k][s2], rings[k + 1][s2], rings[k + 1][s]))
+                f.material_index = idx["hair"]
+        bm_tuft.faces.new(list(reversed(rings[0]))).material_index = idx["hair"]
+        bm_tuft.faces.new(rings[-1]).material_index = idx["hair"]
+    bm_tuft.normal_update()
+    bmesh.ops.recalc_face_normals(bm_tuft, faces=list(bm_tuft.faces))
+    tuft_samples = [bezier(i / 40.0) for i in range(41)]
+
+    def tuft_weights(co):
+        # Position along the lock (0 = root, 1 = tip) from the nearest sample of the path.
+        t = min(range(41), key=lambda i: (Vector((0.0, co.y, co.z)) - Vector((0.0, tuft_samples[i].y, tuft_samples[i].z))).length) / 40.0
+        if t < 0.12:
+            return {"head": 1.0}
+        if t < 0.35:
+            w = (t - 0.12) / 0.23
+            return {"head": 1.0 - w, "hair_tuft.01": w}
+        if t < 0.55:
+            w = (t - 0.35) / 0.20
+            return {"hair_tuft.01": 1.0 - w, "hair_tuft.02": w}
+        return {"hair_tuft.02": 1.0}
+
+    bind_mesh("Student_HairTuft", bm_tuft, tuft_weights)
 
     # === 2. CRISP TAILORED WHITE SCHOOL SHIRT (COLLAR, PLACKET, BUTTONS & POCKET) ===
     bm_shirt = bmesh.new()
@@ -563,7 +663,18 @@ def build_student_meshes(col, arm_obj, mats):
         leg_w = 1.0 - hip_w
         return {"hips": hip_w, "thigh.L": leg_w * side_l, "thigh.R": leg_w * side_r}
 
-    bind_mesh("Student_Longyi", bm_longyi, longyi_weights, tile_m=0.42)
+    longyi_obj = bind_mesh("Student_Longyi", bm_longyi, longyi_weights, tile_m=0.42)
+
+    # "Hitched" shape key (ခါးတောင်းကျိုက်): for sprinting the pahso is hitched up to just above
+    # the knee and snugged around the legs. Godot blends it in when the airplane sprint starts.
+    longyi_obj.shape_key_add(name="Basis", from_mix=False)
+    hitched = longyi_obj.shape_key_add(name="Hitched", from_mix=False)
+    for i, v in enumerate(longyi_obj.data.vertices):
+        co = v.co
+        if co.z >= 0.52:
+            continue
+        k = min(1.0, (0.52 - co.z) / 0.35)
+        hitched.data[i].co = Vector((co.x * (1.0 - 0.12 * k), co.y * (1.0 - 0.20 * k), 0.52 - (0.52 - co.z) * 0.42))
 
     # === 4. TAILORED SHORT-SLEEVE ARMS + SCULPTED HANDS ===
     for side, sx in (("L", 1.0), ("R", -1.0)):
@@ -741,9 +852,19 @@ def build_student_meshes(col, arm_obj, mats):
         for v in ts["verts"]:
             v.co += Vector((0.185, ty_o, 0.382))
             for p in v.link_faces:
-                p.material_index = idx["crimson"]
+                p.material_index = idx["tassel"]
 
     def bag_weights(co):
+        if co.x > 0.12 and co.z < 0.396:
+            # Tassel tips below the bag's bottom edge swing on their own bones.
+            return {"tassel.F" if co.y < 0.015 else "tassel.B": 1.0}
+        if co.x > 0.12 and co.z < 0.64:
+            # Bag body, flap and the strap's last few cm ride the bag.01 -> bag.02 spring chain.
+            if co.z > 0.56:
+                t = (0.64 - co.z) / 0.08
+                return {"chest": 1.0 - t, "bag.01": t}
+            s = max(0.0, min(1.0, (0.56 - co.z) / 0.12))
+            return {"bag.01": 1.0 - s, "bag.02": s}
         if co.z > 0.74:
             return {"chest": 1.0}
         t = max(0.0, min(1.0, (0.74 - co.z) / 0.26))
@@ -765,13 +886,27 @@ def animate_walk_cycle(arm_obj):
     idle_act.use_fake_user = True
     arm_obj.animation_data_create()
     arm_obj.animation_data.action = idle_act
-    for f, dz, chest_x, head_x in [(1, 0.0, 0.0, 0.0), (25, 0.005, -0.022, 0.015), (49, 0.0, 0.0, 0.0)]:
-        arm_obj.pose.bones["hips"].location = (0, dz, 0)
-        arm_obj.pose.bones["hips"].keyframe_insert("location", frame=f)
-        arm_obj.pose.bones["chest"].rotation_euler = (chest_x, 0, 0)
-        arm_obj.pose.bones["chest"].keyframe_insert("rotation_euler", frame=f)
-        arm_obj.pose.bones["head"].rotation_euler = (head_x, 0, 0)
-        arm_obj.pose.bones["head"].keyframe_insert("rotation_euler", frame=f)
+    # Breathing + a slow weight shift: hips sway, head tilts against it, arms settle out.
+    for f, dz, chest_x, head_x, sway, tilt, arm_out in [
+        (1, 0.0, 0.0, 0.0, 0.0, 0.0, 6.0),
+        (13, 0.006, -0.02, 0.02, 2.5, -3.0, 9.0),
+        (25, 0.002, -0.03, 0.01, 0.0, 0.0, 6.0),
+        (37, 0.006, -0.02, 0.02, -2.5, 3.0, 9.0),
+        (49, 0.0, 0.0, 0.0, 0.0, 0.0, 6.0),
+    ]:
+        bones = arm_obj.pose.bones
+        bones["hips"].location = (0, dz, 0)
+        bones["hips"].keyframe_insert("location", frame=f)
+        bones["hips"].rotation_euler = (0, math.radians(sway), 0)
+        bones["hips"].keyframe_insert("rotation_euler", frame=f)
+        bones["chest"].rotation_euler = (chest_x, 0, 0)
+        bones["chest"].keyframe_insert("rotation_euler", frame=f)
+        bones["head"].rotation_euler = (head_x, math.radians(tilt), 0)
+        bones["head"].keyframe_insert("rotation_euler", frame=f)
+        bones["upper_arm.L"].rotation_euler = (0, 0, math.radians(arm_out))  # +Z = outward on L
+        bones["upper_arm.L"].keyframe_insert("rotation_euler", frame=f)
+        bones["upper_arm.R"].rotation_euler = (0, 0, math.radians(-arm_out))
+        bones["upper_arm.R"].keyframe_insert("rotation_euler", frame=f)
 
     walk_act = bpy.data.actions.new("Student_WalkCycle")
     walk_act.use_fake_user = True
@@ -807,9 +942,10 @@ def animate_walk_cycle(arm_obj):
         pb["shin.R"].rotation_euler = (r(snR), 0.0, 0.0)
         pb["foot.R"].rotation_euler = (r(ftR), 0.0, 0.0)
 
-        pb["upper_arm.L"].rotation_euler = (r(uaL), 0.0, r(-5))
+        # Arm swing x1.35 for the kit's bouncy pose-to-pose read.
+        pb["upper_arm.L"].rotation_euler = (r(uaL * 1.35), 0.0, r(-5))
         pb["forearm.L"].rotation_euler = (r(faL), 0.0, 0.0)
-        pb["upper_arm.R"].rotation_euler = (r(uaR), 0.0, r(5))
+        pb["upper_arm.R"].rotation_euler = (r(uaR * 1.35), 0.0, r(5))
         pb["forearm.R"].rotation_euler = (r(faR), 0.0, 0.0)
 
         pb["hips"].keyframe_insert("location", frame=f)
@@ -865,38 +1001,145 @@ def animate_walk_cycle(arm_obj):
     bpy.context.scene.frame_set(56)
 
 
+# Bones the M2 clips key. Spring chains (bag.*, tassel.*, hair_tuft.*) are never keyed:
+# Godot's SpringBoneSimulator3D owns them.
+POSE_BONES = (
+    "spine", "chest", "head",
+    "thigh.L", "shin.L", "foot.L", "thigh.R", "shin.R", "foot.R",
+    "upper_arm.L", "forearm.L", "upper_arm.R", "forearm.R",
+)
+
+
+def pose(hips_z=0.0, spine=0.0, chest=0.0, head=0.0, legs=None, arms=None):
+    """One key pose in degrees. Conventions (bone roll faces -Y): +X swings a limb or the spine
+    forward, shin -X bends the knee, foot +X lifts the toes. Arms take (forward, outward, elbow),
+    where outward lifts the arm away from the body sideways on either side.
+    legs = ((thigh, shin, foot) for L, (thigh, shin, foot) for R)."""
+    legs = legs or ((0, 0, 0), (0, 0, 0))
+    arms = arms or ((0, 0, 8), (0, 0, 8))
+    out = {"hips_z": hips_z, "spine": (spine, 0, 0), "chest": (chest, 0, 0), "head": (head, 0, 0)}
+    for side, (th, sn, ft) in zip(("L", "R"), legs):
+        out[f"thigh.{side}"] = (th, 0, 0)
+        out[f"shin.{side}"] = (sn, 0, 0)
+        out[f"foot.{side}"] = (ft, 0, 0)
+    for side, sign, (fwd, outward, elbow) in zip(("L", "R"), (1.0, -1.0), arms):
+        out[f"upper_arm.{side}"] = (fwd, 0, sign * outward)  # +Z moves an arm toward +X
+        out[f"forearm.{side}"] = (elbow, 0, 0)
+    return out
+
+
+def crouch(drop):
+    """Leg angles that lower the hips by `drop` metres while keeping the feet planted and flat."""
+    theta = math.degrees(math.acos(max(-1.0, 1.0 - drop / 0.492)))  # thigh + shin length
+    return (theta, -2.0 * theta, theta)
+
+
+def m2_clip_poses():
+    c20, c33, c16, c23 = crouch(0.03), crouch(0.08), crouch(0.02), crouch(0.04)
+    return {
+        # Takeoff: a crouch snapping into a joyful arms-up stretch (the jump itself is instant).
+        "Student_JumpStart": [
+            (1, pose(-0.04, spine=12, head=-6, legs=(c23, c23), arms=((-35, 10, 15), (-35, 10, 15)))),
+            # Arms flung up in a "V" (kit pose sheet). Above ~90 deg forward the "outward" angle
+            # flips side, so it is negative here: +25 crossed both arms over the face.
+            (3, pose(0.02, spine=-6, head=-8, legs=((-6, -4, -28), (-6, -4, -28)), arms=((160, -38, 12), (160, -38, 12)))),
+            (7, pose(0.02, spine=-4, head=-4, legs=((10, -20, -22), (-4, -6, -22)), arms=((150, -45, 18), (150, -45, 18)))),
+        ],
+        # Airborne: knees tucked and pedalling slowly, arms wide like a kid flying.
+        "Student_JumpAir-loop": [
+            # Arms spread to the sides a little above level (40 deg forward read as zombie arms).
+            (1, pose(0.0, spine=-2, head=-6, legs=((38, -62, 10), (12, -28, -10)), arms=((2, 95, 18), (2, 95, 18)))),
+            (9, pose(0.01, spine=0, head=-8, legs=((12, -28, -10), (38, -62, 10)), arms=((-6, 86, 26), (-6, 86, 26)))),
+            (17, pose(0.0, spine=-2, head=-6, legs=((38, -62, 10), (12, -28, -10)), arms=((2, 95, 18), (2, 95, 18)))),
+        ],
+        # Landing: contact, deep squash, rebound, settle (kit: "squash on landing").
+        "Student_Land": [
+            (1, pose(-0.03, spine=10, head=4, legs=(c20, c20), arms=((20, 30, 20), (20, 30, 20)))),
+            (3, pose(-0.08, spine=22, head=-8, legs=(c33, c33), arms=((45, 28, 35), (45, 28, 35)))),
+            (6, pose(-0.02, spine=6, legs=(c16, c16), arms=((10, 12, 15), (10, 12, 15)))),
+            (9, pose()),
+        ],
+        # Pahso hitch (ခါးတောင်းကျိုက်): reach down, yank the longyi up to the waist, lean into the sprint.
+        "Student_HitchStart": [
+            (1, pose(0.0, spine=8, arms=((0, 0, 10), (0, 0, 10)))),
+            (3, pose(-0.03, spine=20, head=-10, legs=(c20, c20), arms=((18, 8, 20), (18, 8, 20)))),
+            (6, pose(0.01, spine=4, head=-4, arms=((-28, 18, 95), (-28, 18, 95)))),
+            (9, pose(0.0, spine=12, legs=((25, -30, 0), (-15, -20, 0)), arms=((10, 40, 20), (10, 40, 20)))),
+        ],
+        # Parasol glide: right hand high on the parasol, left arm out for balance, feet dangling.
+        "Student_Glide-loop": [
+            (1, pose(0.0, spine=-5, head=-6, legs=((14, -30, -25), (-4, -12, -25)), arms=((10, 55, 25), (12, 165, 10)))),
+            (13, pose(0.01, spine=-3, head=-4, legs=((-4, -12, -25), (14, -30, -25)), arms=((4, 62, 20), (16, 160, 12)))),
+            (25, pose(0.0, spine=-5, head=-6, legs=((14, -30, -25), (-4, -12, -25)), arms=((10, 55, 25), (12, 165, 10)))),
+        ],
+    }
+
+
+def animate_m2_clips(arm_obj):
+    """Authors the M2 pose-to-pose clips as standalone actions (exported as their own glTF clips)."""
+    prev = arm_obj.animation_data.action
+    prev_loc, prev_rot = arm_obj.location.copy(), arm_obj.rotation_euler.copy()
+    pb = arm_obj.pose.bones
+    clips = m2_clip_poses()
+    for name, _last in M2_ACTIONS:
+        act = bpy.data.actions.new(name)
+        act.use_fake_user = True
+        arm_obj.animation_data.action = act
+        for frame, p in clips[name]:
+            pb["hips"].rotation_mode = "XYZ"
+            pb["hips"].location = (0.0, p["hips_z"], 0.0)
+            pb["hips"].rotation_euler = (0.0, 0.0, 0.0)
+            pb["hips"].keyframe_insert("location", frame=frame)
+            pb["hips"].keyframe_insert("rotation_euler", frame=frame)
+            for b in POSE_BONES:
+                pb[b].rotation_mode = "XYZ"
+                pb[b].rotation_euler = tuple(math.radians(a) for a in p[b])
+                pb[b].keyframe_insert("rotation_euler", frame=frame)
+        cb = anim_utils.action_get_channelbag_for_slot(act, arm_obj.animation_data.action_slot)
+        if cb is not None:
+            for fc in cb.fcurves:
+                for kp in fc.keyframe_points:
+                    kp.interpolation = "BEZIER"
+                    kp.handle_left_type = "AUTO_CLAMPED"
+                    kp.handle_right_type = "AUTO_CLAMPED"
+    for b in pb:  # leave the rig in its rest pose
+        b.location = (0, 0, 0)
+        b.rotation_euler = (0, 0, 0)
+    arm_obj.animation_data.action = prev
+    arm_obj.location, arm_obj.rotation_euler = prev_loc, prev_rot
+
+
 def build_character_and_walk():
     remove_existing_character()
     col = get_or_create_collection("Character_Student")
 
+    # Linear-light Base Colors. Accents follow the kit's 10% pops on the hero's props:
+    # hero-red Shan bag, sunshine-yellow flip-flops and tassels, scarf-teal straps.
     mat_list = [
         make_pbr_char_mat("Char_Skin", (0.46, 0.25, 0.14), roughness=0.52, subsurface=0.04),
         make_pbr_char_mat("Char_RosyBlush", (0.54, 0.22, 0.14), roughness=0.58, subsurface=0.04),
         make_pbr_char_mat("Char_Thanaka", (0.84, 0.68, 0.28), roughness=0.84),
         make_pbr_char_mat("Char_Hair", (0.025, 0.020, 0.018), roughness=0.55, coat=0.18),
-        make_pbr_char_mat("Char_EyeWhite", (0.99, 0.99, 0.98), roughness=0.18),
-        make_pbr_char_mat("Char_Iris", (0.24, 0.13, 0.07), roughness=0.16, coat=0.80),
-        make_pbr_char_mat("Char_EyeDark", (0.03, 0.02, 0.02), roughness=0.06, coat=1.0),
-        make_pbr_char_mat("Char_Mouth", (0.48, 0.19, 0.16), roughness=0.52),
+        make_face_atlas_mat("Char_FaceAtlas"),
         make_pbr_char_mat("Char_ShirtWhite", (0.97, 0.96, 0.92), roughness=0.78, sheen=0.20),
         make_pbr_char_mat("Char_ShirtTrim", (0.91, 0.90, 0.86), roughness=0.76, sheen=0.18),
         make_pbr_char_mat("Char_LongyiPlaid", (0.12, 0.38, 0.22), roughness=0.82, sheen=0.25, tex_stem="pahso_plaid", normal_strength=0.9),
-        make_pbr_char_mat("Char_ShanBag", (0.58, 0.18, 0.15), roughness=0.84, sheen=0.25, tex_stem="shan_weave", normal_strength=1.1),
-        make_pbr_char_mat("Char_CrimsonTassel", (0.72, 0.18, 0.14), roughness=0.84),
-        make_pbr_char_mat("Char_SandalSole", (0.20, 0.14, 0.10), roughness=0.72),
-        make_pbr_char_mat("Char_SandalStrap", (0.12, 0.32, 0.22), roughness=0.66),
+        make_pbr_char_mat("Char_ShanBag", (0.80, 0.09, 0.07), roughness=0.84, sheen=0.25, tex_stem="shan_weave", normal_strength=1.1),
+        make_pbr_char_mat("Char_YellowTassel", (1.0, 0.672, 0.061), roughness=0.84),   # #FFD646
+        make_pbr_char_mat("Char_SandalSole", (1.0, 0.672, 0.061), roughness=0.72),     # #FFD646
+        make_pbr_char_mat("Char_SandalStrap", (0.038, 0.381, 0.337), roughness=0.66),  # #37A69D
     ]
     idx = {
-        "skin": 0, "blush": 1, "thanaka": 2, "hair": 3,
-        "eye_white": 4, "iris": 5, "eye_dark": 6, "mouth": 7,
-        "shirt": 8, "shirt_trim": 9, "longyi": 10,
-        "shan_bag": 11, "crimson": 12, "sandal_sole": 13, "sandal_strap": 14,
+        "skin": 0, "blush": 1, "thanaka": 2, "hair": 3, "face": 4,
+        "shirt": 5, "shirt_trim": 6, "longyi": 7,
+        "shan_bag": 8, "tassel": 9, "sandal_sole": 10, "sandal_strap": 11,
     }
     mats = {"list": mat_list, "idx": idx}
 
     arm_obj = create_armature(col)
     build_student_meshes(col, arm_obj, mats)
     animate_walk_cycle(arm_obj)
+    animate_m2_clips(arm_obj)
     print("Style-4 Pixar Myanmar student character and walk cycle built successfully!")
 
 

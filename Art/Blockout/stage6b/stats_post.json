@@ -1,0 +1,20 @@
+{
+  "student_stage6b.glb": {
+    "cells_used": 1,
+    "min_feature_padding_px": 15,
+    "median_feature_padding_px": 15,
+    "max_alpha_within_8px_of_cell_border": 106
+  },
+  "student_stage6b_original_colour.glb": {
+    "cells_used": 1,
+    "min_feature_padding_px": 15,
+    "median_feature_padding_px": 15,
+    "max_alpha_within_8px_of_cell_border": 106
+  },
+  "sideburn_trim": {
+    "Student_Ear_L": 99,
+    "Student_Ear_R": 17,
+    "vertices_trimmed": 116,
+    "max_trim_mm": 23.4
+  }
+}

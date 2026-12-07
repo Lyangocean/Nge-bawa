@@ -13,11 +13,25 @@ import bpy
 import bmesh
 from mathutils import Matrix, Vector
 
-ROOT = (
-    os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-    if "__file__" in globals()
-    else "/Users/luekbrett/Documents/nge bawa"
-)
+def _find_project_root():
+    """Locate the repo root (the folder holding Art/Textures) on any OS.
+
+    Works from the command line (--python), Blender's Text Editor and the
+    Blender MCP, where __file__ may be missing or only a text-block name.
+    Override with the NGE_BAWA_ROOT environment variable if needed.
+    """
+    candidates = [os.environ.get("NGE_BAWA_ROOT", "")]
+    if "__file__" in globals():
+        candidates.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+    if bpy.data.filepath:  # e.g. <root>/Art/Blender/myanmar_schoolyard_world.blend
+        candidates.append(os.path.join(os.path.dirname(bpy.data.filepath), "..", ".."))
+    for c in candidates:
+        if c and os.path.isdir(os.path.join(c, "Art", "Textures")):
+            return os.path.abspath(c)
+    raise RuntimeError("Project root not found: open Art/Blender/myanmar_schoolyard_world.blend or set NGE_BAWA_ROOT")
+
+
+ROOT = _find_project_root()
 TEX_DIR = os.path.join(ROOT, "Art", "Textures")
 
 
@@ -708,7 +722,7 @@ def build_district_1_heritage_school(col, mats):
     for side, sx in (("W", -16.2), ("E", 16.2)):
         n_steps = 14
         for si in range(n_steps):
-            step_z = 0.56 + si * 0.255
+            step_z = 0.14 + si * 0.30  # first tread at ankle height, 30 cm rises up to the landing
             step_y = by - 6.6 - (n_steps - 1 - si) * 0.30
             add_box(
                 f"ExtStair_{side}_{si}",
@@ -719,7 +733,7 @@ def build_district_1_heritage_school(col, mats):
                 bevel=0.014,
                 tile_m=1.8,
             )
-            if si >= 2:
+            if si >= 1:
                 add_box(
                     f"ExtStair_Sup_{side}_{si}",
                     (2.04, 0.30, step_z - 0.12),
@@ -837,7 +851,7 @@ def build_district_1_heritage_school(col, mats):
     link_obj(flag, col)
 
     # Clay Drinking Water Shelter (`ရေအိုးစင်`) with Turned Pottery Amphorae & Moss Base
-    yx, yy = 16.2, 16.5
+    yx, yy = 13.6, 16.5  # west of the east staircase (was 16.2: it blocked the bottom step)
     add_box("WaterStand_Base", (1.2, 2.1, 0.08), (yx, yy, 0.04), mats["cobble"], col, bevel=0.01)
     add_box("WaterStand_PostL", (0.12, 0.12, 2.05), (yx, yy - 0.75, 1.02), mats["wood_dark"], col)
     add_box("WaterStand_PostR", (0.12, 0.12, 2.05), (yx, yy + 0.75, 1.02), mats["wood_dark"], col)

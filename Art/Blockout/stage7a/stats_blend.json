@@ -1,0 +1,79 @@
+{
+ "vertex_order": {
+  "Student_Body": "identical",
+  "Student_Longyi": "identical",
+  "Student_FlipFlops": "identical",
+  "Student_HeadSkin": "identical",
+  "Student_Ear_R": "identical",
+  "Student_Ear_L": "identical",
+  "Student_FaceOverlay": "identical",
+  "Student_Hair": "identical",
+  "Student_HairTuft": "identical"
+ },
+ "bone_matrix_max_difference_vs_glb": 2.140141332607204e-05,
+ "groups_max_sum_error": 4.470348358154297e-08,
+ "groups_max_influences": 4,
+ "rest_pose_evaluated_max_offset_m": {
+  "Student_Body": 5.960464477539063e-08,
+  "Student_Longyi": 5.960464477539063e-08,
+  "Student_FlipFlops": 2.9802322387695312e-08,
+  "Student_HeadSkin": 5.960464477539063e-08,
+  "Student_Ear_R": 0.0,
+  "Student_Ear_L": 0.0,
+  "Student_FaceOverlay": 5.960464477539063e-08,
+  "Student_Hair": 5.960464477539063e-08,
+  "Student_HairTuft": 1.1920928955078125e-07
+ },
+ "hitched_evaluated_max_offset_m": 0.15564932742449322,
+ "bones": 62,
+ "objects": {
+  "Student_Body": {
+   "vertices": 4334,
+   "groups": 50
+  },
+  "Student_Longyi": {
+   "vertices": 2207,
+   "groups": 7
+  },
+  "Student_FlipFlops": {
+   "vertices": 1278,
+   "groups": 6
+  },
+  "Student_HeadSkin": {
+   "vertices": 3555,
+   "groups": 3
+  },
+  "Student_Ear_R": {
+   "vertices": 619,
+   "groups": 1
+  },
+  "Student_Ear_L": {
+   "vertices": 633,
+   "groups": 1
+  },
+  "Student_FaceOverlay": {
+   "vertices": 602,
+   "groups": 2
+  },
+  "Student_Hair": {
+   "vertices": 24863,
+   "groups": 3
+  },
+  "Student_HairTuft": {
+   "vertices": 368,
+   "groups": 3
+  }
+ },
+ "blend": "Art\\Blockout\\stage7a\\student_stage7a_rig.blend",
+ "blender_export": "scratch (validation only)",
+ "reimport_rig_glb": {
+  "armatures": 1,
+  "bones": 62,
+  "meshes": 10,
+  "meshes_with_armature_modifier": 9,
+  "longyi_shape_keys": [
+   "Basis",
+   "Hitched"
+  ]
+ }
+}

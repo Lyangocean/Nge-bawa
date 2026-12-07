@@ -353,19 +353,19 @@ def make_pahso_plaid(size=1024):
 
 
 def make_shan_weave(size=1024):
-    """Embroidered crimson, forest-green, gold & cream Shan cloth bag pattern (Style 4 hero satchel)."""
+    """Embroidered Shan cloth bag: hero-red body (style kit 10% pop), forest band, gold & cream diamonds."""
     arr = np.zeros((size, size, 3), dtype=np.float32)
     x = np.arange(size)[None, :]
     y = np.arange(size)[:, None]
 
     forest = np.array([0.12, 0.30, 0.19], dtype=np.float32)
-    crimson = np.array([0.66, 0.18, 0.14], dtype=np.float32)
     cream = np.array([0.92, 0.87, 0.72], dtype=np.float32)
     gold = np.array([0.85, 0.63, 0.20], dtype=np.float32)
 
-    arr[:, :] = forest
+    hero_red = np.array([0.91, 0.32, 0.29], dtype=np.float32)  # Palette.HERO_RED #E8524A
+    arr[:, :] = hero_red
     band_y = y[:, 0] % 256
-    arr[(band_y >= 48) & (band_y < 140)] = crimson
+    arr[(band_y >= 48) & (band_y < 140)] = forest
     arr[(band_y >= 36) & (band_y < 48)] = cream
     arr[(band_y >= 140) & (band_y < 152)] = cream
     arr[(band_y >= 176) & (band_y < 188)] = gold

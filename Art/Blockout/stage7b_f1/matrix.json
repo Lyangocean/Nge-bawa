@@ -1,0 +1,2522 @@
+{
+ "L01_h0": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "L01_h1": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "L02_h0": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  }
+ },
+ "L02_h1": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  }
+ },
+ "L03_h0": {
+  "before": {
+   "legs_through_mm": 1.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 24.7,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.12,
+   "longyi_stretch": 1.12,
+   "longyi_self_new": 9,
+   "waist_knot_mm": 0.0001,
+   "body_longyi_new": 152
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.05,
+   "longyi_stretch": 1.3,
+   "longyi_self_new": 3,
+   "waist_knot_mm": 0.0001,
+   "body_longyi_new": 131
+  }
+ },
+ "L03_h1": {
+  "before": {
+   "legs_through_mm": 1.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 32.1,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.09,
+   "longyi_stretch": 1.21,
+   "longyi_self_new": 12,
+   "waist_knot_mm": 0.0001,
+   "body_longyi_new": 164
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.12,
+   "longyi_stretch": 1.85,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0001,
+   "body_longyi_new": 131
+  }
+ },
+ "L04a_h0": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  }
+ },
+ "L04a_h1": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  }
+ },
+ "L04b_h0": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  }
+ },
+ "L04b_h1": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  }
+ },
+ "L04c_h0": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  }
+ },
+ "L04c_h1": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  }
+ },
+ "L04d_h0": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  }
+ },
+ "L04d_h1": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 114
+  }
+ },
+ "L05_h0": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 206
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 206
+  }
+ },
+ "L05_h1": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 198
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 198
+  }
+ },
+ "L06_h0": {
+  "before": {
+   "legs_through_mm": 27.0,
+   "legs_through_over2mm": 26,
+   "cloth_inside_mm": 43.5,
+   "cloth_inside_over2mm": 48,
+   "legs_through_cm2": 212.3,
+   "cloth_inside_cm2": 232.4,
+   "over2mm_cm2": 331.0,
+   "hem_stretch": 2.51,
+   "longyi_stretch": 2.51,
+   "longyi_self_new": 1,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 350
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 2.88,
+   "longyi_stretch": 2.88,
+   "longyi_self_new": 54,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 182
+  }
+ },
+ "L06_h1": {
+  "before": {
+   "legs_through_mm": 12.6,
+   "legs_through_over2mm": 11,
+   "cloth_inside_mm": 10.3,
+   "cloth_inside_over2mm": 27,
+   "legs_through_cm2": 119.6,
+   "cloth_inside_cm2": 172.2,
+   "over2mm_cm2": 204.6,
+   "hem_stretch": 1.9,
+   "longyi_stretch": 1.99,
+   "longyi_self_new": -1,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 332
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 2.03,
+   "longyi_stretch": 2.1,
+   "longyi_self_new": 61,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 183
+  }
+ },
+ "L07_h0": {
+  "before": {
+   "legs_through_mm": 19.8,
+   "legs_through_over2mm": 23,
+   "cloth_inside_mm": 36.4,
+   "cloth_inside_over2mm": 41,
+   "legs_through_cm2": 135.1,
+   "cloth_inside_cm2": 188.1,
+   "over2mm_cm2": 263.2,
+   "hem_stretch": 1.51,
+   "longyi_stretch": 1.51,
+   "longyi_self_new": -6,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 234
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.17,
+   "longyi_stretch": 1.96,
+   "longyi_self_new": 13,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 118
+  }
+ },
+ "L07_h1": {
+  "before": {
+   "legs_through_mm": 9.3,
+   "legs_through_over2mm": 10,
+   "cloth_inside_mm": 6.7,
+   "cloth_inside_over2mm": 18,
+   "legs_through_cm2": 93.5,
+   "cloth_inside_cm2": 125.2,
+   "over2mm_cm2": 157.2,
+   "hem_stretch": 1.35,
+   "longyi_stretch": 1.52,
+   "longyi_self_new": 9,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 201
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 23.2,
+   "cloth_inside_over2mm": 30,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 141.2,
+   "over2mm_cm2": 125.8,
+   "hem_stretch": 1.52,
+   "longyi_stretch": 3.93,
+   "longyi_self_new": 61,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 187
+  }
+ },
+ "L08_h0": {
+  "before": {
+   "legs_through_mm": 27.1,
+   "legs_through_over2mm": 27,
+   "cloth_inside_mm": 43.6,
+   "cloth_inside_over2mm": 50,
+   "legs_through_cm2": 220.6,
+   "cloth_inside_cm2": 219.0,
+   "over2mm_cm2": 348.9,
+   "hem_stretch": 2.48,
+   "longyi_stretch": 2.48,
+   "longyi_self_new": 2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 379
+  },
+  "after": {
+   "legs_through_mm": 6.5,
+   "legs_through_over2mm": 5,
+   "cloth_inside_mm": 16.7,
+   "cloth_inside_over2mm": 14,
+   "legs_through_cm2": 18.8,
+   "cloth_inside_cm2": 36.7,
+   "over2mm_cm2": 50.8,
+   "hem_stretch": 2.32,
+   "longyi_stretch": 2.32,
+   "longyi_self_new": 18,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 249
+  }
+ },
+ "L08_h1": {
+  "before": {
+   "legs_through_mm": 12.2,
+   "legs_through_over2mm": 12,
+   "cloth_inside_mm": 10.1,
+   "cloth_inside_over2mm": 29,
+   "legs_through_cm2": 121.0,
+   "cloth_inside_cm2": 180.6,
+   "over2mm_cm2": 223.3,
+   "hem_stretch": 1.97,
+   "longyi_stretch": 1.97,
+   "longyi_self_new": 2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 331
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 3.0,
+   "cloth_inside_over2mm": 1,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 8.2,
+   "over2mm_cm2": 2.5,
+   "hem_stretch": 2.0,
+   "longyi_stretch": 2.57,
+   "longyi_self_new": 8,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 202
+  }
+ },
+ "L09_h0": {
+  "before": {
+   "legs_through_mm": 38.1,
+   "legs_through_over2mm": 36,
+   "cloth_inside_mm": 37.0,
+   "cloth_inside_over2mm": 62,
+   "legs_through_cm2": 229.0,
+   "cloth_inside_cm2": 256.2,
+   "over2mm_cm2": 423.0,
+   "hem_stretch": 1.99,
+   "longyi_stretch": 1.99,
+   "longyi_self_new": 2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 258
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.43,
+   "longyi_stretch": 2.15,
+   "longyi_self_new": 13,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 99
+  }
+ },
+ "L09_h1": {
+  "before": {
+   "legs_through_mm": 18.0,
+   "legs_through_over2mm": 11,
+   "cloth_inside_mm": 15.0,
+   "cloth_inside_over2mm": 55,
+   "legs_through_cm2": 123.4,
+   "cloth_inside_cm2": 251.5,
+   "over2mm_cm2": 303.0,
+   "hem_stretch": 1.59,
+   "longyi_stretch": 1.72,
+   "longyi_self_new": 2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 217
+  },
+  "after": {
+   "legs_through_mm": 5.9,
+   "legs_through_over2mm": 1,
+   "cloth_inside_mm": 39.5,
+   "cloth_inside_over2mm": 51,
+   "legs_through_cm2": 8.6,
+   "cloth_inside_cm2": 199.4,
+   "over2mm_cm2": 201.0,
+   "hem_stretch": 2.32,
+   "longyi_stretch": 4.61,
+   "longyi_self_new": 39,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 162
+  }
+ },
+ "L10_h0": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 137
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 137
+  }
+ },
+ "L10_h1": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 137
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 137
+  }
+ },
+ "L11_h0": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 146
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 146
+  }
+ },
+ "L11_h1": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 146
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.0,
+   "longyi_stretch": 1.0,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 146
+  }
+ },
+ "S_fwd5_h0": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.1,
+   "longyi_stretch": 1.1,
+   "longyi_self_new": -2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.1,
+   "longyi_stretch": 1.13,
+   "longyi_self_new": 1,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_fwd5_h1": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.06,
+   "longyi_stretch": 1.11,
+   "longyi_self_new": -3,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.12,
+   "longyi_stretch": 1.29,
+   "longyi_self_new": 6,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_back5_h0": {
+  "before": {
+   "legs_through_mm": 3.6,
+   "legs_through_over2mm": 4,
+   "cloth_inside_mm": 12.8,
+   "cloth_inside_over2mm": 17,
+   "legs_through_cm2": 13.2,
+   "cloth_inside_cm2": 44.0,
+   "over2mm_cm2": 46.6,
+   "hem_stretch": 1.09,
+   "longyi_stretch": 1.09,
+   "longyi_self_new": -4,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 44
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.33,
+   "longyi_stretch": 1.33,
+   "longyi_self_new": 1,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_back5_h1": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.06,
+   "longyi_stretch": 1.09,
+   "longyi_self_new": 1,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.38,
+   "longyi_stretch": 1.92,
+   "longyi_self_new": 5,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_fwd10_h0": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.24,
+   "longyi_stretch": 1.24,
+   "longyi_self_new": 2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.31,
+   "longyi_stretch": 1.31,
+   "longyi_self_new": -3,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_fwd10_h1": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.14,
+   "longyi_stretch": 1.23,
+   "longyi_self_new": 9,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.24,
+   "longyi_stretch": 1.29,
+   "longyi_self_new": -5,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_back10_h0": {
+  "before": {
+   "legs_through_mm": 12.9,
+   "legs_through_over2mm": 7,
+   "cloth_inside_mm": 25.5,
+   "cloth_inside_over2mm": 27,
+   "legs_through_cm2": 39.0,
+   "cloth_inside_cm2": 79.6,
+   "over2mm_cm2": 101.3,
+   "hem_stretch": 1.21,
+   "longyi_stretch": 1.21,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 58
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.47,
+   "longyi_stretch": 1.56,
+   "longyi_self_new": 23,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_back10_h1": {
+  "before": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.14,
+   "longyi_stretch": 1.19,
+   "longyi_self_new": 9,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.44,
+   "longyi_stretch": 2.07,
+   "longyi_self_new": -2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_fwd15_h0": {
+  "before": {
+   "legs_through_mm": 3.2,
+   "legs_through_over2mm": 2,
+   "cloth_inside_mm": 1.6,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 25.5,
+   "cloth_inside_cm2": 10.8,
+   "over2mm_cm2": 16.6,
+   "hem_stretch": 1.4,
+   "longyi_stretch": 1.4,
+   "longyi_self_new": 9,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 32
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.52,
+   "longyi_stretch": 1.52,
+   "longyi_self_new": 10,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_fwd15_h1": {
+  "before": {
+   "legs_through_mm": 3.2,
+   "legs_through_over2mm": 2,
+   "cloth_inside_mm": 1.6,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 40.5,
+   "cloth_inside_cm2": 10.8,
+   "over2mm_cm2": 16.6,
+   "hem_stretch": 1.24,
+   "longyi_stretch": 1.35,
+   "longyi_self_new": 2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 51
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.37,
+   "longyi_stretch": 1.45,
+   "longyi_self_new": 4,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_back15_h0": {
+  "before": {
+   "legs_through_mm": 16.4,
+   "legs_through_over2mm": 9,
+   "cloth_inside_mm": 36.3,
+   "cloth_inside_over2mm": 36,
+   "legs_through_cm2": 62.1,
+   "cloth_inside_cm2": 113.9,
+   "over2mm_cm2": 154.4,
+   "hem_stretch": 1.38,
+   "longyi_stretch": 1.38,
+   "longyi_self_new": -1,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 77
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.61,
+   "longyi_stretch": 1.85,
+   "longyi_self_new": 16,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_back15_h1": {
+  "before": {
+   "legs_through_mm": 2.6,
+   "legs_through_over2mm": 1,
+   "cloth_inside_mm": 1.4,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 16.2,
+   "cloth_inside_cm2": 5.4,
+   "over2mm_cm2": 8.9,
+   "hem_stretch": 1.25,
+   "longyi_stretch": 1.29,
+   "longyi_self_new": 8,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 22
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.51,
+   "longyi_stretch": 2.3,
+   "longyi_self_new": -3,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_fwd20_h0": {
+  "before": {
+   "legs_through_mm": 7.9,
+   "legs_through_over2mm": 7,
+   "cloth_inside_mm": 4.9,
+   "cloth_inside_over2mm": 7,
+   "legs_through_cm2": 81.2,
+   "cloth_inside_cm2": 66.8,
+   "over2mm_cm2": 90.2,
+   "hem_stretch": 1.59,
+   "longyi_stretch": 1.59,
+   "longyi_self_new": 8,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 60
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.74,
+   "longyi_stretch": 1.74,
+   "longyi_self_new": 27,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_fwd20_h1": {
+  "before": {
+   "legs_through_mm": 7.9,
+   "legs_through_over2mm": 7,
+   "cloth_inside_mm": 4.9,
+   "cloth_inside_over2mm": 11,
+   "legs_through_cm2": 86.8,
+   "cloth_inside_cm2": 102.1,
+   "over2mm_cm2": 107.0,
+   "hem_stretch": 1.35,
+   "longyi_stretch": 1.47,
+   "longyi_self_new": 13,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 85
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.5,
+   "longyi_stretch": 1.62,
+   "longyi_self_new": 1,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_back20_h0": {
+  "before": {
+   "legs_through_mm": 23.4,
+   "legs_through_over2mm": 13,
+   "cloth_inside_mm": 40.8,
+   "cloth_inside_over2mm": 38,
+   "legs_through_cm2": 125.8,
+   "cloth_inside_cm2": 141.4,
+   "over2mm_cm2": 198.4,
+   "hem_stretch": 1.57,
+   "longyi_stretch": 1.57,
+   "longyi_self_new": 6,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 119
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.75,
+   "longyi_stretch": 2.13,
+   "longyi_self_new": 16,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_back20_h1": {
+  "before": {
+   "legs_through_mm": 6.4,
+   "legs_through_over2mm": 3,
+   "cloth_inside_mm": 4.3,
+   "cloth_inside_over2mm": 4,
+   "legs_through_cm2": 41.2,
+   "cloth_inside_cm2": 49.7,
+   "over2mm_cm2": 45.8,
+   "hem_stretch": 1.37,
+   "longyi_stretch": 1.39,
+   "longyi_self_new": 3,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 54
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.58,
+   "longyi_stretch": 2.53,
+   "longyi_self_new": 4,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_fwd25_h0": {
+  "before": {
+   "legs_through_mm": 12.6,
+   "legs_through_over2mm": 10,
+   "cloth_inside_mm": 10.3,
+   "cloth_inside_over2mm": 14,
+   "legs_through_cm2": 100.4,
+   "cloth_inside_cm2": 104.0,
+   "over2mm_cm2": 141.8,
+   "hem_stretch": 1.79,
+   "longyi_stretch": 1.79,
+   "longyi_self_new": 1,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 72
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.95,
+   "longyi_stretch": 1.95,
+   "longyi_self_new": 23,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_fwd25_h1": {
+  "before": {
+   "legs_through_mm": 12.6,
+   "legs_through_over2mm": 10,
+   "cloth_inside_mm": 10.3,
+   "cloth_inside_over2mm": 28,
+   "legs_through_cm2": 86.8,
+   "cloth_inside_cm2": 166.9,
+   "over2mm_cm2": 198.0,
+   "hem_stretch": 1.46,
+   "longyi_stretch": 1.58,
+   "longyi_self_new": -2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 109
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.64,
+   "longyi_stretch": 1.8,
+   "longyi_self_new": 21,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_back25_h0": {
+  "before": {
+   "legs_through_mm": 40.9,
+   "legs_through_over2mm": 40,
+   "cloth_inside_mm": 43.1,
+   "cloth_inside_over2mm": 50,
+   "legs_through_cm2": 242.6,
+   "cloth_inside_cm2": 223.8,
+   "over2mm_cm2": 375.0,
+   "hem_stretch": 1.77,
+   "longyi_stretch": 1.77,
+   "longyi_self_new": 7,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 150
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.89,
+   "longyi_stretch": 2.42,
+   "longyi_self_new": 21,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_back25_h1": {
+  "before": {
+   "legs_through_mm": 10.3,
+   "legs_through_over2mm": 8,
+   "cloth_inside_mm": 6.7,
+   "cloth_inside_over2mm": 18,
+   "legs_through_cm2": 79.1,
+   "cloth_inside_cm2": 122.0,
+   "over2mm_cm2": 155.2,
+   "hem_stretch": 1.5,
+   "longyi_stretch": 1.5,
+   "longyi_self_new": 8,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 83
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.65,
+   "longyi_stretch": 2.77,
+   "longyi_self_new": 2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_fwd30_h0": {
+  "before": {
+   "legs_through_mm": 18.0,
+   "legs_through_over2mm": 14,
+   "cloth_inside_mm": 15.0,
+   "cloth_inside_over2mm": 27,
+   "legs_through_cm2": 149.5,
+   "cloth_inside_cm2": 140.6,
+   "over2mm_cm2": 220.3,
+   "hem_stretch": 1.99,
+   "longyi_stretch": 1.99,
+   "longyi_self_new": -7,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 94
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 2.17,
+   "longyi_stretch": 2.17,
+   "longyi_self_new": 39,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_fwd30_h1": {
+  "before": {
+   "legs_through_mm": 18.0,
+   "legs_through_over2mm": 12,
+   "cloth_inside_mm": 15.0,
+   "cloth_inside_over2mm": 56,
+   "legs_through_cm2": 123.2,
+   "cloth_inside_cm2": 255.5,
+   "over2mm_cm2": 310.4,
+   "hem_stretch": 1.59,
+   "longyi_stretch": 1.72,
+   "longyi_self_new": 5,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 118
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.77,
+   "longyi_stretch": 1.98,
+   "longyi_self_new": 26,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "S_back30_h0": {
+  "before": {
+   "legs_through_mm": 39.8,
+   "legs_through_over2mm": 42,
+   "cloth_inside_mm": 41.4,
+   "cloth_inside_over2mm": 64,
+   "legs_through_cm2": 269.7,
+   "cloth_inside_cm2": 288.2,
+   "over2mm_cm2": 490.2,
+   "hem_stretch": 1.97,
+   "longyi_stretch": 1.97,
+   "longyi_self_new": -3,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 153
+  },
+  "after": {
+   "legs_through_mm": 1.4,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 1.4,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 5.7,
+   "cloth_inside_cm2": 2.6,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 2.03,
+   "longyi_stretch": 2.7,
+   "longyi_self_new": 18,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 10
+  }
+ },
+ "S_back30_h1": {
+  "before": {
+   "legs_through_mm": 14.3,
+   "legs_through_over2mm": 11,
+   "cloth_inside_mm": 13.1,
+   "cloth_inside_over2mm": 39,
+   "legs_through_cm2": 108.8,
+   "cloth_inside_cm2": 213.8,
+   "over2mm_cm2": 248.2,
+   "hem_stretch": 1.64,
+   "longyi_stretch": 1.64,
+   "longyi_self_new": 1,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 119
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.73,
+   "longyi_stretch": 3.01,
+   "longyi_self_new": 16,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "W0_h0": {
+  "before": {
+   "legs_through_mm": 27.0,
+   "legs_through_over2mm": 26,
+   "cloth_inside_mm": 43.5,
+   "cloth_inside_over2mm": 49,
+   "legs_through_cm2": 212.3,
+   "cloth_inside_cm2": 242.1,
+   "over2mm_cm2": 333.2,
+   "hem_stretch": 2.51,
+   "longyi_stretch": 2.51,
+   "longyi_self_new": 10,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 173
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 2.88,
+   "longyi_stretch": 2.88,
+   "longyi_self_new": 54,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "W0_h1": {
+  "before": {
+   "legs_through_mm": 12.6,
+   "legs_through_over2mm": 11,
+   "cloth_inside_mm": 10.3,
+   "cloth_inside_over2mm": 28,
+   "legs_through_cm2": 119.6,
+   "cloth_inside_cm2": 181.9,
+   "over2mm_cm2": 206.8,
+   "hem_stretch": 1.9,
+   "longyi_stretch": 1.99,
+   "longyi_self_new": 9,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 152
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 2.03,
+   "longyi_stretch": 2.1,
+   "longyi_self_new": 69,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "W1_h0": {
+  "before": {
+   "legs_through_mm": 19.6,
+   "legs_through_over2mm": 14,
+   "cloth_inside_mm": 38.6,
+   "cloth_inside_over2mm": 35,
+   "legs_through_cm2": 83.7,
+   "cloth_inside_cm2": 123.8,
+   "over2mm_cm2": 162.0,
+   "hem_stretch": 1.29,
+   "longyi_stretch": 1.29,
+   "longyi_self_new": -1,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 92
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.78,
+   "longyi_stretch": 1.78,
+   "longyi_self_new": 35,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "W1_h1": {
+  "before": {
+   "legs_through_mm": 1.8,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.8,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 32.8,
+   "cloth_inside_cm2": 10.8,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.17,
+   "longyi_stretch": 1.31,
+   "longyi_self_new": 1,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 37
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 5.8,
+   "cloth_inside_over2mm": 7,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 49.3,
+   "over2mm_cm2": 33.2,
+   "hem_stretch": 1.27,
+   "longyi_stretch": 3.03,
+   "longyi_self_new": 19,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 33
+  }
+ },
+ "W2_h0": {
+  "before": {
+   "legs_through_mm": 19.8,
+   "legs_through_over2mm": 23,
+   "cloth_inside_mm": 36.4,
+   "cloth_inside_over2mm": 41,
+   "legs_through_cm2": 135.1,
+   "cloth_inside_cm2": 188.1,
+   "over2mm_cm2": 263.2,
+   "hem_stretch": 1.51,
+   "longyi_stretch": 1.51,
+   "longyi_self_new": -6,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 116
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.17,
+   "longyi_stretch": 1.96,
+   "longyi_self_new": 13,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "W2_h1": {
+  "before": {
+   "legs_through_mm": 9.3,
+   "legs_through_over2mm": 10,
+   "cloth_inside_mm": 6.7,
+   "cloth_inside_over2mm": 18,
+   "legs_through_cm2": 93.5,
+   "cloth_inside_cm2": 125.2,
+   "over2mm_cm2": 157.2,
+   "hem_stretch": 1.35,
+   "longyi_stretch": 1.52,
+   "longyi_self_new": 9,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 83
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 23.2,
+   "cloth_inside_over2mm": 30,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 141.2,
+   "over2mm_cm2": 125.8,
+   "hem_stretch": 1.52,
+   "longyi_stretch": 3.93,
+   "longyi_self_new": 61,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 69
+  }
+ },
+ "W3_h0": {
+  "before": {
+   "legs_through_mm": 10.7,
+   "legs_through_over2mm": 10,
+   "cloth_inside_mm": 10.5,
+   "cloth_inside_over2mm": 27,
+   "legs_through_cm2": 91.8,
+   "cloth_inside_cm2": 116.1,
+   "over2mm_cm2": 169.6,
+   "hem_stretch": 1.99,
+   "longyi_stretch": 1.99,
+   "longyi_self_new": -8,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 100
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.51,
+   "longyi_stretch": 1.66,
+   "longyi_self_new": 8,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "W3_h1": {
+  "before": {
+   "legs_through_mm": 10.7,
+   "legs_through_over2mm": 10,
+   "cloth_inside_mm": 8.4,
+   "cloth_inside_over2mm": 22,
+   "legs_through_cm2": 87.7,
+   "cloth_inside_cm2": 136.1,
+   "over2mm_cm2": 179.0,
+   "hem_stretch": 1.63,
+   "longyi_stretch": 1.63,
+   "longyi_self_new": 14,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 93
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 1.3,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 14.9,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.58,
+   "longyi_stretch": 2.63,
+   "longyi_self_new": 14,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 20
+  }
+ },
+ "W4_h0": {
+  "before": {
+   "legs_through_mm": 27.1,
+   "legs_through_over2mm": 27,
+   "cloth_inside_mm": 43.6,
+   "cloth_inside_over2mm": 51,
+   "legs_through_cm2": 220.6,
+   "cloth_inside_cm2": 226.2,
+   "over2mm_cm2": 351.1,
+   "hem_stretch": 2.48,
+   "longyi_stretch": 2.48,
+   "longyi_self_new": -11,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 181
+  },
+  "after": {
+   "legs_through_mm": 6.5,
+   "legs_through_over2mm": 5,
+   "cloth_inside_mm": 16.7,
+   "cloth_inside_over2mm": 14,
+   "legs_through_cm2": 18.8,
+   "cloth_inside_cm2": 36.7,
+   "over2mm_cm2": 50.8,
+   "hem_stretch": 2.32,
+   "longyi_stretch": 2.32,
+   "longyi_self_new": 23,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 61
+  }
+ },
+ "W4_h1": {
+  "before": {
+   "legs_through_mm": 12.2,
+   "legs_through_over2mm": 12,
+   "cloth_inside_mm": 10.1,
+   "cloth_inside_over2mm": 30,
+   "legs_through_cm2": 121.0,
+   "cloth_inside_cm2": 187.8,
+   "over2mm_cm2": 225.5,
+   "hem_stretch": 1.97,
+   "longyi_stretch": 1.97,
+   "longyi_self_new": 6,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 146
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 3.0,
+   "cloth_inside_over2mm": 1,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 8.2,
+   "over2mm_cm2": 2.5,
+   "hem_stretch": 2.0,
+   "longyi_stretch": 2.57,
+   "longyi_self_new": 10,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 12
+  }
+ },
+ "W5_h0": {
+  "before": {
+   "legs_through_mm": 19.9,
+   "legs_through_over2mm": 14,
+   "cloth_inside_mm": 38.9,
+   "cloth_inside_over2mm": 35,
+   "legs_through_cm2": 75.1,
+   "cloth_inside_cm2": 123.5,
+   "over2mm_cm2": 161.6,
+   "hem_stretch": 1.22,
+   "longyi_stretch": 1.22,
+   "longyi_self_new": -4,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 88
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.64,
+   "longyi_stretch": 1.68,
+   "longyi_self_new": 28,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "W5_h1": {
+  "before": {
+   "legs_through_mm": 1.4,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.5,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 16.9,
+   "cloth_inside_cm2": 10.8,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.16,
+   "longyi_stretch": 1.32,
+   "longyi_self_new": 2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 20
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 7.2,
+   "cloth_inside_over2mm": 7,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 54.9,
+   "over2mm_cm2": 33.1,
+   "hem_stretch": 1.81,
+   "longyi_stretch": 3.04,
+   "longyi_self_new": 1,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 34
+  }
+ },
+ "W6_h0": {
+  "before": {
+   "legs_through_mm": 20.1,
+   "legs_through_over2mm": 24,
+   "cloth_inside_mm": 36.4,
+   "cloth_inside_over2mm": 41,
+   "legs_through_cm2": 134.1,
+   "cloth_inside_cm2": 194.2,
+   "over2mm_cm2": 274.4,
+   "hem_stretch": 1.59,
+   "longyi_stretch": 1.59,
+   "longyi_self_new": -1,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 128
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.3,
+   "longyi_stretch": 1.96,
+   "longyi_self_new": 10,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "W6_h1": {
+  "before": {
+   "legs_through_mm": 9.8,
+   "legs_through_over2mm": 11,
+   "cloth_inside_mm": 6.3,
+   "cloth_inside_over2mm": 20,
+   "legs_through_cm2": 92.6,
+   "cloth_inside_cm2": 125.1,
+   "over2mm_cm2": 176.3,
+   "hem_stretch": 1.35,
+   "longyi_stretch": 1.51,
+   "longyi_self_new": 6,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 96
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 23.6,
+   "cloth_inside_over2mm": 33,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 149.3,
+   "over2mm_cm2": 139.7,
+   "hem_stretch": 2.09,
+   "longyi_stretch": 3.94,
+   "longyi_self_new": 38,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 69
+  }
+ },
+ "W7_h0": {
+  "before": {
+   "legs_through_mm": 11.2,
+   "legs_through_over2mm": 10,
+   "cloth_inside_mm": 11.0,
+   "cloth_inside_over2mm": 26,
+   "legs_through_cm2": 86.8,
+   "cloth_inside_cm2": 118.5,
+   "over2mm_cm2": 167.5,
+   "hem_stretch": 2.04,
+   "longyi_stretch": 2.04,
+   "longyi_self_new": -2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 101
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.89,
+   "longyi_stretch": 1.89,
+   "longyi_self_new": 24,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "W7_h1": {
+  "before": {
+   "legs_through_mm": 11.2,
+   "legs_through_over2mm": 10,
+   "cloth_inside_mm": 8.3,
+   "cloth_inside_over2mm": 24,
+   "legs_through_cm2": 86.8,
+   "cloth_inside_cm2": 146.7,
+   "over2mm_cm2": 185.4,
+   "hem_stretch": 1.61,
+   "longyi_stretch": 1.7,
+   "longyi_self_new": 9,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 100
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 2.4,
+   "cloth_inside_over2mm": 2,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 19.4,
+   "over2mm_cm2": 9.6,
+   "hem_stretch": 1.7,
+   "longyi_stretch": 2.64,
+   "longyi_self_new": 34,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 18
+  }
+ },
+ "K30_0_h0": {
+  "before": {
+   "legs_through_mm": 18.0,
+   "legs_through_over2mm": 15,
+   "cloth_inside_mm": 15.0,
+   "cloth_inside_over2mm": 33,
+   "legs_through_cm2": 157.2,
+   "cloth_inside_cm2": 162.1,
+   "over2mm_cm2": 236.3,
+   "hem_stretch": 1.99,
+   "longyi_stretch": 1.99,
+   "longyi_self_new": -7,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 123
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 2.28,
+   "longyi_stretch": 2.28,
+   "longyi_self_new": 49,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "K30_0_h1": {
+  "before": {
+   "legs_through_mm": 18.0,
+   "legs_through_over2mm": 12,
+   "cloth_inside_mm": 15.0,
+   "cloth_inside_over2mm": 56,
+   "legs_through_cm2": 123.2,
+   "cloth_inside_cm2": 255.5,
+   "over2mm_cm2": 310.4,
+   "hem_stretch": 1.59,
+   "longyi_stretch": 1.72,
+   "longyi_self_new": 5,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 118
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.79,
+   "longyi_stretch": 2.01,
+   "longyi_self_new": 19,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "K30_15_h0": {
+  "before": {
+   "legs_through_mm": 18.0,
+   "legs_through_over2mm": 13,
+   "cloth_inside_mm": 15.0,
+   "cloth_inside_over2mm": 26,
+   "legs_through_cm2": 145.4,
+   "cloth_inside_cm2": 143.1,
+   "over2mm_cm2": 211.7,
+   "hem_stretch": 1.99,
+   "longyi_stretch": 1.99,
+   "longyi_self_new": -7,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 86
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.95,
+   "longyi_stretch": 1.95,
+   "longyi_self_new": 33,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "K30_15_h1": {
+  "before": {
+   "legs_through_mm": 18.0,
+   "legs_through_over2mm": 12,
+   "cloth_inside_mm": 15.0,
+   "cloth_inside_over2mm": 56,
+   "legs_through_cm2": 123.2,
+   "cloth_inside_cm2": 255.5,
+   "over2mm_cm2": 310.4,
+   "hem_stretch": 1.59,
+   "longyi_stretch": 1.72,
+   "longyi_self_new": 5,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 118
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.73,
+   "longyi_stretch": 1.92,
+   "longyi_self_new": 23,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "K30_30_h0": {
+  "before": {
+   "legs_through_mm": 18.0,
+   "legs_through_over2mm": 13,
+   "cloth_inside_mm": 15.0,
+   "cloth_inside_over2mm": 26,
+   "legs_through_cm2": 136.3,
+   "cloth_inside_cm2": 143.1,
+   "over2mm_cm2": 211.7,
+   "hem_stretch": 1.99,
+   "longyi_stretch": 1.99,
+   "longyi_self_new": -7,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 82
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.62,
+   "longyi_stretch": 1.82,
+   "longyi_self_new": 14,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "K30_30_h1": {
+  "before": {
+   "legs_through_mm": 18.0,
+   "legs_through_over2mm": 11,
+   "cloth_inside_mm": 15.0,
+   "cloth_inside_over2mm": 56,
+   "legs_through_cm2": 117.5,
+   "cloth_inside_cm2": 255.5,
+   "over2mm_cm2": 304.6,
+   "hem_stretch": 1.59,
+   "longyi_stretch": 1.72,
+   "longyi_self_new": 5,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 118
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 5.0,
+   "cloth_inside_over2mm": 5,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 28.9,
+   "over2mm_cm2": 24.5,
+   "hem_stretch": 1.71,
+   "longyi_stretch": 2.86,
+   "longyi_self_new": 13,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 25
+  }
+ },
+ "K30_45_h0": {
+  "before": {
+   "legs_through_mm": 18.0,
+   "legs_through_over2mm": 13,
+   "cloth_inside_mm": 15.0,
+   "cloth_inside_over2mm": 41,
+   "legs_through_cm2": 141.5,
+   "cloth_inside_cm2": 178.8,
+   "over2mm_cm2": 247.7,
+   "hem_stretch": 1.99,
+   "longyi_stretch": 1.99,
+   "longyi_self_new": 2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 122
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.51,
+   "longyi_stretch": 1.9,
+   "longyi_self_new": 8,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "K30_45_h1": {
+  "before": {
+   "legs_through_mm": 18.0,
+   "legs_through_over2mm": 11,
+   "cloth_inside_mm": 15.0,
+   "cloth_inside_over2mm": 56,
+   "legs_through_cm2": 117.5,
+   "cloth_inside_cm2": 253.0,
+   "over2mm_cm2": 304.6,
+   "hem_stretch": 1.59,
+   "longyi_stretch": 1.72,
+   "longyi_self_new": 2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 118
+  },
+  "after": {
+   "legs_through_mm": 1.2,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 20.7,
+   "cloth_inside_over2mm": 25,
+   "legs_through_cm2": 14.5,
+   "cloth_inside_cm2": 125.2,
+   "over2mm_cm2": 112.0,
+   "hem_stretch": 2.03,
+   "longyi_stretch": 3.76,
+   "longyi_self_new": 28,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 67
+  }
+ },
+ "K30_60_h0": {
+  "before": {
+   "legs_through_mm": 38.1,
+   "legs_through_over2mm": 36,
+   "cloth_inside_mm": 37.0,
+   "cloth_inside_over2mm": 62,
+   "legs_through_cm2": 229.0,
+   "cloth_inside_cm2": 256.2,
+   "over2mm_cm2": 423.0,
+   "hem_stretch": 1.99,
+   "longyi_stretch": 1.99,
+   "longyi_self_new": 2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 159
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.43,
+   "longyi_stretch": 2.15,
+   "longyi_self_new": 13,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "K30_60_h1": {
+  "before": {
+   "legs_through_mm": 18.0,
+   "legs_through_over2mm": 11,
+   "cloth_inside_mm": 15.0,
+   "cloth_inside_over2mm": 55,
+   "legs_through_cm2": 123.4,
+   "cloth_inside_cm2": 251.5,
+   "over2mm_cm2": 303.0,
+   "hem_stretch": 1.59,
+   "longyi_stretch": 1.72,
+   "longyi_self_new": 2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 118
+  },
+  "after": {
+   "legs_through_mm": 5.9,
+   "legs_through_over2mm": 1,
+   "cloth_inside_mm": 39.5,
+   "cloth_inside_over2mm": 51,
+   "legs_through_cm2": 8.6,
+   "cloth_inside_cm2": 199.4,
+   "over2mm_cm2": 201.0,
+   "hem_stretch": 2.32,
+   "longyi_stretch": 4.61,
+   "longyi_self_new": 39,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 63
+  }
+ },
+ "K15_30_h0": {
+  "before": {
+   "legs_through_mm": 3.4,
+   "legs_through_over2mm": 4,
+   "cloth_inside_mm": 6.0,
+   "cloth_inside_over2mm": 6,
+   "legs_through_cm2": 44.9,
+   "cloth_inside_cm2": 28.2,
+   "over2mm_cm2": 39.4,
+   "hem_stretch": 1.4,
+   "longyi_stretch": 1.4,
+   "longyi_self_new": 9,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 65
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.22,
+   "longyi_stretch": 1.63,
+   "longyi_self_new": -2,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "K15_30_h1": {
+  "before": {
+   "legs_through_mm": 3.2,
+   "legs_through_over2mm": 2,
+   "cloth_inside_mm": 1.6,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 40.5,
+   "cloth_inside_cm2": 10.8,
+   "over2mm_cm2": 16.6,
+   "hem_stretch": 1.24,
+   "longyi_stretch": 1.35,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 52
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 5.0,
+   "cloth_inside_over2mm": 5,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 28.9,
+   "over2mm_cm2": 24.5,
+   "hem_stretch": 1.7,
+   "longyi_stretch": 2.86,
+   "longyi_self_new": 7,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 25
+  }
+ },
+ "K15_45_h0": {
+  "before": {
+   "legs_through_mm": 26.0,
+   "legs_through_over2mm": 19,
+   "cloth_inside_mm": 40.9,
+   "cloth_inside_over2mm": 33,
+   "legs_through_cm2": 88.5,
+   "cloth_inside_cm2": 130.6,
+   "over2mm_cm2": 189.5,
+   "hem_stretch": 1.4,
+   "longyi_stretch": 1.4,
+   "longyi_self_new": 9,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 107
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 0.0,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 0.0,
+   "over2mm_cm2": 0.0,
+   "hem_stretch": 1.22,
+   "longyi_stretch": 1.9,
+   "longyi_self_new": 4,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 0
+  }
+ },
+ "K15_45_h1": {
+  "before": {
+   "legs_through_mm": 3.2,
+   "legs_through_over2mm": 2,
+   "cloth_inside_mm": 1.6,
+   "cloth_inside_over2mm": 0,
+   "legs_through_cm2": 40.5,
+   "cloth_inside_cm2": 10.8,
+   "over2mm_cm2": 16.6,
+   "hem_stretch": 1.24,
+   "longyi_stretch": 1.35,
+   "longyi_self_new": 0,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 52
+  },
+  "after": {
+   "legs_through_mm": 1.2,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 20.7,
+   "cloth_inside_over2mm": 26,
+   "legs_through_cm2": 14.5,
+   "cloth_inside_cm2": 130.4,
+   "over2mm_cm2": 116.8,
+   "hem_stretch": 2.01,
+   "longyi_stretch": 3.76,
+   "longyi_self_new": 18,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 67
+  }
+ },
+ "S_fwd35_h0": {
+  "before": {
+   "legs_through_mm": 24.0,
+   "legs_through_over2mm": 24,
+   "cloth_inside_mm": 20.1,
+   "cloth_inside_over2mm": 50,
+   "legs_through_cm2": 196.9,
+   "cloth_inside_cm2": 210.5,
+   "over2mm_cm2": 358.5,
+   "hem_stretch": 2.2,
+   "longyi_stretch": 2.2,
+   "longyi_self_new": 6,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 135
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 3.8,
+   "cloth_inside_over2mm": 1,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 2.6,
+   "over2mm_cm2": 2.6,
+   "hem_stretch": 2.39,
+   "longyi_stretch": 2.39,
+   "longyi_self_new": 48,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 8
+  }
+ },
+ "S_fwd35_h1": {
+  "before": {
+   "legs_through_mm": 24.0,
+   "legs_through_over2mm": 17,
+   "cloth_inside_mm": 20.1,
+   "cloth_inside_over2mm": 75,
+   "legs_through_cm2": 152.7,
+   "cloth_inside_cm2": 316.5,
+   "over2mm_cm2": 413.7,
+   "hem_stretch": 1.71,
+   "longyi_stretch": 1.87,
+   "longyi_self_new": 6,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 116
+  },
+  "after": {
+   "legs_through_mm": 0.0,
+   "legs_through_over2mm": 0,
+   "cloth_inside_mm": 3.8,
+   "cloth_inside_over2mm": 1,
+   "legs_through_cm2": 0.0,
+   "cloth_inside_cm2": 2.6,
+   "over2mm_cm2": 2.6,
+   "hem_stretch": 1.9,
+   "longyi_stretch": 2.15,
+   "longyi_self_new": 44,
+   "waist_knot_mm": 0.0,
+   "body_longyi_new": 8
+  }
+ }
+}

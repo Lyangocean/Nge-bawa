@@ -29,6 +29,12 @@ Run the offline launcher script from the repository root:
 ./PlayablePrototype/run_game.sh
 ```
 
+On Windows (no Python needed), run from the repo root, then open `http://127.0.0.1:8420/PlayablePrototype/`:
+
+```powershell
+npx http-server -p 8420 -a 127.0.0.1 -c-1
+```
+
 Or serve statically with Python and open `http://127.0.0.1:8420/PlayablePrototype/`:
 
 ```bash
@@ -37,26 +43,68 @@ python3 -m http.server 8420 --bind 127.0.0.1
 
 ---
 
-## Preview or Rebuild in Blender
+## Godot Game Project (`Game/`)
 
-1. Open `Art/Blender/myanmar_schoolyard_world.blend` in **Blender 5.2+**.
-2. Press **Spacebar** in the 3D Viewport to watch the student walk across the courtyard.
-3. To regenerate exports for Unity after editing scripts:
+The real game lives in `Game/` (**Godot 4.7**, Mobile renderer, Android-first).
 
-```bash
-/Applications/Blender.app/Contents/MacOS/Blender --background \
-  Art/Blender/myanmar_schoolyard_world.blend \
-  --python Art/Scripts/export_for_unity.py
+- `scenes/main.tscn` + `scripts/main.gd`: loads the schoolyard world, warm sun, the walking student and a Burmese text line.
+- `scripts/player.gd`: the movement toy: walk, airplane-arms sprint, forgiving jump, Pathein-parasol glide (Space again mid-air), squash/stretch, UV-swap face and head glance.
+- Storybook look from the style kit (`Docs/StyleKit/`, rules in `CLAUDE.md`): AgX, hue-shifted toon shaders, time of day (**T**), Pixel Sunlight mode (**P**), bottle caps and a paper-and-wood HUD. Direction and roadmap: `GDD/kit_direction_proposal.md`.
+- `assets/art/*.glb`: phone-sized copies of the Blender exports (≈2.7 MB instead of 20 MB).
+- `assets/fonts/NotoSansMyanmar-Variable.ttf`: Myanmar Unicode font (OFL). Godot shapes Burmese with HarfBuzz out of the box.
+
+Open it with Godot 4.7 → **Import** → `Game/project.godot`, then press **F5**.
+
+---
+
+## Art Pipeline: Blender → Godot (one command, Windows)
+
+After changing anything in Blender, run from the repo root:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File Tools\build_assets.ps1
 ```
+
+It (1) exports the `.blend` with Blender 5.2 LTS, (2) compresses the GLBs with glTF-Transform (WebP textures, ≤1024 px; GPU-instancing/merging stay **off** because Godot can't draw `EXT_mesh_gpu_instancing` and gameplay code finds objects by their Blender names), (3) re-imports in Godot and (4) runs an automatic check (player lands, walks 4.4 m/s, walk animation plays, Burmese glyphs present). `-SkipBlender` reuses existing exports.
+
+Build scripts locate the project from the open `.blend`, so they also work from Blender's Text Editor and the Blender MCP (`NGE_BAWA_ROOT` overrides).
+
+### Android test build
+
+```powershell
+& "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.7.2-stable_win64_console.exe" --headless --path Game --export-debug Android Builds\Android\nge_bawa_debug.apk
+```
+
+`Builds/` is git-ignored. The debug build is signed with Godot's debug key; a Play Store release needs its own release keystore (never commit it).
+
+---
+
+## Workstation Setup (Windows, as installed)
+
+| Tool | Version | Where |
+|---|---|---|
+| Blender (project version) | 5.2.5 LTS, portable | `C:\Tools\blender-5.2.5-windows-x64\` |
+| Blender (also present) | 5.3.0 | `C:\Program Files\Blender Foundation\Blender 5.3\` |
+| Godot | 4.7.2 + export templates | winget package folder |
+| glTF-Transform CLI | 4.5.1 | `npm install -g @gltf-transform/cli` |
+| uv (runs Blender MCP) | via winget | Python 3.12 managed by uv |
+| JDK | Temurin 17 | `C:\Program Files\Eclipse Adoptium\` (`JAVA_HOME`) |
+| Android SDK | platform-tools, build-tools 35.0.1, platform 35, NDK r28b, CMake 3.10.2 | `%LOCALAPPDATA%\Android\Sdk` (`ANDROID_HOME`) |
+| GitHub CLI | via winget | `gh auth login` to sign in |
+
+### MCP servers (Claude Code, user scope in `~/.claude.json`)
+
+- **blender**: `uvx --python 3.12 mcp-for-blender` → Blender add-on *MCP for Blender* on `localhost:9876` (auto-starts when Blender opens; sidebar **N → MCP for Blender**). Poly Haven (free, CC0) is on. Paid AI generators (Hyper3D, Hunyuan3D, Tripo, Meshy) are off by design: models are built in Blender. If a free Sketchfab token is ever added, it goes in **Edit → Preferences → Add-ons → MCP for Blender** (stored in your Blender profile, never in the repo).
+- **godot**: `npx @coding-solo/godot-mcp@0.1.1` with `GODOT_PATH` set to the Godot console exe. Launch/run the project, read debug output, create scenes and nodes.
+
+> Java tip: if an Android/Java tool fails with *"Unable to establish loopback connection"*, set `JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=C:\Tools\jtmp`.
 
 ---
 
 ## Upload to GitHub
 
-This repository is pre-configured with `.gitignore` and an initial commit. Create an empty repository on GitHub (without README/.gitignore), then run:
+The repo is initialised on `main` (`.gitattributes` keeps scripts LF and marks `.blend/.glb/.png` binary). After `gh auth login`:
 
-```bash
-git branch -M main
-git remote add origin https://github.com/<your-username>/myanmar-childhood-world.git
-git push -u origin main
+```powershell
+gh repo create myanmar-childhood-world --private --source . --push
 ```

@@ -1,0 +1,116 @@
+{
+ "atlas": "student_stage6_atlas_warm_a.png",
+ "islands": {
+  "Student_Body": 278,
+  "Student_Longyi": 32,
+  "Student_FlipFlops": 91
+ },
+ "island_count": 401,
+ "gap_px": {
+  "min": 2.0,
+  "p10": 11.2,
+  "median": 13.0
+ },
+ "levels": {
+  "mip1 (1024 px)": {
+   "island_texels_bled_pct": 0.0,
+   "islands_over_5pct_bled": 4,
+   "worst (pct, id, texels, max diff)": [
+    [
+     33.3,
+     270,
+     3,
+     17.2
+    ],
+    [
+     33.3,
+     243,
+     3,
+     15.0
+    ],
+    [
+     12.5,
+     272,
+     8,
+     12.8
+    ],
+    [
+     12.5,
+     34,
+     8,
+     13.0
+    ]
+   ]
+  },
+  "mip2 (512 px)": {
+   "island_texels_bled_pct": 0.0,
+   "islands_over_5pct_bled": 0,
+   "worst (pct, id, texels, max diff)": []
+  },
+  "mip3 (256 px)": {
+   "island_texels_bled_pct": 0.0,
+   "islands_over_5pct_bled": 0,
+   "worst (pct, id, texels, max diff)": []
+  },
+  "mip4 (128 px)": {
+   "island_texels_bled_pct": 0.03,
+   "islands_over_5pct_bled": 2,
+   "worst (pct, id, texels, max diff)": [
+    [
+     100.0,
+     375,
+     1,
+     19.9
+    ],
+    [
+     50.0,
+     296,
+     2,
+     14.5
+    ]
+   ]
+  },
+  "mip5 (64 px)": {
+   "island_texels_bled_pct": 1.71,
+   "islands_over_5pct_bled": 15,
+   "worst (pct, id, texels, max diff)": [
+    [
+     100.0,
+     286,
+     1,
+     13.3
+    ],
+    [
+     100.0,
+     116,
+     1,
+     17.6
+    ],
+    [
+     50.0,
+     307,
+     2,
+     12.9
+    ],
+    [
+     33.3,
+     214,
+     3,
+     16.2
+    ],
+    [
+     33.3,
+     144,
+     3,
+     24.4
+    ],
+    [
+     25.0,
+     83,
+     4,
+     14.9
+    ]
+   ]
+  }
+ }
+}

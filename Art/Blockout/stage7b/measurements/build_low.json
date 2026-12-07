@@ -1,0 +1,102 @@
+{
+ "tier": "low",
+ "poses": {
+  "L01": {
+   "root_dz_m": 0.0,
+   "name": "Neutral rest (the 7A bind pose)",
+   "action": "7B_L01"
+  },
+  "L02": {
+   "root_dz_m": 0.0,
+   "name": "Relaxed standing (arms 18 deg from vertical, hands relaxed)",
+   "action": "7B_L02"
+  },
+  "L03": {
+   "root_dz_m": 0.005558869497749086,
+   "name": "Idle weight shift (hips tilt 4 deg, right knee 14 deg)",
+   "action": "7B_L03"
+  },
+  "L04a": {
+   "root_dz_m": 0.0,
+   "name": "Head turn 35 deg to his left",
+   "action": "7B_L04a"
+  },
+  "L04b": {
+   "root_dz_m": 0.0,
+   "name": "Head tilt 15 deg to his left",
+   "action": "7B_L04b"
+  },
+  "L04c": {
+   "root_dz_m": 0.0,
+   "name": "Head nod down 20 deg",
+   "action": "7B_L04c"
+  },
+  "L04d": {
+   "root_dz_m": 0.0,
+   "name": "Head look up 20 deg",
+   "action": "7B_L04d"
+  },
+  "L05": {
+   "root_dz_m": 0.0,
+   "name": "Natural arm swing (left 25 fwd, right 20 back)",
+   "action": "7B_L05"
+  },
+  "L06": {
+   "root_dz_m": 0.03615121513036179,
+   "name": "Walk: contact (left foot forward)",
+   "action": "7B_L06"
+  },
+  "L07": {
+   "root_dz_m": 0.009823407674106832,
+   "name": "Walk: passing (right leg swinging)",
+   "action": "7B_L07"
+  },
+  "L08": {
+   "root_dz_m": 0.03615121513036179,
+   "name": "Walk: opposite contact (right foot forward)",
+   "action": "7B_L08"
+  },
+  "L09": {
+   "root_dz_m": 0.026544410431656118,
+   "name": "Moderate flexion: elbows 60, left knee 60 (thigh 30)",
+   "action": "7B_L09"
+  },
+  "L10": {
+   "root_dz_m": 0.0,
+   "name": "Hand open (fingers spread, extended)",
+   "action": "7B_L10"
+  },
+  "L11": {
+   "root_dz_m": 0.0,
+   "name": "Hand grip (parasol handle)",
+   "action": "7B_L11"
+  }
+ },
+ "rest_after_save_max_offset_m": {
+  "Student_Body": 5.960464477539063e-08,
+  "Student_Longyi": 5.960464477539063e-08,
+  "Student_FlipFlops": 2.9802322387695312e-08,
+  "Student_HeadSkin": 5.960464477539063e-08,
+  "Student_Ear_R": 0.0,
+  "Student_Ear_L": 0.0,
+  "Student_FaceOverlay": 5.960464477539063e-08,
+  "Student_Hair": 5.960464477539063e-08,
+  "Student_HairTuft": 1.1920928955078125e-07
+ },
+ "actions_in_file": [
+  "7B_L01",
+  "7B_L02",
+  "7B_L03",
+  "7B_L04a",
+  "7B_L04b",
+  "7B_L04c",
+  "7B_L04d",
+  "7B_L05",
+  "7B_L06",
+  "7B_L07",
+  "7B_L08",
+  "7B_L09",
+  "7B_L10",
+  "7B_L11"
+ ]
+}

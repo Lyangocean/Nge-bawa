@@ -1,0 +1,20 @@
+{
+ "longyi_groups": [
+  "hips",
+  "thigh.L",
+  "shin.L",
+  "thigh.R",
+  "shin.R",
+  "longyi.F",
+  "longyi.B"
+ ],
+ "readback_max_diff": 2.978010449350421e-08,
+ "max_influences": 4,
+ "sum_error": 4.0046870708465576e-08,
+ "zero_weight_vertices": 0,
+ "rest_pose_max_offset_m": 5.960464477539063e-08,
+ "bones_unchanged": true,
+ "other_meshes_unchanged": true,
+ "longyi_geometry_shape_keys_materials_unchanged": true,
+ "longyi_groups_changed": true
+}

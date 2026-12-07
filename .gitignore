@@ -40,3 +40,9 @@ __pycache__/
 *.aab
 *.unitypackage
 crashlytics-build.properties
+
+# Godot caches and private local build material
+.godot/
+*.keystore
+*.idsig
+export_presets.cfg.bak

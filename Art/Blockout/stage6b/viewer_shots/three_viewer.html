@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>GLB viewer (three.js)</title>
+<style>body{margin:0;background:#9a9aa0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Renders on demand (no requestAnimationFrame), so shots work while the window is hidden.
+// Standard three.js glTF path: GLTFLoader honours the file's samplers (mipmaps), alphaMode, normals, UVs.
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const W = 800, H = 800;
+const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true, alpha: true});
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(-1.5, 3, 2.5); scene.add(sun);
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.01, 100);
+let root = null;
+window.load3 = async (f) => {
+  if (root) { scene.remove(root); }
+  const g = await new GLTFLoader().loadAsync(f + '?t=' + Date.now());
+  root = g.scene; scene.add(root); window.root3 = root; window.cam3 = cam; return root.children.length;
+};
+// view: [name, thetaDeg (0 = front, +90 = his left), phiDeg (from straight up), radius m, [tx,ty,tz], fovDeg]
+window.shot3 = async (v, prefix) => {
+  const [name, th, ph, r, t, fov] = v;
+  const a = THREE.MathUtils.degToRad(th), p = THREE.MathUtils.degToRad(ph);
+  const tg = new THREE.Vector3(...t);
+  cam.fov = fov; cam.updateProjectionMatrix();
+  cam.position.set(tg.x + r * Math.sin(p) * Math.sin(a), tg.y + r * Math.cos(p), tg.z + r * Math.sin(p) * Math.cos(a));
+  cam.lookAt(tg);
+  renderer.render(scene, cam);
+  const u = renderer.domElement.toDataURL('image/png');
+  await fetch('/save?name=' + prefix + name, {method: 'POST', body: u});
+  return prefix + name;
+};
+window.run3 = async (f, prefix, views) => { await load3(f); const out = []; for (const v of views) out.push(await shot3(v, prefix)); return out; };
+window.ready3 = true;
+</script></body></html>

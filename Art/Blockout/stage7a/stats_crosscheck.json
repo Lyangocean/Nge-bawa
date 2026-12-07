@@ -1,0 +1,52 @@
+{
+ "joint_names_equal": true,
+ "joint_world_max_difference": 2.153513118308137e-05,
+ "inverse_bind_max_difference": 2.1636486053466797e-05,
+ "meshes": {
+  "Student_Body": {
+   "position_match_max_m": 0.0,
+   "weight_max_difference": 0.0,
+   "morph_max_difference_m": 0.0
+  },
+  "Student_Longyi": {
+   "position_match_max_m": 0.0,
+   "weight_max_difference": 0.0,
+   "morph_max_difference_m": 1.4901161193847656e-08
+  },
+  "Student_FlipFlops": {
+   "position_match_max_m": 0.0,
+   "weight_max_difference": 0.0,
+   "morph_max_difference_m": 0.0
+  },
+  "Student_HeadSkin": {
+   "position_match_max_m": 0.0,
+   "weight_max_difference": 0.0,
+   "morph_max_difference_m": 0.0
+  },
+  "Student_Ear_R": {
+   "position_match_max_m": 0.0,
+   "weight_max_difference": 0.0,
+   "morph_max_difference_m": 0.0
+  },
+  "Student_Ear_L": {
+   "position_match_max_m": 0.0,
+   "weight_max_difference": 0.0,
+   "morph_max_difference_m": 0.0
+  },
+  "Student_FaceOverlay": {
+   "position_match_max_m": 0.0,
+   "weight_max_difference": 0.0,
+   "morph_max_difference_m": 0.0
+  },
+  "Student_Hair": {
+   "position_match_max_m": 0.0,
+   "weight_max_difference": 0.0,
+   "morph_max_difference_m": 0.0
+  },
+  "Student_HairTuft": {
+   "position_match_max_m": 0.0,
+   "weight_max_difference": 0.0,
+   "morph_max_difference_m": 0.0
+  }
+ }
+}

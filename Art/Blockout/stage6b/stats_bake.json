@@ -1,0 +1,113 @@
+{
+  "face_tags": {
+    "Student_Body": {
+      "bake": 1589,
+      "foot": 294,
+      "hand": 872,
+      "hidden": 412,
+      "shirt": 60,
+      "skin": 535
+    },
+    "Student_Longyi": {
+      "bake": 2208
+    },
+    "Student_FlipFlops": {
+      "navy": 1128
+    }
+  },
+  "fill_rgb": {
+    "warm_a": {
+      "skin": [
+        236.0,
+        162.0,
+        112.0
+      ],
+      "navy": [
+        40.0,
+        48.0,
+        85.0
+      ],
+      "shirt": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "tuck": [
+        70.0,
+        117.0,
+        54.0
+      ]
+    },
+    "original": {
+      "skin": [
+        255.0,
+        186.0,
+        129.0
+      ],
+      "navy": [
+        40.0,
+        48.0,
+        85.0
+      ],
+      "shirt": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "tuck": [
+        70.0,
+        117.0,
+        54.0
+      ]
+    }
+  },
+  "generated_body_skin_rgb": [
+    255.0,
+    186.0,
+    129.0
+  ],
+  "bake_missed_texels_pct": 1.12,
+  "uv_coverage_pct": 67.2,
+  "uv_coverage_baked_detail_pct": 48.6,
+  "neck_normals_matched_vertices": 87,
+  "Student_Body": {
+    "polygons": 3762,
+    "quads": 2538,
+    "triangles": 6300,
+    "gpu_vertices": 4334,
+    "mesh_vertices": 3237,
+    "parts": [
+      "arm_L",
+      "arm_R",
+      "collar",
+      "hand_L",
+      "hand_R",
+      "leg_L",
+      "leg_R",
+      "torso"
+    ]
+  },
+  "Student_Longyi": {
+    "polygons": 2208,
+    "quads": 1440,
+    "triangles": 3648,
+    "gpu_vertices": 2207,
+    "mesh_vertices": 1874,
+    "parts": [
+      "knot",
+      "longyi"
+    ]
+  },
+  "Student_FlipFlops": {
+    "polygons": 1128,
+    "quads": 0,
+    "triangles": 1128,
+    "gpu_vertices": 1278,
+    "mesh_vertices": 580,
+    "parts": [
+      "flipflop"
+    ]
+  },
+  "material_count_body_and_clothing": 1,
+  "atlas_px": 2048
+}
